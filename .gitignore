@@ -1,4 +1,7 @@
+# KiCad project backups and RP2350 build outputs
 *.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
 *.lck
 *.rpt
 *-backups/

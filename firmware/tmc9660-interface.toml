@@ -1,4 +1,4 @@
-# Interface settings to merge with the released ADRD3161 bootstrap profile.
+# Rev 1 interface settings to merge with the released ADRD3161 bootstrap profile.
 # Leave the existing supply and power-stage settings in that profile.
 io_config_version = "v1.0"
 

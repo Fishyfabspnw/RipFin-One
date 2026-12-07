@@ -264,7 +264,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "ADRD3161 NEMA17.kicad_pro",
+    "filename": "TMC9660-Rev1.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -312,8 +312,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "ADRD3161 NEMA17.kicad_sch",
-        "name": "ADRD3161 NEMA17",
+        "filename": "TMC9660-Rev1.kicad_sch",
+        "name": "TMC9660-Rev1",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]
