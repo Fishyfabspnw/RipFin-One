@@ -1,0 +1,9 @@
+Signal,Encoder J1 cavity,Driver P16 cavity,Notes
++5 V,1,1,Use 22 AWG 200 C PTFE and at least 4 ft finished length
+GND,2,2,One ground wire straight through
+A,3,3,
+B,4,4,
+Z (index),5,5,
+Empty,6,6,Leave open at both ends
+Empty,7,7,Leave open at both ends
+Empty,8,8,Leave open at both ends

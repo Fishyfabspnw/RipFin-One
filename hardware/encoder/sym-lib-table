@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "NEMA17_HT") (type "KiCad") (uri "${KIPRJMOD}/NEMA17_HT.kicad_sym") (options "") (descr "NEMA 17 high-temperature encoder symbols")))

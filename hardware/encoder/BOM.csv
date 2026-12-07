@@ -1,0 +1,8 @@
+References,Qty per board,Value,Manufacturer,MPN,Assembly face,Use
+U1,1,AS5047U-HTSM,ams OSRAM,AS5047U-HTSM,Motor,150 C magnetic A/B/Z sensor in 5 V mode
+U2,1,SN74AHCT125QPWRQ1,Texas Instruments,SN74AHCT125QPWRQ1,Motor,125 C automotive 5 V output buffer
+J1,1,43045-0814,Molex,43045-0814,Motor,"Gold vertical Micro-Fit 3.0 through-hole header, down-facing on motor, JLCPCB C587588"
+"C1,C3",2,100n,TDK,CGA3E3X8R1H104KT0Y0N,Motor,X8R 150 C local supply bypass
+"C2,C4",2,1u,Murata,GCJ21BL81E105KA01L,Motor,X8L 150 C regulator output and entry bypass
+"R1,R2,R3",3,47R,Yageo,RC0603FR-0747RL,Motor,Prototype source damping
+"R4,R5,R6",3,10k,Yageo,RC0603FR-0710KL,Motor,SPI idle bias

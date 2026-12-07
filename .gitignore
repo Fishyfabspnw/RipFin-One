@@ -1,0 +1,9 @@
+*.kicad_prl
+*.lck
+*.rpt
+*-backups/
+.history/
+_autosave-*
+fp-info-cache
+__pycache__/
+firmware/usb-uart/build/

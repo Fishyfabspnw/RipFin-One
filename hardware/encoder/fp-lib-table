@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "NEMA17_HT") (type "KiCad") (uri "${KIPRJMOD}/NEMA17_HT.pretty") (options "") (descr "NEMA 17 edge connector footprint")))

@@ -1,0 +1,28 @@
+# Interface settings to merge with the released ADRD3161 bootstrap profile.
+# Leave the existing supply and power-stage settings in that profile.
+io_config_version = "v1.0"
+
+[uart]
+enabled = true
+baud_rate = 115200
+chip_address = 1
+host_address = 255
+pin_ic_tx = 6
+pin_ic_rx = 7
+
+[spi_slave]
+enabled = false
+
+[spi_encoder]
+enabled = false
+
+[abn1]
+enabled = true
+pin_a = 17
+pin_b = 18
+pin_n = 14
+
+[step_dir]
+enabled = true
+pin_step = 16
+pin_dir = 15
