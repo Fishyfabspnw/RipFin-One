@@ -8,7 +8,7 @@ A compact TMC9660 drive for a two-phase NEMA 17 stepper and a motor-mounted HT-0
 
 ![Rev 1 driver with the RP2350-Zero module installed](docs/renders/driver-isometric.png)
 
-[Driver top and underside](docs/renders/README.md#rev-1-driver) · [HT-06A motor and service faces](docs/renders/README.md#ht-06a-encoder)
+[Wired assembly](docs/renders/README.md#wired-assembly) · [Board views](docs/renders/README.md#rev-1-driver) · [Crimp housings](docs/renders/README.md#crimp-housings) · [Magnet bonding](docs/renders/README.md#magnet-bonding)
 
 ## Hardware
 
