@@ -2,7 +2,7 @@
 
 A compact two-phase stepper drive and a rear-mount magnetic encoder for NEMA 17 motors. The TMC9660 driver takes STEP/DIR/EN from the host and accepts A/B/Z feedback from the HT-06A encoder. A socketed Waveshare RP2350-Zero provides USB-to-UART access for configuration and diagnostics.
 
-**Prototype baseline** · TMC9660 Compact Rev21 Slotted driver and NEMA17 HT-06A encoder. The design files passed the KiCad checks listed below. Assembled-board bring-up and temperature validation are pending.
+**Beta Release v1** · TMC9660 Compact Rev21 Slotted driver and NEMA17 HT-06A encoder. The design files passed the KiCad checks listed below. Assembled-board bring-up and temperature validation are pending.
 
 ![TMC9660 Rev21 Slotted driver, isometric view with the RP2350-Zero bridge installed](docs/renders/driver-isometric.png)
 
