@@ -5,6 +5,7 @@
 | [RP2350 USB-to-UART bridge source](usb-uart/) | Firmware for the socketed Waveshare RP2350-Zero |
 | [Existing bridge UF2](usb-uart/adrd3161_usb_uart.uf2) | Binary for the RP2350 module |
 | [Rev 1 interface TOML](tmc9660-interface.toml) | UART, ABN1 and STEP/DIR settings to merge with the TMC9660 bootstrap profile |
+| [TMC9660 add-on for Klipper and Mainsail](mainsail/README.md) | Printer-host installer, automatic backup and uninstall instructions |
 
 The bridge defaults to 115,200 baud, 8 data bits, no parity and 1 stop bit. Use the supply and power-stage values from the driver’s bootstrap profile. [Bridge UART source](usb-uart/main.c) · [Waveshare RP2350-Zero guide](https://www.waveshare.com/wiki/RP2350-Zero) · [ADI configuration and bootstrapping](https://www.analog.com/en/resources/app-notes/an-2601.html)
 

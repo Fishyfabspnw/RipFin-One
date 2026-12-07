@@ -4,7 +4,7 @@
 
 A compact TMC9660 drive for a two-phase NEMA 17 stepper and a motor-mounted HT-06A magnetic encoder. The drive takes STEP, DIR and EN from the host, reads A/B/Z feedback from the encoder, and uses a plug-in RP2350-Zero for USB-to-UART setup. [TMC9660 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/tmc9660.pdf)
 
-[Hardware](#hardware) · [Wiring](#wiring) · [Mechanical](#mechanical) · [Firmware](#firmware) · [Fabrication](#fabrication) · [Verification](#verification) · [Datasheets](#datasheets)
+[Hardware](#hardware) · [Wiring](#wiring) · [Mechanical](#mechanical) · [Firmware](#firmware) · [Mainsail](#mainsail) · [Fabrication](#fabrication) · [Verification](#verification) · [Datasheets](#datasheets)
 
 ![Rev 1 driver with the RP2350-Zero module installed](docs/renders/driver-isometric.png)
 
@@ -38,6 +38,10 @@ The encoder sits on four motor spacers with the sensor facing a shaft-mounted Ø
 
 The RP2350 bridge defaults to 115,200 baud, 8 data bits, no parity and 1 stop bit. The firmware folder includes its source, the existing UF2 and the TMC9660 UART, ABN1 and STEP/DIR configuration fragment. [Bridge firmware and build instructions](firmware/README.md) · [ADI bootstrap application note](https://www.analog.com/en/resources/app-notes/an-2601.html)
 
+## Mainsail
+
+The TMC9660 add-on includes a Klipper module and a Mainsail v2.19.0 tuning and diagnostics panel. Setup backs up the printer configuration and existing web interface before installing. The same download provides the uninstall command. [Install and uninstall guide](firmware/mainsail/README.md) · [Download the installer ZIP](https://raw.githubusercontent.com/Fishyfabspnw/tmc9660-nema17-servo/main/firmware/mainsail/tmc9660-mainsail-install.zip)
+
 ## Fabrication
 
 The Rev 1 driver package includes ENIG PCB artwork, separate plated and non-plated drill files, the slotted stencil, a selective via-fill map, the BOM and placement. The HT-06A package has its own Gerbers, BOM and placement. [Manufacturing downloads and notes](manufacturing/README.md)
@@ -56,4 +60,4 @@ The reports use KiCad 10.0.3 and the projects’ configured rules. Assembled-boa
 
 The source index links the controller, regulator, USB bridge, encoder, connector and magnet references. It identifies the information used from each one. [Datasheets and drawings](docs/datasheets.md)
 
-A project license has yet to be selected. Vendor component models retain their own terms.
+A hardware project license has yet to be selected. Vendor component models retain their own terms. [Mainsail and Klipper add-on license](firmware/mainsail/LICENSE)
