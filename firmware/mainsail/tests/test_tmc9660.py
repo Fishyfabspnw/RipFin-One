@@ -234,22 +234,26 @@ class MotionTestCalculations(unittest.TestCase):
 
 class SetupToolsTests(unittest.TestCase):
     def test_autotune_restores_baseline_after_scoring_and_on_failure(self):
-        drive = commissioned_drive({4: 5, 93: 3, 127: 1000, 128: 80})
+        drive = commissioned_drive({4: 5, 6: 2000, 93: 3, 127: 1000, 128: 80})
         worker = tmc9660.TMC9660.__new__(tmc9660.TMC9660)
         worker.tuning = tmc9660.Tuning(drive, 16, {}, None)
         toolhead = SimpleNamespace(get_position=lambda: [100., 100.])
         worker._pattern = lambda request, size, speed: (toolhead, [(120., 120.)], speed, 1000.)
-        values = iter((10., 8., 11.))
-        worker._gain_trial_motion = lambda *args: next(values)
+        def score(*args):
+            error = 8. if (drive.get(127), drive.get(128)) == (850, 80) else 10.
+            return dict(rms=error, p95=error, peak=error, current=1000, travel=200)
+
+        worker._gain_trial_motion = score
         trial = tmc9660.GainTrials("velocity")
         worker._test_gain_candidates(trial, None, 40., 75.)
-        self.assertEqual(trial.recommended, {"p": 900, "i": 72, "rms": 8.})
+        self.assertEqual((trial.recommended["p"], trial.recommended["i"], trial.recommended["rms"]),
+                         (850, 80, 8.))
         self.assertEqual((drive.get(127), drive.get(128)), (1000, 80))
 
         def fail_during_candidate(*args):
             if drive.get(127) != 1000:
                 raise tmc9660.DriverError("capture expired")
-            return 10.
+            return score()
 
         worker._gain_trial_motion = fail_during_candidate
         trial = tmc9660.GainTrials("velocity")
@@ -277,8 +281,9 @@ class SetupToolsTests(unittest.TestCase):
         self.assertEqual(sent, [6, 6, 135, 132, 6, 28, 133])
 
     def test_autotune_gain_trials_stay_close_to_the_stable_baseline(self):
-        self.assertEqual(tmc9660.gain_candidates(1000, 80), [(1000, 80), (900, 72), (1100, 88)])
-        self.assertEqual(tmc9660.gain_candidates(32767, 0)[-1], (29490, 0))
+        self.assertEqual(tmc9660.gain_candidates(1000, 80),
+                         [(1000, 80), (850, 80), (1150, 80), (1000, 68), (1000, 92)])
+        self.assertEqual(tmc9660.gain_candidates(32767, 0)[-1], (27852, 0))
         with self.assertRaisesRegex(tmc9660.DriverError, "baseline"):
             tmc9660.gain_candidates(0, 10)
 
@@ -380,6 +385,119 @@ class SetupToolsTests(unittest.TestCase):
         self.assertEqual(drive.get(109), 100)
         self.assertEqual(drive.get(110), 21)
         self.assertEqual(tuning.pending, {})
+
+
+class TwoPhaseAutotuneTests(unittest.TestCase):
+    def test_motor_type_is_checked_before_other_reads_or_writes(self):
+        class OtherMotor(FakeDrive):
+            def get(self, parameter):
+                if parameter != tmc9660.MOTOR_TYPE:
+                    raise AssertionError("Read other settings before checking the motor type")
+                return super().get(parameter)
+
+        for motor in (0, 1, 3):
+            with self.subTest(motor=motor):
+                drive = OtherMotor({0: motor})
+                with self.assertRaisesRegex(tmc9660.DriverError, "AP0=2"):
+                    tmc9660.stepper_tuning_snapshot(drive, 200)
+                self.assertEqual(drive.writes, [])
+
+    def test_register_scaling_uses_the_commissioned_two_phase_settings(self):
+        drive = commissioned_drive({1: 50, 3: 20000, 113: 1, 114: 0, 115: 1, 135: 4, 153: 9})
+        settings, timing = tmc9660.stepper_tuning_snapshot(drive, 200)
+        self.assertEqual(settings[0], 2)
+        self.assertEqual((timing["current_hz"], timing["velocity_hz"], timing["position_hz"]),
+                         (20000, 4000, 2000))
+        self.assertTrue(timing["separate_flux"])
+        with self.assertRaisesRegex(tmc9660.DriverError, "AP1"):
+            tmc9660.stepper_tuning_snapshot(drive, 400)
+        drive.values[289] |= tmc9660.Y2_BRAKING
+        with self.assertRaisesRegex(tmc9660.DriverError, "Y2"):
+            tmc9660.stepper_tuning_snapshot(drive, 200)
+        self.assertFalse(drive.writes)
+
+    @staticmethod
+    def flux_rows(peak, tau):
+        pretrigger = [(0, 3, 200, 123400)] * 16
+        return pretrigger + [(peak, round(3 + peak * (1. - math.exp(-n / tau))), 420, 123401)
+                             for n in range(240)]
+
+    def test_flux_score_checks_positive_and_negative_responses_and_regressions(self):
+        for peak in (200, -200):
+            with self.subTest(peak=peak):
+                slow = tmc9660.measure_flux_capture(self.flux_rows(peak, 12), 4000, peak, 1500)
+                fast = tmc9660.measure_flux_capture(self.flux_rows(peak, 4), 4000, peak, 1500)
+                self.assertLess(tmc9660.gain_trial_rank(fast), tmc9660.gain_trial_rank(slow))
+                self.assertLess(fast["settling_ms"], slow["settling_ms"])
+                self.assertTrue(tmc9660.gain_trial_acceptable(fast, slow, 1500))
+                self.assertFalse(tmc9660.gain_trial_acceptable(
+                    {**fast, "settled": False, "overshoot_ma": 80}, slow, 1500))
+
+    def test_bad_flux_capture_cannot_recommend_gains(self):
+        rows = self.flux_rows(200, 6)
+        for sample, error, message in [
+            ((200, 25, 1501, 123401), tmc9660.DriverError, "current exceeded"),
+            ((200, 25, 420, 123501), tmc9660.DriverError, "Motor moved"),
+            ((0, 25, 420, 123401), tmc9660.InsufficientExcitation, "ended before"),
+        ]:
+            with self.subTest(message=message), self.assertRaisesRegex(error, message):
+                tmc9660.measure_flux_capture(rows[:25] + [sample] + rows[26:], 4000, 200, 1500)
+
+    def test_captured_encoder_wrap_is_not_a_large_move(self):
+        rows = [(0, (1 << 31) - 2), (2, (1 << 31) - 1), (3, -(1 << 31))]
+        with self.assertRaisesRegex(tmc9660.DriverError, "Encoder did not report motion"):
+            tmc9660.score_gain_trial(rows, 0, len(rows))
+
+    def test_flux_offset_is_restored_before_samples_are_downloaded(self):
+        for peak in (200, -200):
+            with self.subTest(peak=peak):
+                drive = commissioned_drive()
+                worker = tmc9660.TMC9660.__new__(tmc9660.TMC9660)
+                worker.tuning = tmc9660.Tuning(drive, 16, {}, None)
+                worker.motion_tests = SimpleNamespace(_check=lambda *args: None)
+                clock = SimpleNamespace(monotonic=lambda: 0., pause=lambda time: None)
+                worker.printer = SimpleNamespace(get_reactor=lambda: clock)
+                requests = []
+                def fetch(capture_id, offset):
+                    if not drive.writes:
+                        return {"state": "armed"}
+                    self.assertEqual(drive.get(tmc9660.FLUX_OFFSET), 0)
+                    return {"state": "complete", "rows": self.flux_rows(peak, 6),
+                            "rate": 4000, "frames": 256}
+
+                worker.ramdebug = SimpleNamespace(
+                    start=lambda data: requests.append(data) or
+                    {"id": "flux", "frames": 256, "pretrigger": 16, "rate": 4000},
+                    fetch=fetch, cancel=lambda capture_id: requests.append(capture_id))
+                trial = tmc9660.GainTrials("flux")
+                measurement = worker._flux_pulse(trial, peak, 1500)
+                self.assertTrue(measurement["settled"])
+                self.assertEqual(drive.writes, [(120, peak), (120, 0)])
+                self.assertEqual(requests[0]["trigger"], 1 if peak > 0 else 2)
+                self.assertEqual(requests[-1], "flux")
+                self.assertEqual(trial.waveform["loop"], "flux")
+
+    def test_failed_flux_write_still_restores_zero_offset(self):
+        class LostAcknowledgement(FakeDrive):
+            def set(self, parameter, value):
+                super().set(parameter, value)
+                if parameter == 120 and value:
+                    raise tmc9660.DriverError("lost flux acknowledgement")
+
+        drive = LostAcknowledgement()
+        worker = tmc9660.TMC9660.__new__(tmc9660.TMC9660)
+        worker.tuning = tmc9660.Tuning(drive, 16, {}, None)
+        worker.motion_tests = SimpleNamespace(_check=lambda *args: None)
+        clock = SimpleNamespace(monotonic=lambda: 0., pause=lambda time: None)
+        worker.printer = SimpleNamespace(get_reactor=lambda: clock)
+        cancellations = []
+        worker.ramdebug = SimpleNamespace(
+            start=lambda data: {"id": "flux", "frames": 256, "pretrigger": 16, "rate": 4000},
+            fetch=lambda *args: {"state": "armed"}, cancel=cancellations.append)
+        with self.assertRaisesRegex(tmc9660.DriverError, "lost flux acknowledgement"):
+            worker._flux_pulse(tmc9660.GainTrials("flux"), 200, 1500)
+        self.assertEqual(drive.writes, [(120, 200), (120, 0)])
+        self.assertEqual(cancellations, ["flux"])
 
 
 class SerialAdapterTests(unittest.TestCase):

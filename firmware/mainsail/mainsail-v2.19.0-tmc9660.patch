@@ -1,199 +1,6 @@
-diff --git a/src/components/tmc9660/Tmc9660Autotune.vue b/src/components/tmc9660/Tmc9660Autotune.vue
-new file mode 100644
---- /dev/null
-+++ b/src/components/tmc9660/Tmc9660Autotune.vue
-@@ -0,0 +1,189 @@
-+<template>
-+    <v-card outlined>
-+        <v-card-text>
-+            <v-row dense align="center">
-+                <v-col cols="12" sm="4" md="3">
-+                    <v-select
-+                        v-model="loop"
-+                        :items="loops"
-+                        :label="$t('Tmc9660.AutotuneLoop')"
-+                        outlined
-+                        dense
-+                        hide-details />
-+                </v-col>
-+                <v-col v-if="loop !== 'torque'" cols="12" sm="4" md="3">
-+                    <v-select
-+                        v-model="stimulus"
-+                        :items="stimuli"
-+                        :label="$t('Tmc9660.AutotuneStimulus')"
-+                        outlined
-+                        dense
-+                        hide-details />
-+                </v-col>
-+                <v-col cols="12" sm="4" md="6">
-+                    <v-btn color="primary" class="mr-2 my-1" :disabled="!gains" @click="run">
-+                        {{ $t('Tmc9660.AutotuneRun') }}
-+                    </v-btn>
-+                    <v-btn outlined class="my-1" :disabled="!improved" @click="apply">
-+                        {{ $t('Tmc9660.AutotuneApply') }}
-+                    </v-btn>
-+                </v-col>
-+            </v-row>
-+            <p class="text--secondary mt-3 mb-1">
-+                {{ $t(patternMode ? 'Tmc9660.AutotunePatternHint' : 'Tmc9660.AutotuneDemoHint') }}
-+            </p>
-+            <v-row v-if="patternMode || result" dense>
-+                <v-col v-if="patternMode" cols="12" :md="result ? 4 : 6">
-+                    <tmc9660-trace class="mt-2" :lines="patternTrace" unit="Y (mm)" x-label="X (mm)" />
-+                </v-col>
-+                <v-col v-if="result" cols="12" :md="patternMode ? 8 : 12">
-+                    <tmc9660-trace class="mt-2" :lines="lines" unit="%" />
-+                </v-col>
-+            </v-row>
-+            <template v-if="result">
-+                <v-simple-table dense>
-+                    <template #default>
-+                        <thead>
-+                            <tr>
-+                                <th></th>
-+                                <th>{{ $t('Tmc9660.AutotuneP') }}</th>
-+                                <th>{{ $t('Tmc9660.AutotuneI') }}</th>
-+                                <th v-if="patternMode">{{ $t('Tmc9660.AutotuneTracking') }}</th>
-+                                <th v-if="!patternMode">{{ $t('Tmc9660.AutotuneOvershoot') }}</th>
-+                                <th v-if="!patternMode">{{ $t('Tmc9660.AutotuneSettling') }}</th>
-+                            </tr>
-+                        </thead>
-+                        <tbody>
-+                            <tr v-for="row in results" :key="row.label">
-+                                <th scope="row" class="text-left">{{ $t('Tmc9660.' + row.label) }}</th>
-+                                <td>{{ row.response.gains.p }}</td>
-+                                <td>{{ row.response.gains.i }}</td>
-+                                <td v-if="patternMode">{{ row.response.trackingError.toFixed(1) }}%</td>
-+                                <td v-if="!patternMode">{{ row.response.overshoot.toFixed(1) }}%</td>
-+                                <td v-if="!patternMode">
-+                                    {{
-+                                        row.response.settling === null
-+                                            ? $t('Tmc9660.AutotuneNotSettled')
-+                                            : row.response.settling.toFixed(3) + ' s'
-+                                    }}
-+                                </td>
-+                            </tr>
-+                        </tbody>
-+                    </template>
-+                </v-simple-table>
-+                <div v-if="result.after.score >= result.before.score" class="mt-2 text--secondary">
-+                    {{ $t('Tmc9660.AutotuneNoImprovement') }}
-+                </div>
-+            </template>
-+        </v-card-text>
-+    </v-card>
-+</template>
-+
-+<script lang="ts">
-+import { Component, Prop, Vue, Watch } from 'vue-property-decorator'
-+import Tmc9660Trace from './Tmc9660Trace.vue'
-+import type { Tmc9660Status } from '@/plugins/tmc9660'
-+import {
-+    DemoLoop,
-+    DemoTuneResult,
-+    LoopGains,
-+    makeTestPattern,
-+    Trace,
-+    tuneDemoLoop,
-+    tuneDemoPattern,
-+} from '@/plugins/tmc9660-workbench'
-+
-+@Component({ components: { Tmc9660Trace } })
-+export default class Tmc9660Autotune extends Vue {
-+    @Prop({ type: String, required: true }) readonly stepper!: string
-+    @Prop({ type: Object, required: true }) readonly drive!: Tmc9660Status
-+
-+    loop: DemoLoop = 'velocity'
-+    stimulus = 'pattern'
-+    result: DemoTuneResult | null = null
-+
-+    get loops() {
-+        return [
-+            { value: 'torque', text: this.$t('Tmc9660.AutotuneTorque') },
-+            { value: 'velocity', text: this.$t('Tmc9660.ScopeVelocity') },
-+            { value: 'position', text: this.$t('Tmc9660.ScopePosition') },
-+        ]
-+    }
-+
-+    get stimuli() {
-+        return [
-+            { value: 'pattern', text: this.$t('Tmc9660.MotionPattern') },
-+            { value: 'step', text: this.$t('Tmc9660.AutotuneStep') },
-+        ]
-+    }
-+
-+    get patternMode() {
-+        return this.stimulus === 'pattern' && this.loop !== 'torque'
-+    }
-+
-+    get patternTrace(): Trace[] {
-+        return [{ name: String(this.$t('Tmc9660.MotionPattern')), data: makeTestPattern(40) }]
-+    }
-+
-+    get gains(): LoopGains | null {
-+        const status = this.drive.driver_status
-+        const p = status[this.loop + '_p']
-+        const i = status[this.loop + '_i']
-+        return p !== undefined && i !== undefined ? { p, i } : null
-+    }
-+
-+    get results() {
-+        if (this.result === null) return []
-+        return [
-+            { label: 'AutotuneBefore', response: this.result.before },
-+            { label: 'AutotuneAfter', response: this.result.after },
-+        ]
-+    }
-+
-+    get lines(): Trace[] {
-+        if (this.result === null) return []
-+        const { before, after } = this.result
-+        return [
-+            {
-+                name: String(this.$t('Tmc9660.AutotuneTarget')),
-+                data: before.samples.map((sample) => [sample.time, sample.target]),
-+            },
-+            {
-+                name: String(this.$t('Tmc9660.AutotuneBefore')),
-+                data: before.samples.map((sample) => [sample.time, sample.actual]),
-+            },
-+            {
-+                name: String(this.$t('Tmc9660.AutotuneAfter')),
-+                data: after.samples.map((sample) => [sample.time, sample.actual]),
-+            },
-+        ]
-+    }
-+
-+    get improved() {
-+        if (this.result === null || this.gains === null) return false
-+        const { before, after } = this.result
-+        return before.gains.p === this.gains.p && before.gains.i === this.gains.i && after.score < before.score
-+    }
-+
-+    @Watch('stepper')
-+    @Watch('loop')
-+    @Watch('stimulus')
-+    reset() {
-+        this.result = null
-+    }
-+
-+    run() {
-+        const gains = this.gains
-+        if (gains === null) return
-+        this.result =
-+            this.stimulus === 'pattern' && this.loop !== 'torque'
-+                ? tuneDemoPattern(this.loop, gains, this.stepper)
-+                : tuneDemoLoop(this.loop, gains, this.stepper)
-+    }
-+
-+    apply() {
-+        if (!this.improved || this.result === null) return
-+        this.$emit('apply', this.loop, this.result.after.gains)
-+    }
-+}
-+</script>
 diff --git a/src/components/tmc9660/Tmc9660Bench.vue b/src/components/tmc9660/Tmc9660Bench.vue
 new file mode 100644
+index 0000000..c3d318d
 --- /dev/null
 +++ b/src/components/tmc9660/Tmc9660Bench.vue
 @@ -0,0 +1,284 @@
@@ -483,9 +290,10 @@ new file mode 100644
 +</script>
 diff --git a/src/components/tmc9660/Tmc9660Encoder.vue b/src/components/tmc9660/Tmc9660Encoder.vue
 new file mode 100644
+index 0000000..4ce77ad
 --- /dev/null
 +++ b/src/components/tmc9660/Tmc9660Encoder.vue
-@@ -0,0 +1,344 @@
+@@ -0,0 +1,387 @@
 +<template>
 +    <div>
 +        <v-alert v-if="error" type="error" text dense>{{ error }}</v-alert>
@@ -590,9 +398,6 @@ new file mode 100644
 +                            <v-btn class="mr-2" color="primary" :disabled="!canApply" @click="apply">
 +                                {{ $t('Tmc9660.Setup.ApplyEncoder') }}
 +                            </v-btn>
-+                            <v-btn v-if="!bench" text :disabled="!canSave || busy" @click="$emit('save')">
-+                                {{ $t('Tmc9660.Save') }}
-+                            </v-btn>
 +                            <v-btn v-if="bench" text :disabled="!settings" @click="exportConfig">
 +                                {{ $t('Tmc9660.Setup.ExportEncoder') }}
 +                            </v-btn>
@@ -633,6 +438,41 @@ new file mode 100644
 +                                {{ $t('Tmc9660.Setup.UseSensorCounts') }}
 +                            </v-btn>
 +                        </template>
++                        <template v-if="!bench">
++                            <v-divider class="my-4" />
++                            <h3 class="mb-2">{{ $t('Tmc9660.Setup.SpiFeedback') }}</h3>
++                            <p>{{ $t('Tmc9660.Setup.SpiFeedbackHelp') }}</p>
++                            <v-btn small outlined class="mr-2 mb-2" :disabled="busy || disabled" @click="spi('status')">
++                                {{ $t('Tmc9660.Refresh') }}
++                            </v-btn>
++                            <v-btn
++                                v-if="!spiState?.active"
++                                small
++                                color="primary"
++                                class="mr-2 mb-2"
++                                :disabled="busy || disabled"
++                                @click="spi(spiState?.checking ? 'enable' : 'begin')">
++                                {{ $t(spiState?.checking ? 'Tmc9660.Setup.SpiEnable' : 'Tmc9660.Setup.SpiBegin') }}
++                            </v-btn>
++                            <v-btn
++                                v-if="spiState?.restorable"
++                                small
++                                text
++                                class="mb-2"
++                                :disabled="busy || disabled"
++                                @click="spi('restore')">
++                                {{ $t('Tmc9660.Setup.SpiRestore') }}
++                            </v-btn>
++                            <p v-if="spiState?.checking" class="text--secondary mb-0">
++                                {{ $t('Tmc9660.Setup.SpiMove') }}
++                            </p>
++                            <p v-else-if="spiState?.active" class="text--secondary mb-0">
++                                {{ $t('Tmc9660.Setup.SpiActive') }}
++                            </p>
++                            <p v-else-if="spiState" class="text--secondary mb-0">
++                                {{ $t('Tmc9660.Setup.SpiInactive') }}
++                            </p>
++                        </template>
 +                    </v-card-text>
 +                </v-card>
 +            </v-col>
@@ -653,19 +493,21 @@ new file mode 100644
 +    type ToolRequest,
 +} from '@/plugins/tmc9660-setup'
 +
++type SpiState = { checking: boolean; active: boolean; restorable: boolean }
++
 +@Component
 +export default class Tmc9660Encoder extends Vue {
 +    @Prop({ type: Function, required: true }) readonly requestTool!: ToolRequest
 +    @Prop(Boolean) readonly bench!: boolean
 +    @Prop(Boolean) readonly demo!: boolean
 +    @Prop(Boolean) readonly disabled!: boolean
-+    @Prop(Boolean) readonly canSave!: boolean
 +
 +    busy = false
 +    error = ''
 +    applied = false
 +    feedback: EncoderFeedback | null = null
 +    sensor: SensorStatus | null = null
++    spiState: SpiState | null = null
 +    startingCount: number | null = null
 +    change: number | null = null
 +    counts = ''
@@ -760,6 +602,9 @@ new file mode 100644
 +        await this.run(async () => {
 +            const next = await this.snapshot()
 +            if (action === 'refresh') this.loadSettings(next)
++            if (action === 'refresh' && !this.bench) {
++                this.spiState = (await this.requestTool('spi_status')) as SpiState
++            }
 +            if (action === 'mark' && next.commutation_mode === 0) {
 +                this.startingCount = next.counter ?? null
 +                this.change = null
@@ -778,6 +623,12 @@ new file mode 100644
 +        await this.run(async () => {
 +            this.sensor = null
 +            this.sensor = (await this.requestTool('sensor')) as SensorStatus
++        })
++    }
++
++    async spi(action: 'status' | 'begin' | 'enable' | 'restore') {
++        await this.run(async () => {
++            this.spiState = (await this.requestTool('spi_' + action)) as SpiState
 +        })
 +    }
 +
@@ -832,6 +683,7 @@ new file mode 100644
 +</script>
 diff --git a/src/components/tmc9660/Tmc9660FastCapture.vue b/src/components/tmc9660/Tmc9660FastCapture.vue
 new file mode 100644
+index 0000000..99b8826
 --- /dev/null
 +++ b/src/components/tmc9660/Tmc9660FastCapture.vue
 @@ -0,0 +1,364 @@
@@ -1199,19 +1051,391 @@ new file mode 100644
 +    }
 +}
 +</script>
+diff --git a/src/components/tmc9660/Tmc9660FocTools.vue b/src/components/tmc9660/Tmc9660FocTools.vue
+new file mode 100644
+index 0000000..bea61d6
+--- /dev/null
++++ b/src/components/tmc9660/Tmc9660FocTools.vue
+@@ -0,0 +1,356 @@
++<template>
++    <v-row>
++        <v-col cols="12" md="6">
++            <v-card outlined>
++                <v-card-title>{{ $t('Tmc9660.Foc.Readings') }}</v-card-title>
++                <v-card-text>
++                    <v-btn small outlined :disabled="!canRead || busy" @click="refresh">
++                        {{ $t('Tmc9660.Refresh') }}
++                    </v-btn>
++                    <v-btn small text class="ml-2" @click="$emit('capture')">{{ $t('Tmc9660.FastCapture') }}</v-btn>
++                    <v-alert v-if="error" type="warning" text dense class="mt-3 mb-0">{{ error }}</v-alert>
++                    <v-simple-table v-if="report" dense class="mt-3">
++                        <tbody>
++                            <tr v-for="row in readings" :key="row.key">
++                                <th scope="row">{{ $t('Tmc9660.Foc.' + row.key) }}</th>
++                                <td class="text-right">{{ row.value }}</td>
++                            </tr>
++                        </tbody>
++                    </v-simple-table>
++                </v-card-text>
++            </v-card>
++        </v-col>
++        <v-col cols="12" md="6">
++            <v-card outlined>
++                <v-card-title>{{ $t('Tmc9660.Foc.Notch') }}</v-card-title>
++                <v-card-text>
++                    <p>{{ $t('Tmc9660.Foc.NotchHint') }}</p>
++                    <v-select
++                        v-model="bank"
++                        :items="banks"
++                        :label="$t('Tmc9660.Foc.FilterSource')"
++                        :disabled="busy"
++                        outlined
++                        dense
++                        @change="refresh" />
++                    <p v-if="report" class="text--secondary">
++                        {{ $t('Tmc9660.Foc.FilterRate', { rate: sampleRate.toFixed(1) }) }}
++                    </p>
++                    <v-row dense>
++                        <v-col cols="12" sm="6">
++                            <v-text-field
++                                v-model="frequency"
++                                :label="$t('Tmc9660.Foc.Frequency')"
++                                suffix="Hz"
++                                type="number"
++                                :disabled="busy"
++                                outlined
++                                dense />
++                        </v-col>
++                        <v-col cols="12" sm="6">
++                            <v-text-field
++                                v-model="quality"
++                                :label="$t('Tmc9660.Foc.Quality')"
++                                type="number"
++                                :disabled="busy"
++                                outlined
++                                dense />
++                        </v-col>
++                    </v-row>
++                    <v-btn class="mr-2 mb-2" outlined :disabled="!canRead || busy || !valid" @click="calculate">
++                        {{ $t('Tmc9660.Foc.Preview') }}
++                    </v-btn>
++                    <v-btn
++                        class="mr-2 mb-2"
++                        color="primary"
++                        :disabled="!canWrite || busy || !preview || previewKey !== inputKey"
++                        @click="program('foc_apply', inputs())">
++                        {{ $t('Tmc9660.Foc.Apply') }}
++                    </v-btn>
++                    <v-btn
++                        v-if="report?.filter_backup"
++                        text
++                        :disabled="!canWrite || busy"
++                        @click="program('foc_restore')">
++                        {{ $t('Tmc9660.Foc.Restore') }}
++                    </v-btn>
++                    <details v-if="report" class="mt-3">
++                        <summary>{{ $t('Tmc9660.Foc.Coefficients') }}</summary>
++                        <v-simple-table dense class="mt-2">
++                            <thead>
++                                <tr>
++                                    <th>AP</th>
++                                    <th>{{ $t('Tmc9660.Foc.Coefficient') }}</th>
++                                    <th class="text-right">{{ $t('Tmc9660.Foc.InUse') }}</th>
++                                    <th class="text-right">{{ $t('Tmc9660.Foc.Preview') }}</th>
++                                </tr>
++                            </thead>
++                            <tbody>
++                                <tr v-for="(key, index) in filterLabels" :key="key">
++                                    <td>{{ firstAp + index }}</td>
++                                    <th scope="row">{{ key }}</th>
++                                    <td class="text-right">{{ report.filter[firstAp + index] }}</td>
++                                    <td class="text-right">
++                                        {{ preview && previewKey === inputKey ? preview[firstAp + index] : '—' }}
++                                    </td>
++                                </tr>
++                            </tbody>
++                        </v-simple-table>
++                    </details>
++                </v-card-text>
++            </v-card>
++        </v-col>
++        <v-col v-if="report" cols="12">
++            <v-card outlined>
++                <v-card-title>{{ $t('Tmc9660.Foc.Overload') }}</v-card-title>
++                <v-card-text>
++                    <p>{{ $t('Tmc9660.Foc.OverloadHint') }}</p>
++                    <v-row dense>
++                        <v-col v-for="window in i2tWindows" :key="window.name" cols="12" md="6">
++                            <p class="mb-2 font-weight-medium">{{ $t('Tmc9660.Foc.' + window.name) }}</p>
++                            <v-text-field
++                                v-model="i2tForm[window.time]"
++                                :label="$t('Tmc9660.Foc.OverloadTime')"
++                                :hint="windowDuration(window.time)"
++                                suffix="ms"
++                                type="number"
++                                :disabled="busy || !canWrite"
++                                persistent-hint
++                                outlined
++                                dense />
++                            <v-text-field
++                                v-model="i2tForm[window.limit]"
++                                :label="$t('Tmc9660.Foc.OverloadLimit')"
++                                :hint="overloadState(window.limit)"
++                                type="number"
++                                :disabled="busy || !canWrite"
++                                persistent-hint
++                                outlined
++                                dense />
++                        </v-col>
++                    </v-row>
++                    <v-btn
++                        class="mr-2"
++                        color="primary"
++                        :disabled="busy || !canWrite || !i2tValid"
++                        @click="programWindows(false)">
++                        {{ $t('Tmc9660.Foc.ApplyOverload') }}
++                    </v-btn>
++                    <v-btn v-if="report.i2t_backup" text :disabled="busy || !canWrite" @click="programWindows(true)">
++                        {{ $t('Tmc9660.Foc.RestoreOverload') }}
++                    </v-btn>
++                </v-card-text>
++            </v-card>
++        </v-col>
++    </v-row>
++</template>
++
++<script lang="ts">
++import { Component, Prop, Vue, Watch } from 'vue-property-decorator'
++import { parseInteger, type ToolRequest } from '@/plugins/tmc9660-setup'
++import { scopeValue } from '@/plugins/tmc9660-workbench'
++
++type Filter = Record<number, number>
++type FilterState = { filter: Filter; filter_backup: boolean }
++type OverloadState = { i2t: Record<number, number>; i2t_backup: boolean }
++type FocReport = FilterState &
++    OverloadState & {
++        pwm_hz: number
++        sample_rate: number
++        total_current_ma: number
++        max_torque_ma: number
++        max_flux_ma: number
++        voltage_limit: number
++        voltage_x: number
++        voltage_y: number
++        voltage_q: number
++        bus_decivolts: number
++        chip_temperature_raw: number
++        i2t_short: number
++        i2t_long: number
++        i2t_divider: number
++    }
++
++const i2tMaximum = 4294967295
++const i2tInputs = {
++    i2t_short_time: 224,
++    i2t_short_limit: 225,
++    i2t_long_time: 227,
++    i2t_long_limit: 228,
++} as const
++type I2tInput = keyof typeof i2tInputs
++
++@Component
++export default class Tmc9660FocTools extends Vue {
++    @Prop({ type: Function, required: true }) readonly requestTool!: ToolRequest
++    @Prop(Boolean) readonly canRead!: boolean
++    @Prop(Boolean) readonly canWrite!: boolean
++
++    readonly filterLabels = ['Enable', 'a1', 'a2', 'b0', 'b1', 'b2']
++    readonly i2tWindows = [
++        { name: 'Short', time: 'i2t_short_time', limit: 'i2t_short_limit' },
++        { name: 'Long', time: 'i2t_long_time', limit: 'i2t_long_limit' },
++    ] as const
++    i2tForm: Record<I2tInput, string> = {
++        i2t_short_time: '',
++        i2t_short_limit: '',
++        i2t_long_time: '',
++        i2t_long_limit: '',
++    }
++    bank: 'velocity' | 'torque' = 'velocity'
++    report: FocReport | null = null
++    preview: Filter | null = null
++    previewKey = ''
++    frequency = ''
++    quality = '4'
++    busy = false
++    error = ''
++
++    get inputKey() {
++        return this.bank + ':' + this.frequency + ':' + this.quality
++    }
++
++    get firstAp() {
++        return this.bank === 'velocity' ? 324 : 318
++    }
++
++    get banks() {
++        return [
++            { value: 'velocity', text: this.$t('Tmc9660.Foc.VelocityFilter') },
++            { value: 'torque', text: this.$t('Tmc9660.Foc.TorqueFilter') },
++        ]
++    }
++
++    get sampleRate() {
++        return (this.bank === 'velocity' ? this.report?.sample_rate : this.report?.pwm_hz) ?? 0
++    }
++
++    get valid() {
++        if (!this.report) return false
++        const { frequency, quality } = this.inputs()
++        return frequency > 0 && frequency < this.sampleRate / 2 && quality >= 0.25 && quality <= 100
++    }
++
++    get i2tValid() {
++        const short = parseInteger(this.i2tForm.i2t_short_time)
++        const long = parseInteger(this.i2tForm.i2t_long_time)
++        return (
++            short !== null &&
++            long !== null &&
++            short >= 1000 &&
++            long <= 60000 &&
++            short <= long &&
++            this.i2tWindows.every(({ limit }) => {
++                const value = parseInteger(this.i2tForm[limit])
++                return value !== null && value >= 0 && value <= i2tMaximum
++            })
++        )
++    }
++
++    get readings() {
++        const row = this.report
++        if (!row) return []
++        return [
++            { key: 'Pwm', value: row.pwm_hz + ' Hz' },
++            { key: 'Sample', value: row.sample_rate.toFixed(1) + ' Hz' },
++            { key: 'TotalCurrent', value: row.total_current_ma + ' mA' },
++            { key: 'CurrentCaps', value: row.max_torque_ma + ' / ' + row.max_flux_ma + ' mA' },
++            { key: 'Bus', value: (row.bus_decivolts / 10).toFixed(1) + ' V' },
++            { key: 'DriveVoltage', value: [row.voltage_x, row.voltage_y, row.voltage_q].join(' / ') },
++            { key: 'OutputCap', value: row.voltage_limit },
++            { key: 'Thermal', value: row.i2t_short + ' / ' + row.i2t_long },
++            {
++                key: 'Temperature',
++                value: scopeValue('chip_temperature_raw', row.chip_temperature_raw).toFixed(1) + ' °C',
++            },
++        ]
++    }
++
++    mounted() {
++        if (this.canRead) void this.refresh()
++    }
++
++    @Watch('canRead')
++    whenConnected() {
++        if (this.canRead) void this.refresh()
++    }
++
++    async refresh() {
++        await this.run(async () => {
++            this.report = null
++            this.preview = null
++            this.report = (await this.requestTool('foc_read', { bank: this.bank })) as FocReport
++            this.loadWindows(this.report)
++        })
++    }
++
++    async calculate() {
++        await this.run(async () => {
++            const key = this.inputKey
++            const result = (await this.requestTool('foc_preview', this.inputs())) as FilterState
++            this.preview = result.filter
++            this.previewKey = key
++        })
++    }
++
++    async program(action: string, settings: Record<string, unknown> = {}) {
++        if (!this.canWrite) return
++        await this.run(async () => {
++            const updated = (await this.requestTool(action, { ...settings, bank: this.bank })) as FilterState
++            if (this.report) this.report = { ...this.report, ...updated }
++            this.preview = null
++        })
++    }
++
++    inputs() {
++        return { bank: this.bank, frequency: Number(this.frequency), quality: Number(this.quality) }
++    }
++
++    loadWindows(state: OverloadState) {
++        for (const key of Object.keys(i2tInputs) as I2tInput[]) {
++            this.i2tForm[key] = String(state.i2t[i2tInputs[key]])
++        }
++    }
++
++    windowDuration(key: I2tInput) {
++        const programmed = parseInteger(this.i2tForm[key])
++        return programmed && this.report
++            ? this.$t('Tmc9660.Foc.OverloadDuration', {
++                  duration: ((programmed * this.report.i2t_divider) / 1000).toFixed(2),
++              })
++            : ''
++    }
++
++    overloadState(key: I2tInput) {
++        return this.$t(this.report?.i2t[i2tInputs[key]] === i2tMaximum ? 'Tmc9660.Foc.LimitOff' : 'Tmc9660.Foc.LimitOn')
++    }
++
++    async programWindows(restore: boolean) {
++        if (!this.canWrite || (!restore && !this.i2tValid)) return
++        await this.run(async () => {
++            const values = Object.fromEntries(
++                Object.entries(this.i2tForm).map(([key, value]) => [key, parseInteger(value)])
++            )
++            const updated = (await this.requestTool(
++                restore ? 'foc_i2t_restore' : 'foc_i2t_apply',
++                values
++            )) as OverloadState
++            if (this.report) this.report = { ...this.report, ...updated }
++            this.loadWindows(updated)
++        })
++    }
++
++    async run(task: () => Promise<void>) {
++        if (this.busy) return
++        this.busy = true
++        this.error = ''
++        try {
++            await task()
++        } catch (error) {
++            this.error = error instanceof Error ? error.message : String(error)
++        } finally {
++            this.busy = false
++        }
++    }
++}
++</script>
 diff --git a/src/components/tmc9660/Tmc9660LiveAutotune.vue b/src/components/tmc9660/Tmc9660LiveAutotune.vue
 new file mode 100644
+index 0000000..13bdada
 --- /dev/null
 +++ b/src/components/tmc9660/Tmc9660LiveAutotune.vue
-@@ -0,0 +1,227 @@
+@@ -0,0 +1,579 @@
 +<template>
 +    <v-card outlined>
-+        <v-card-title>{{ $t('Tmc9660.Setup.LiveTrials') }}</v-card-title>
++        <v-card-title>{{ $t('Tmc9660.Guide.Tab') }}</v-card-title>
 +        <v-card-text>
-+            <p>{{ $t('Tmc9660.Setup.LiveTrialsHelp') }}</p>
++            <p>{{ $t('Tmc9660.Guide.Preflight') }}</p>
 +            <v-alert v-if="error || trial.error" type="error" text dense>{{ error || trial.error }}</v-alert>
 +            <v-alert v-if="applied" type="success" text dense>{{ $t('Tmc9660.Applied') }}</v-alert>
-+            <v-row dense>
++            <div v-if="!running" class="d-flex align-center flex-wrap mb-3">
++                <v-btn color="primary" large :disabled="disabled || busy || !valid" @click="start">
++                    {{ $t('Tmc9660.Guide.Start') }}
++                </v-btn>
++                <v-btn text class="ml-2" :disabled="busy" @click="advanced = !advanced">
++                    {{ $t('Tmc9660.Guide.TestSettings') }}
++                </v-btn>
++            </div>
++            <p v-if="!advanced && !running" class="text--secondary">{{ $t('Tmc9660.Guide.DefaultMove') }}</p>
++            <v-row v-if="advanced && !running" dense>
 +                <v-col cols="12" sm="4">
 +                    <v-select
 +                        v-model="loop"
@@ -1234,7 +1458,7 @@ new file mode 100644
 +                <v-col cols="12" sm="4">
 +                    <v-text-field
 +                        v-model="speed"
-+                        :label="$t('Tmc9660.PatternSpeed')"
++                        :label="$t('Tmc9660.Guide.MaxTestSpeed')"
 +                        suffix="mm/s"
 +                        :disabled="running"
 +                        type="number"
@@ -1242,114 +1466,282 @@ new file mode 100644
 +                        dense />
 +                </v-col>
 +            </v-row>
-+            <v-btn v-if="!running" color="primary" :disabled="disabled || busy || !valid" @click="confirm = true">
-+                {{ $t('Tmc9660.Setup.StartTrials') }}
-+            </v-btn>
-+            <template v-else>
++            <p v-if="advanced && !running" class="text--secondary">{{ $t('Tmc9660.Guide.Search') }}</p>
++            <template v-if="running">
 +                <v-progress-linear indeterminate color="primary" class="mb-3" />
 +                <span class="text--secondary mr-3">
-+                    {{ $t('Tmc9660.Setup.TrialsProgress', { done: trial.results.length, total: trial.total || '…' }) }}
++                    {{ progress }}
 +                </span>
 +                <v-btn small text :disabled="stopping" @click="cancel">
 +                    {{ $t(stopping ? 'Tmc9660.Setup.StoppingTrials' : 'Tmc9660.Setup.CancelTrials') }}
 +                </v-btn>
 +            </template>
-+            <v-simple-table v-if="trial.results.length" dense class="my-4">
-+                <thead>
-+                    <tr>
-+                        <th scope="col">{{ $t('Tmc9660.Setup.Trial') }}</th>
-+                        <th scope="col" class="text-right">{{ $t('Tmc9660.AutotuneP') }}</th>
-+                        <th scope="col" class="text-right">{{ $t('Tmc9660.AutotuneI') }}</th>
-+                        <th scope="col" class="text-right">{{ $t('Tmc9660.AutotuneTracking') }}</th>
-+                    </tr>
-+                </thead>
++            <v-simple-table v-if="checks.length" dense class="my-3">
 +                <tbody>
-+                    <tr v-for="(row, i) in trial.results" :key="i">
-+                        <th scope="row">
-+                            {{
-+                                $t(
-+                                    i === 0
-+                                        ? 'Tmc9660.Setup.Baseline'
-+                                        : isRecommended(row)
-+                                          ? 'Tmc9660.Setup.Recommended'
-+                                          : 'Tmc9660.Setup.Candidate'
-+                                )
-+                            }}
-+                        </th>
-+                        <td class="text-right">{{ row.p }}</td>
-+                        <td class="text-right">{{ row.i }}</td>
-+                        <td class="text-right">{{ row.rms.toFixed(2) }}</td>
++                    <tr v-for="{ name, text, detail } in checks" :key="name">
++                        <th scope="row">{{ $t('Tmc9660.Guide.Check.' + name) }}</th>
++                        <td>
++                            {{ text }}
++                            <div v-if="detail" class="text--secondary">{{ detail }}</div>
++                        </td>
 +                    </tr>
 +                </tbody>
 +            </v-simple-table>
++            <tmc9660-live-feedback v-if="running && !waveform && !demo" :motors="[stepper]" :ready="!disabled" />
++            <v-row v-if="waveform || scoreLines.length" dense class="mt-3">
++                <v-col v-if="waveform && signals" cols="12" md="6">
++                    <p class="mb-0">{{ $t('Tmc9660.Guide.LatestMove', { loop: loopLabel(waveform.loop) }) }}</p>
++                    <tmc9660-trace
++                        :lines="signals.motion"
++                        :unit="isCurrentLoop(waveform.loop) ? 'A' : String($t('Tmc9660.DriverUnits'))" />
++                    <tmc9660-trace :lines="signals.current" unit="A" />
++                </v-col>
++                <v-col v-if="scoreLines.length" cols="12" :md="waveform ? 6 : 12">
++                    <p class="mb-0">{{ $t('Tmc9660.Guide.PassGraph', { loop: loopLabel(detail.loop) }) }}</p>
++                    <tmc9660-trace
++                        :lines="scoreLines"
++                        :unit="isCurrentLoop(detail.loop) ? 'A' : String($t('Tmc9660.DriverUnits'))"
++                        :x-label="String($t('Tmc9660.Setup.Trial'))"
++                        show-symbols />
++                </v-col>
++            </v-row>
++            <div v-if="fieldLines.length" class="my-3">
++                <p class="mb-0">{{ $t('Tmc9660.Guide.FieldGraph') }}</p>
++                <tmc9660-trace
++                    :lines="fieldLines"
++                    :unit="String($t('Tmc9660.Motion.MeasuredSpeed'))"
++                    :x-label="String($t('Tmc9660.Motion.CommandedSpeed'))"
++                    show-symbols />
++            </div>
++            <div v-if="trial.model && Object.keys(trial.model).length" class="text--secondary my-3">
++                <div v-if="trial.model.current_delay_ms !== undefined">
++                    {{ $t('Tmc9660.Guide.CurrentDelay', { delay: formatMetric(trial.model.current_delay_ms, 1) }) }}
++                </div>
++                <div v-if="trial.model.load_fit !== undefined">
++                    {{
++                        $t('Tmc9660.Guide.LoadFit', {
++                            correlation: formatMetric(trial.model.load_fit * 100, 0),
++                            current: formatMetric(trial.model.modeled_current_ma, 0),
++                        })
++                    }}
++                </div>
++            </div>
++            <p v-if="advanced && trial.control_timing?.current_hz" class="text--secondary">
++                {{
++                    $t('Tmc9660.Guide.ControlClocks', {
++                        poles: trial.control_timing.pole_pairs,
++                        current: formatMetric(trial.control_timing.current_hz / 1000, 2),
++                        velocity: formatMetric(trial.control_timing.velocity_hz / 1000, 2),
++                        position: formatMetric(trial.control_timing.position_hz / 1000, 2),
++                    })
++                }}
++            </p>
++            <v-simple-table v-if="trial.stages && trial.stages.length" dense class="my-4">
++                <thead>
++                    <tr>
++                        <th scope="col">{{ $t('Tmc9660.AutotuneLoop') }}</th>
++                        <th scope="col">{{ $t('Tmc9660.Guide.StageResult') }}</th>
++                    </tr>
++                </thead>
++                <tbody>
++                    <tr v-for="stage in trial.stages" :key="stage.id">
++                        <th scope="row">{{ loopLabel(stage.loop) }}</th>
++                        <td>
++                            {{
++                                stage.recommended
++                                    ? $t('Tmc9660.Guide.StageGains', { p: stage.recommended.p, i: stage.recommended.i })
++                                    : $t('Tmc9660.Guide.StageState.' + stage.state)
++                            }}
++                            <div v-if="stage.error" class="text--secondary">{{ stage.error }}</div>
++                        </td>
++                    </tr>
++                </tbody>
++            </v-simple-table>
++            <v-select
++                v-if="trial.state === 'complete' && trial.stages && trial.stages.length > 1"
++                v-model="detailLoop"
++                :items="trial.stages.map((stage) => ({ value: stage.loop, text: loopLabel(stage.loop) }))"
++                :label="$t('Tmc9660.Guide.Details')"
++                hide-details
++                outlined
++                dense />
++            <details v-if="detail.results.length" class="my-4">
++                <summary>{{ $t('Tmc9660.Guide.Details') }}</summary>
++                <v-simple-table dense class="my-3">
++                    <thead>
++                        <tr>
++                            <th scope="col">{{ $t('Tmc9660.Setup.Trial') }}</th>
++                            <th scope="col" class="text-right">{{ $t('Tmc9660.AutotuneP') }}</th>
++                            <th scope="col" class="text-right">{{ $t('Tmc9660.AutotuneI') }}</th>
++                            <th scope="col" class="text-right">{{ $t('Tmc9660.AutotuneTracking') }}</th>
++                            <th scope="col" class="text-right">{{ $t('Tmc9660.Guide.P95') }}</th>
++                            <th scope="col" class="text-right">{{ $t('Tmc9660.Guide.PeakError') }}</th>
++                            <th scope="col" class="text-right">{{ $t('Tmc9660.Guide.PeakCurrent') }}</th>
++                            <th v-if="detail.loop === 'flux'" scope="col" class="text-right">
++                                {{ $t('Tmc9660.Guide.FluxSettling') }}
++                            </th>
++                        </tr>
++                    </thead>
++                    <tbody>
++                        <tr v-for="(row, i) in detail.results" :key="i">
++                            <th scope="row">{{ trialLabel(row, i) }}</th>
++                            <td class="text-right">{{ row.p }}</td>
++                            <td class="text-right">{{ row.i }}</td>
++                            <td class="text-right">{{ row.rms.toFixed(2) }}</td>
++                            <td class="text-right">{{ formatMetric(row.p95) }}</td>
++                            <td class="text-right">{{ formatMetric(row.peak) }}</td>
++                            <td class="text-right">{{ formatMetric(row.current, 0) }}</td>
++                            <td v-if="detail.loop === 'flux'" class="text-right">
++                                {{ formatMetric(row.settling_ms) }}
++                            </td>
++                        </tr>
++                    </tbody>
++                </v-simple-table>
++            </details>
++            <p v-if="detail.results.length" class="text--secondary">
++                {{
++                    $t(isCurrentLoop(detail.loop || loop) ? 'Tmc9660.Guide.CurrentUnits' : 'Tmc9660.Guide.DriverUnits')
++                }}
++            </p>
 +            <v-alert v-if="trial.state === 'cancelled'" type="info" text dense class="mt-3">
 +                {{ $t('Tmc9660.Setup.TrialsCancelled') }}
 +            </v-alert>
 +            <template v-if="trial.state === 'complete'">
 +                <p class="text--secondary mt-3">
-+                    {{ $t(trial.recommended ? 'Tmc9660.Setup.BaselineRestored' : 'Tmc9660.Setup.NoRecommendation') }}
++                    {{
++                        $t(
++                            trial.verification && !trial.verification.accepted
++                                ? 'Tmc9660.Guide.CombinedRejected'
++                                : canApplyResult
++                                  ? trial.loop === 'full'
++                                      ? 'Tmc9660.Guide.FullRestored'
++                                      : 'Tmc9660.Setup.BaselineRestored'
++                                  : 'Tmc9660.Setup.NoRecommendation'
++                        )
++                    }}
 +                </p>
-+                <v-btn v-if="trial.recommended" color="primary" :disabled="disabled || busy || applied" @click="apply">
-+                    {{ $t('Tmc9660.Setup.ApplyRecommendation') }}
-+                </v-btn>
-+                <v-btn v-if="canSave" text :disabled="disabled || busy" @click="$emit('save')">
-+                    {{ $t('Tmc9660.Save') }}
++                <p v-if="trial.verification?.accepted" class="text--secondary">
++                    {{
++                        $t('Tmc9660.Guide.Combined', {
++                            before: formatMetric(trial.verification.baseline.rms),
++                            after: formatMetric(trial.verification.final.rms),
++                        })
++                    }}
++                </p>
++                <v-btn v-if="canApplyResult" color="primary" :disabled="disabled || busy || applied" @click="apply">
++                    {{ $t(trial.loop === 'full' ? 'Tmc9660.Guide.ApplyFull' : 'Tmc9660.Setup.ApplyRecommendation') }}
 +                </v-btn>
 +            </template>
-+            <v-dialog v-model="confirm" max-width="520">
-+                <v-card>
-+                    <v-card-title>{{ $t('Tmc9660.Setup.StartTrials') }}</v-card-title>
-+                    <v-card-text>{{ $t('Tmc9660.Setup.TrialsConfirm') }}</v-card-text>
-+                    <v-card-actions>
-+                        <v-spacer />
-+                        <v-btn text @click="confirm = false">{{ $t('Buttons.Cancel') }}</v-btn>
-+                        <v-btn color="primary" @click="start">{{ $t('Tmc9660.Setup.StartTrials') }}</v-btn>
-+                    </v-card-actions>
-+                </v-card>
-+            </v-dialog>
 +        </v-card-text>
 +    </v-card>
 +</template>
 +
 +<script lang="ts">
 +import { Component, Prop, Vue } from 'vue-property-decorator'
++import Tmc9660LiveFeedback from '@/components/tmc9660/Tmc9660LiveFeedback.vue'
++import Tmc9660Trace from '@/components/tmc9660/Tmc9660Trace.vue'
++import {
++    autotuneScores,
++    autotuneWaveformLines,
++    demoAutotunePasses,
++    isCurrentLoop,
++    type AutotuneDemoPass,
++    type AutotuneLoop,
++    type AutotuneReading as Reading,
++    type AutotuneWaveform,
++} from '@/plugins/tmc9660-autotune-graphs'
++import { demoMotionResult, fieldSpeedLines, speedGain, type MotionResult } from '@/plugins/tmc9660-motion'
 +import type { ToolRequest } from '@/plugins/tmc9660-setup'
 +
-+interface Reading {
-+    p: number
-+    i: number
-+    rms: number
++interface TuneCheck {
++    state: string
++    separate_flux?: boolean
++    frequency?: number
++    bank?: string
++    reduction?: number
++    settings?: Record<string, number>
 +}
 +
 +interface Trial {
 +    id: string
-+    state: 'idle' | 'running' | 'complete' | 'failed' | 'cancelled'
++    state: 'idle' | 'running' | 'complete' | 'failed' | 'cancelled' | 'skipped'
 +    results: Reading[]
 +    total: number
++    loop?: string
 +    recommended?: Reading
 +    error?: string
++    stages?: Trial[]
++    settings?: Record<string, number>
++    filters?: Record<string, Record<string, number>>
++    field?: MotionResult
++    field_settings?: Record<string, number>
++    checks?: Record<string, TuneCheck>
++    progress?: string | null
++    waveform?: AutotuneWaveform
++    control_timing?: { pole_pairs: number; current_hz: number; velocity_hz: number; position_hz: number }
++    model?: { current_delay_ms?: number; load_fit?: number; modeled_current_ma?: number }
++    verification?: {
++        baseline: { rms: number }
++        final: { rms: number }
++        accepted: boolean
++    }
 +}
 +
-+@Component
++@Component({ components: { Tmc9660LiveFeedback, Tmc9660Trace } })
 +export default class Tmc9660LiveAutotune extends Vue {
 +    @Prop({ type: Function, required: true }) readonly requestTool!: ToolRequest
 +    @Prop(Boolean) readonly disabled!: boolean
-+    @Prop(Boolean) readonly canSave!: boolean
++    @Prop({ type: String, required: true }) readonly stepper!: string
++    @Prop(Boolean) readonly demo!: boolean
++    @Prop(Object) readonly demoStatus?: Record<string, number>
 +
-+    loop = 'velocity'
++    loop: AutotuneLoop | 'full' = 'full'
++    advanced = false
++    detailLoop = 'position'
 +    size = '40'
 +    speed = '75'
 +    trial: Trial = { state: 'idle', id: '', results: [], total: 0 }
 +    error = ''
 +    busy = false
-+    confirm = false
 +    stopping = false
 +    applied = false
 +    private timer?: ReturnType<typeof setTimeout>
 +    private closed = false
++    private demoQueue: AutotuneDemoPass[] = []
++    isCurrentLoop = isCurrentLoop
++
++    get waveform() {
++        const capture = this.trial.waveform
++        return capture?.points.length ? capture : null
++    }
++
++    get signals() {
++        const capture = this.waveform
++        if (!capture) return null
++        const flux = capture.loop === 'flux'
++        return autotuneWaveformLines(capture, {
++            target: String(this.$t(flux ? 'Tmc9660.TargetFlux' : 'Tmc9660.TargetTorque')),
++            actual: String(this.$t(flux ? 'Tmc9660.Guide.MeasuredFlux' : 'Tmc9660.Guide.MeasuredTorque')),
++            error: String(this.$t('Tmc9660.Guide.TrackingTrace')),
++            current: String(this.$t('Tmc9660.Foc.TotalCurrent')),
++        })
++    }
++
++    get scoreLines() {
++        return autotuneScores(
++            this.detail.results,
++            isCurrentLoop(this.detail.loop),
++            String(this.$t('Tmc9660.AutotuneTracking')),
++            String(this.$t('Tmc9660.Guide.P95'))
++        )
++    }
 +
 +    get loops() {
 +        return [
++            { value: 'full', text: this.$t('Tmc9660.Guide.Full') },
++            { value: 'all', text: this.$t('Tmc9660.Guide.All') },
++            { value: 'torque', text: this.$t('Tmc9660.AutotuneTorque') },
++            ...(this.demo ? [] : [{ value: 'flux', text: this.$t('Tmc9660.AutotuneFlux') }]),
 +            { value: 'velocity', text: this.$t('Tmc9660.ScopeVelocity') },
 +            { value: 'position', text: this.$t('Tmc9660.ScopePosition') },
 +        ]
@@ -1359,12 +1751,106 @@ new file mode 100644
 +        return this.trial.state === 'running'
 +    }
 +
++    get detail() {
++        const stages = this.trial.stages ?? []
++        const selection = this.running ? undefined : stages.find((stage) => stage.loop === this.detailLoop)
++        return selection ?? stages[stages.length - 1] ?? this.trial
++    }
++
++    get progress() {
++        if (this.trial.progress) return this.trial.progress
++        const combined = this.trial.loop === 'full' || this.trial.loop === 'all'
++        const active = this.checks.find((check) => check.state === 'running' && check.name !== 'gains')
++        if (active) return this.$t('Tmc9660.Guide.Check.' + active.name)
++        if (combined && !this.trial.stages?.length) return this.$t('Tmc9660.Guide.Starting')
++        return (
++            (combined ? String(this.loopLabel(this.detail.loop)) + ' · ' : '') +
++            this.$t('Tmc9660.Setup.TrialsProgress', {
++                done: this.detail.results.length,
++                total: this.detail.total || '…',
++            })
++        )
++    }
++
++    get canApplyResult() {
++        if (this.trial.loop === 'full' || this.trial.loop === 'all') {
++            return [this.trial.settings, this.trial.filters, this.trial.field_settings].some(
++                (values) => Object.keys(values ?? {}).length > 0
++            )
++        }
++        return Boolean(this.trial.recommended)
++    }
++
++    get fieldLines() {
++        return fieldSpeedLines(this.trial.field?.runs ?? [], (run) =>
++            String(
++                run.label === 'baseline'
++                    ? this.$t('Tmc9660.Setup.Baseline')
++                    : this.$t('Tmc9660.Motion.FieldProfile', { gain: run.gain, threshold: run.threshold })
++            )
++        )
++    }
++
++    get checks() {
++        return Object.entries(this.trial.checks ?? {}).map(([name, check]) => {
++            let detail = ''
++            if (name === 'gains' && check.separate_flux) detail = String(this.$t('Tmc9660.Guide.SeparateFlux'))
++            if (name === 'step' && check.settings) {
++                const labels: Record<string, string> = {
++                    velocity_feedforward: 'Feedforward',
++                    step_extrapolation: 'Extrapolation',
++                    step_timeout_ms: 'Timeout',
++                    step_extrapolation_max_erpm: 'MaxErpm',
++                }
++                detail = Object.keys(check.settings)
++                    .map((key) => String(this.$t('Tmc9660.Motion.' + labels[key])))
++                    .join(', ')
++            }
++            if (name === 'resonance' && check.reduction != null) {
++                detail = String(
++                    this.$t('Tmc9660.Guide.NotchResult', {
++                        bank: this.loopLabel(check.bank),
++                        frequency: this.formatMetric(check.frequency, 1),
++                        reduction: check.reduction,
++                    })
++                )
++            }
++            if (name === 'field' && this.trial.field) {
++                const gain = speedGain(this.trial.field)
++                const result = this.trial.field.field_recommended
++                if (gain != null && result) {
++                    detail = String(this.$t('Tmc9660.Motion.ConfirmedGain', { gain: this.formatMetric(gain, 1) }))
++                    detail +=
++                        ' ' +
++                        this.$t('Tmc9660.Motion.FieldProfile', { gain: result.gain, threshold: result.threshold }) +
++                        ' · ' +
++                        result.flux_cap +
++                        ' mA'
++                }
++            }
++            const usesFieldText = name === 'field' && this.trial.field?.field_verification === check.state
++            const text = this.$t(
++                usesFieldText && check.state !== 'confirmed'
++                    ? 'Tmc9660.Motion.Verification.' + check.state
++                    : 'Tmc9660.Guide.CheckState.' + check.state
++            )
++            return { name, text, detail, state: check.state }
++        })
++    }
++
++    loopLabel(loop?: string) {
++        return this.loops.find((option) => option.value === loop)?.text ?? ''
++    }
++
 +    get valid() {
-+        return [this.size, this.speed].every((value) => Number.isFinite(Number(value)) && Number(value) > 0)
++        return (
++            !this.advanced ||
++            [this.size, this.speed].every((value) => Number.isFinite(Number(value)) && Number(value) > 0)
++        )
 +    }
 +
 +    mounted() {
-+        void this.poll()
++        if (!this.demo) void this.poll()
 +    }
 +
 +    beforeDestroy() {
@@ -1373,7 +1859,22 @@ new file mode 100644
 +    }
 +
 +    isRecommended(row: Reading) {
-+        return this.trial.recommended?.p === row.p && this.trial.recommended?.i === row.i
++        return (
++            (!row.stage || row.stage === 'verify') &&
++            this.detail.recommended?.p === row.p &&
++            this.detail.recommended?.i === row.i
++        )
++    }
++
++    trialLabel(row: Reading, index: number) {
++        if (this.isRecommended(row)) return this.$t('Tmc9660.Setup.Recommended')
++        if (row.accepted === false) return this.$t('Tmc9660.Guide.Rejected')
++        if (row.stage) return this.$t('Tmc9660.Guide.Stage.' + row.stage)
++        return this.$t(index ? 'Tmc9660.Setup.Candidate' : 'Tmc9660.Setup.Baseline')
++    }
++
++    formatMetric(value?: number, digits = 2) {
++        return value == null ? '—' : value.toFixed(digits)
 +    }
 +
 +    async poll() {
@@ -1387,20 +1888,32 @@ new file mode 100644
 +    }
 +
 +    async start() {
-+        this.confirm = false
-+        if (this.disabled || !this.valid) return
++        if (this.disabled || this.busy || this.running || !this.valid) return
 +        this.applied = false
++        this.detailLoop = 'position'
++        const loop = this.advanced ? this.loop : 'full'
++        if (this.demo) {
++            this.demoQueue = demoAutotunePasses(loop === 'full' ? 'all' : loop, this.demoStatus ?? {}, this.stepper)
++            const checks =
++                loop === 'full' ? { feedback: { state: 'verified' }, gains: { state: 'running' } } : undefined
++            this.trial = { id: 'demo', state: 'running', loop, stages: [], results: [], total: 0, settings: {}, checks }
++            this.timer = setTimeout(() => this.nextDemoPass(), 600)
++            return
++        }
++        const settings = this.advanced ? { loop, size: Number(this.size), speed: Number(this.speed) } : { loop }
 +        await this.run(async () => {
-+            this.trial = (await this.requestTool('trial_start', {
-+                loop: this.loop,
-+                size: Number(this.size),
-+                speed: Number(this.speed),
-+            })) as Trial
++            this.trial = (await this.requestTool('trial_start', settings)) as Trial
 +        })
 +        if (!this.closed && this.running) this.timer = setTimeout(() => void this.poll(), 600)
 +    }
 +
 +    async cancel() {
++        if (this.demo) {
++            if (this.timer) clearTimeout(this.timer)
++            this.demoQueue = []
++            this.trial = { ...this.trial, state: 'cancelled' }
++            return
++        }
 +        this.stopping = true
 +        await this.run(async () => {
 +            await this.requestTool('trial_cancel', { id: this.trial.id })
@@ -1409,10 +1922,64 @@ new file mode 100644
 +    }
 +
 +    async apply() {
++        if (this.demo) {
++            for (const stage of this.trial.stages ?? []) {
++                if (stage.recommended)
++                    this.$emit('apply-demo', stage.loop, { p: stage.recommended.p, i: stage.recommended.i })
++            }
++            this.applied = true
++            return
++        }
 +        await this.run(async () => {
 +            await this.requestTool('trial_apply', { id: this.trial.id })
 +            this.applied = true
 +        })
++    }
++
++    nextDemoPass() {
++        if (this.closed || !this.running) return
++        const pass = this.demoQueue.shift()
++        if (!pass) {
++            if (this.trial.loop === 'full') {
++                const field = demoMotionResult('field', Number(this.size), Number(this.speed), 300, 2, 3)
++                this.trial = {
++                    ...this.trial,
++                    field,
++                    checks: {
++                        feedback: { state: 'verified' },
++                        gains: { state: 'verified' },
++                        step: { state: 'verified' },
++                        resonance: { state: 'verified', bank: 'velocity', frequency: 65, reduction: 28 },
++                        field: { state: field.field_verification ?? 'unchanged' },
++                        verification: { state: 'verified' },
++                        protection: { state: 'commissioned' },
++                    },
++                }
++            }
++            this.trial = { ...this.trial, state: 'complete' }
++            return
++        }
++        const stages = [...(this.trial.stages ?? [])]
++        const loop = pass.waveform.loop
++        const previous = stages[stages.length - 1]
++        if (previous?.loop === loop) stages.pop()
++        const results = previous?.loop === loop ? [...previous.results, pass.reading] : [pass.reading]
++        const recommended = pass.improved ? pass.reading : undefined
++        stages.push({
++            id: loop,
++            state: results.length === 2 ? 'complete' : 'running',
++            loop,
++            results,
++            total: 2,
++            recommended,
++        })
++        const settings = { ...this.trial.settings }
++        if (recommended) {
++            settings[loop + '_p'] = recommended.p
++            settings[loop + '_i'] = recommended.i
++        }
++        this.trial = { ...this.trial, stages, settings, recommended, waveform: pass.waveform }
++        this.timer = setTimeout(() => this.nextDemoPass(), 650)
 +    }
 +
 +    async run(work: () => Promise<void>) {
@@ -1431,11 +1998,955 @@ new file mode 100644
 +    }
 +}
 +</script>
+diff --git a/src/components/tmc9660/Tmc9660LiveFeedback.vue b/src/components/tmc9660/Tmc9660LiveFeedback.vue
+new file mode 100644
+index 0000000..b039b8e
+--- /dev/null
++++ b/src/components/tmc9660/Tmc9660LiveFeedback.vue
+@@ -0,0 +1,247 @@
++<template>
++    <v-card outlined class="my-3">
++        <v-card-title class="pb-1">{{ $t(encoder ? 'Tmc9660.Live.EncoderTitle' : 'Tmc9660.Live.Title') }}</v-card-title>
++        <v-card-text>
++            <div class="d-flex align-center flex-wrap tmc9660-live-controls">
++                <v-select
++                    v-if="!encoder && !allGraphs"
++                    v-model="group"
++                    :items="groups"
++                    :label="$t('Tmc9660.Live.Signal')"
++                    hide-details
++                    outlined
++                    dense
++                    class="tmc9660-live-select" />
++                <v-btn small outlined :disabled="!ready && !demo" @click="paused = !paused">
++                    {{ $t(paused ? 'Tmc9660.Live.Resume' : 'Tmc9660.Live.Pause') }}
++                </v-btn>
++                <span class="text--secondary">{{ $t('Tmc9660.Live.Window', { seconds: windowSeconds }) }}</span>
++            </div>
++            <v-alert v-if="error" type="warning" text dense class="mt-3 mb-0" role="status">{{ error }}</v-alert>
++            <p v-else-if="!hasData" class="text--secondary mt-3 mb-0">
++                {{ $t(ready || demo ? 'Tmc9660.Live.Waiting' : 'Tmc9660.Connect') }}
++            </p>
++            <div v-if="hasData" class="mt-3" :class="allGraphs ? 'tmc9660-live-grid' : 'd-flex flex-wrap'">
++                <div v-for="chart in charts" :key="chart.key" class="tmc9660-live-chart">
++                    <h3 v-if="allGraphs" class="text-subtitle-2 mb-1">{{ chart.title }}</h3>
++                    <tmc9660-trace :lines="chart.lines" :unit="chart.unit" :x-label="$t('Tmc9660.Live.SecondsAgo')" />
++                </div>
++                <div v-if="encoder && angleLines.length" class="tmc9660-live-chart">
++                    <tmc9660-trace :lines="angleLines" unit="°" :x-label="$t('Tmc9660.Live.SecondsAgo')" />
++                </div>
++            </div>
++        </v-card-text>
++    </v-card>
++</template>
++
++<script lang="ts">
++import { Component, Prop, Vue, Watch } from 'vue-property-decorator'
++import Tmc9660Trace from '@/components/tmc9660/Tmc9660Trace.vue'
++import { appendLiveSample, encoderAngle, LIVE_WINDOW_SECONDS } from '@/plugins/tmc9660-live'
++import { scopeGroups, scopeValue, validateScopeSample } from '@/plugins/tmc9660-workbench'
++import type { ScopeGroup, ScopeSample, Trace } from '@/plugins/tmc9660-workbench'
++
++const graphGroups: ScopeGroup[] = ['velocity', 'current', 'error', 'supply', 'temperature']
++const refreshMs = 500
++
++@Component({ components: { Tmc9660Trace } })
++export default class Tmc9660LiveFeedback extends Vue {
++    @Prop({ type: Array, required: true }) readonly motors!: string[]
++    @Prop(Boolean) readonly ready!: boolean
++    @Prop(Boolean) readonly demo!: boolean
++    @Prop(Boolean) readonly encoder!: boolean
++    @Prop(Boolean) readonly allGraphs!: boolean
++    @Prop(Function) readonly readBench?: () => Promise<unknown>
++
++    group: ScopeGroup = 'velocity'
++    paused = false
++    error = ''
++    samples: Record<string, ScopeSample[]> = {}
++    readonly windowSeconds = LIVE_WINDOW_SECONDS
++    private timer?: ReturnType<typeof setTimeout>
++    private generation = 0
++    private polling = false
++    private mountedView = false
++
++    get groups() {
++        return graphGroups.map((value) => ({ value, text: this.$t('Tmc9660.' + scopeGroups[value].label) }))
++    }
++
++    get sampleKey() {
++        return [this.motors.join(','), this.group, this.encoder, this.allGraphs, this.ready, this.demo].join(':')
++    }
++
++    get hasData() {
++        return Object.values(this.samples).some((points) => points.length > 0)
++    }
++
++    get latestTime() {
++        return Math.max(0, ...Object.values(this.samples).map((points) => points[points.length - 1]?.time ?? 0))
++    }
++
++    get charts() {
++        if (this.encoder) {
++            const title = String(this.$t('Tmc9660.Live.Counts'))
++            return [{ key: 'encoder', title, unit: title, lines: this.traceLines({ ap_100: 'Live.Counts' }) }]
++        }
++        return (this.allGraphs ? graphGroups : [this.group]).map((key) => {
++            const { label, unit, channels } = scopeGroups[key]
++            return {
++                key,
++                title: this.$t('Tmc9660.' + label),
++                unit: unit === 'DriverUnits' ? String(this.$t('Tmc9660.DriverUnits')) : unit,
++                lines: this.traceLines(channels),
++            }
++        })
++    }
++
++    private traceLines(channels: Record<string, string>): Trace[] {
++        return this.motors.flatMap((motor) => {
++            const samples = this.samples[motor] ?? []
++            if (!samples.length) return []
++            return Object.entries(channels).map(([key, label]) => ({
++                name:
++                    (motor === 'bench' ? String(this.$t('Tmc9660.Setup.Bench')) : motor) +
++                    ' · ' +
++                    this.$t('Tmc9660.' + label),
++                data: samples
++                    .filter((sample) => sample.time >= this.latestTime - this.windowSeconds)
++                    .map(
++                        (sample) =>
++                            [sample.time - this.latestTime, scopeValue(key, sample.values[key])] as [number, number]
++                    ),
++            }))
++        })
++    }
++
++    get angleLines(): Trace[] {
++        if (!this.encoder) return []
++        return this.motors
++            .map((motor) => ({
++                name: String(this.$t('Tmc9660.Live.Angle')),
++                data: (this.samples[motor] ?? []).flatMap((sample): [number, number][] => {
++                    const angle = encoderAngle(sample.values.ap_100, sample.values.ap_90)
++                    return angle === undefined || sample.time < this.latestTime - this.windowSeconds
++                        ? []
++                        : [[sample.time - this.latestTime, angle]]
++                }),
++            }))
++            .filter((trace) => trace.data.length)
++    }
++
++    mounted() {
++        this.mountedView = true
++        document.addEventListener('visibilitychange', this.schedule)
++        this.schedule()
++    }
++
++    beforeDestroy() {
++        this.mountedView = false
++        this.generation++
++        if (this.timer) clearTimeout(this.timer)
++        document.removeEventListener('visibilitychange', this.schedule)
++    }
++
++    @Watch('sampleKey')
++    reset() {
++        this.generation++
++        this.samples = {}
++        this.error = ''
++        this.schedule()
++    }
++
++    @Watch('paused')
++    schedule() {
++        if (this.timer) clearTimeout(this.timer)
++        if (
++            this.mountedView &&
++            !this.paused &&
++            (this.ready || this.demo) &&
++            this.motors.length &&
++            document.visibilityState !== 'hidden'
++        ) {
++            this.timer = setTimeout(() => void this.sample(), refreshMs)
++        }
++    }
++
++    async sample() {
++        if (this.polling || this.paused || (!this.ready && !this.demo)) return
++        this.polling = true
++        const generation = this.generation
++        try {
++            const motors = [...this.motors]
++            const samples = await Promise.allSettled(motors.map((motor, index) => this.read(motor, index)))
++            if (!this.mountedView || generation !== this.generation || this.paused) return
++            const updated = { ...this.samples }
++            const failed: string[] = []
++            samples.forEach((result, index) => {
++                const motor = motors[index]
++                if (result.status === 'fulfilled') {
++                    updated[motor] = appendLiveSample(updated[motor] ?? [], result.value)
++                } else failed.push(motor)
++            })
++            this.samples = updated
++            this.error = failed.length ? String(this.$t('Tmc9660.Live.ReadFailed', { motors: failed.join(', ') })) : ''
++        } finally {
++            this.polling = false
++            this.schedule()
++        }
++    }
++
++    async read(motor: string, index: number): Promise<ScopeSample> {
++        if (this.demo) {
++            const time = performance.now() / 1000
++            const angle = time * 1.5 + index
++            const sample: Record<string, number> = {
++                target_torque_ma: 900 * Math.sin(angle),
++                actual_torque_ma: 880 * Math.sin(angle - 0.05),
++                target_flux_ma: 0,
++                actual_flux_ma: 30 * Math.sin(angle / 4),
++                target_velocity: 500 * Math.sin(angle),
++                actual_velocity: 488 * Math.sin(angle - 0.04),
++                ramp_velocity: 500 * Math.sin(angle),
++                position_pi_error: 30 * Math.sin(angle * 2),
++                supply_voltage_decivolts: 520 + 3 * Math.sin(angle),
++                chip_temperature_raw: 19200 + 20 * Math.sin(angle / 4),
++                ap_100: Math.round(time * 550),
++                ap_90: 2000,
++            }
++            return { time, values: sample }
++        }
++        if (motor === 'bench' && this.readBench) {
++            const encoder = (await this.readBench()) as { counter?: number; counts?: number }
++            if (typeof encoder.counter !== 'number' || typeof encoder.counts !== 'number')
++                throw new Error('No ABN feedback')
++            return { time: performance.now() / 1000, values: { ap_100: encoder.counter, ap_90: encoder.counts } }
++        }
++        const scope = this.allGraphs ? 'all' : this.group
++        const group = this.encoder ? 'error' : scope
++        const parameters = this.encoder ? [90, 100] : []
++        const sample = (await this.$socket.emitAndWait('printer.tmc9660.sample', {
++            stepper: motor,
++            group,
++            parameters,
++        })) as ScopeSample
++        return validateScopeSample(group, sample, -Infinity, parameters)
++    }
++}
++</script>
++
++<style scoped>
++.tmc9660-live-controls {
++    gap: 12px;
++}
++.tmc9660-live-select {
++    max-width: 220px;
++    min-width: 150px;
++}
++.tmc9660-live-grid {
++    display: grid;
++    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
++    gap: 16px;
++}
++.tmc9660-live-chart {
++    flex: 1 1 315px;
++    min-width: min(315px, 100%);
++}
++</style>
+diff --git a/src/components/tmc9660/Tmc9660MotionTests.vue b/src/components/tmc9660/Tmc9660MotionTests.vue
+new file mode 100644
+index 0000000..6b67bc0
+--- /dev/null
++++ b/src/components/tmc9660/Tmc9660MotionTests.vue
+@@ -0,0 +1,684 @@
++<template>
++    <v-card outlined>
++        <v-card-title v-if="showTitle">{{ $t('Tmc9660.Motion.Field') }}</v-card-title>
++        <v-card-text>
++            <p v-if="mode === 'field'">{{ $t('Tmc9660.Motion.FieldHint') }}</p>
++            <v-alert v-if="error || trial.error" type="error" text>{{ error || trial.error }}</v-alert>
++            <v-alert v-if="running" type="info" text>{{ trial.progress }}</v-alert>
++            <v-alert v-if="otherTestRunning" type="info" text dense>{{ $t('Tmc9660.Motion.OtherTest') }}</v-alert>
++            <div class="d-flex flex-wrap align-start motion-inputs">
++                <v-select
++                    v-if="modes.length > 1"
++                    v-model="mode"
++                    :items="modes"
++                    :label="$t('Tmc9660.Motion.Tab')"
++                    :disabled="locked"
++                    outlined
++                    dense
++                    hide-details />
++                <v-text-field
++                    v-if="mode !== 'field'"
++                    v-model="size"
++                    :label="$t('Tmc9660.Motion.Box')"
++                    suffix="mm"
++                    :disabled="locked"
++                    type="number"
++                    outlined
++                    dense
++                    hide-details />
++                <v-text-field
++                    v-model="speed"
++                    :label="$t(mode === 'field' ? 'Tmc9660.Motion.StartSpeed' : 'Tmc9660.PatternSpeed')"
++                    suffix="mm/s"
++                    :disabled="locked"
++                    type="number"
++                    outlined
++                    dense
++                    hide-details />
++                <v-text-field
++                    v-if="mode === 'step'"
++                    v-model="tolerance"
++                    :label="$t('Tmc9660.Motion.Tolerance')"
++                    suffix="mm"
++                    :disabled="locked"
++                    type="number"
++                    outlined
++                    dense
++                    hide-details />
++                <template v-if="mode === 'field'">
++                    <v-text-field
++                        v-model="high"
++                        :label="$t('Tmc9660.Motion.EndSpeed')"
++                        suffix="mm/s"
++                        :disabled="locked"
++                        type="number"
++                        outlined
++                        dense
++                        hide-details />
++                    <v-text-field
++                        v-model="flux"
++                        :label="$t('Tmc9660.Motion.FluxCap')"
++                        :hint="
++                            settings ? String($t('Tmc9660.Motion.FluxBelow', { limit: settings.current_limit_ma })) : ''
++                        "
++                        suffix="mA"
++                        :disabled="locked"
++                        type="number"
++                        persistent-hint
++                        outlined
++                        dense />
++                </template>
++            </div>
++            <template v-if="mode === 'field'">
++                <div class="d-flex flex-wrap align-center mt-2 motion-actions">
++                    <v-btn small text :aria-expanded="advanced" @click="advanced = !advanced">
++                        {{ $t('Tmc9660.Guide.TestSettings') }}
++                    </v-btn>
++                    <span v-if="!advanced" class="text--secondary">
++                        {{
++                            $t('Tmc9660.Motion.SweepSettings', {
++                                size,
++                                steps,
++                                mode: $t(autoField ? 'Tmc9660.Motion.AutoSettings' : 'Tmc9660.Motion.ManualSettings'),
++                            })
++                        }}
++                    </span>
++                </div>
++                <div v-if="advanced" class="d-flex flex-wrap align-start motion-inputs mt-2">
++                    <v-text-field
++                        v-model="size"
++                        :label="$t('Tmc9660.Motion.Box')"
++                        suffix="mm"
++                        :disabled="locked"
++                        type="number"
++                        outlined
++                        dense
++                        hide-details />
++                    <v-text-field
++                        v-model="steps"
++                        :label="$t('Tmc9660.Motion.SpeedSteps')"
++                        :disabled="locked"
++                        type="number"
++                        outlined
++                        dense
++                        hide-details />
++                    <v-text-field
++                        v-model="tolerance"
++                        :label="$t('Tmc9660.Motion.Tolerance')"
++                        suffix="mm"
++                        :disabled="locked"
++                        type="number"
++                        outlined
++                        dense
++                        hide-details />
++                </div>
++                <v-switch
++                    v-if="advanced"
++                    v-model="autoField"
++                    :label="$t('Tmc9660.Motion.AutoField')"
++                    :disabled="locked"
++                    class="my-3"
++                    hide-details
++                    dense />
++                <div v-if="advanced && !autoField" class="d-flex flex-wrap align-start motion-inputs mt-2">
++                    <v-text-field
++                        v-model="gain"
++                        :label="$t('Tmc9660.Motion.FieldGain')"
++                        :disabled="locked"
++                        type="number"
++                        outlined
++                        dense
++                        hide-details />
++                    <v-text-field
++                        v-model="threshold"
++                        :label="$t('Tmc9660.Motion.Threshold')"
++                        :hint="
++                            settings ? String($t('Tmc9660.Motion.VoltageBelow', { limit: settings.voltage_limit })) : ''
++                        "
++                        :disabled="locked"
++                        type="number"
++                        outlined
++                        dense
++                        persistent-hint />
++                </div>
++            </template>
++            <div v-if="mode === 'step'" class="d-flex flex-wrap align-center motion-inputs mt-3">
++                <v-checkbox
++                    v-model="feedforward"
++                    :label="$t('Tmc9660.Motion.Feedforward')"
++                    :disabled="locked"
++                    hide-details />
++                <v-checkbox
++                    v-model="extrapolation"
++                    :label="$t('Tmc9660.Motion.Extrapolation')"
++                    :disabled="locked"
++                    hide-details />
++                <v-text-field
++                    v-model="timeout"
++                    :label="$t('Tmc9660.Motion.Timeout')"
++                    suffix="ms"
++                    :disabled="locked"
++                    type="number"
++                    outlined
++                    dense
++                    hide-details />
++                <v-text-field
++                    v-model="maxErpm"
++                    :label="$t('Tmc9660.Motion.MaxErpm')"
++                    suffix="eRPM"
++                    :disabled="locked"
++                    type="number"
++                    outlined
++                    dense
++                    hide-details />
++            </div>
++            <div v-if="mode === 'drag'" class="d-flex flex-wrap align-center motion-inputs mt-3">
++                <v-text-field
++                    v-model="rows"
++                    :label="$t('Tmc9660.Motion.Rows')"
++                    :disabled="locked"
++                    type="number"
++                    outlined
++                    dense
++                    hide-details />
++                <v-text-field
++                    v-model="columns"
++                    :label="$t('Tmc9660.Motion.Columns')"
++                    :disabled="locked"
++                    type="number"
++                    outlined
++                    dense
++                    hide-details />
++            </div>
++            <p class="text--secondary mt-3 mb-0">
++                {{ $t(mode === 'field' ? 'Tmc9660.Motion.FieldPosition' : 'Tmc9660.Motion.PositionHint') }}
++            </p>
++            <div class="d-flex flex-wrap align-center mt-3 motion-actions">
++                <v-btn v-if="!running" color="primary" :disabled="locked || !valid" @click="start">
++                    {{ $t(mode === 'field' ? 'Tmc9660.Motion.CompareSpeeds' : 'Tmc9660.Motion.Run') }}
++                </v-btn>
++                <v-btn v-else outlined :disabled="busy || cancelling" @click="cancel">
++                    {{ $t('Tmc9660.Motion.Stop') }}
++                </v-btn>
++                <v-btn v-if="csv" text :disabled="busy || running" @click="exportCsv">
++                    {{ $t('Tmc9660.ScopeExport') }}
++                </v-btn>
++                <v-btn v-if="showApply" outlined :disabled="locked || applied" @click="apply">
++                    {{ $t('Tmc9660.Motion.ApplyStep') }}
++                </v-btn>
++            </div>
++
++            <v-alert
++                v-if="trial.state === 'complete' && trial.mode === 'field'"
++                :type="gainResult === null ? 'info' : 'success'"
++                text
++                dense
++                class="mt-4 mb-0">
++                {{ fieldResultMessage }}
++                <p v-if="result.field_recommended && gainResult !== null" class="mt-1 mb-0">
++                    {{
++                        $t('Tmc9660.Motion.FieldWinner', {
++                            gain: result.field_recommended.gain,
++                            threshold: result.field_recommended.threshold,
++                            flux: result.field_recommended.flux_cap,
++                        })
++                    }}
++                </p>
++            </v-alert>
++            <tmc9660-trace
++                v-if="fieldLines.length"
++                class="mt-4"
++                :lines="fieldLines"
++                :x-label="String($t('Tmc9660.Motion.CommandedSpeed'))"
++                :unit="String($t('Tmc9660.Motion.MeasuredSpeed'))"
++                show-symbols />
++            <details v-if="result.runs && result.runs.length" class="mt-4">
++                <summary>{{ $t('Tmc9660.Motion.RunDetails') }}</summary>
++                <v-simple-table class="mt-2" dense>
++                    <thead>
++                        <tr>
++                            <th v-for="header in runHeaders" :key="header">{{ $t('Tmc9660.Motion.' + header) }}</th>
++                        </tr>
++                    </thead>
++                    <tbody>
++                        <tr v-for="(run, index) in result.runs" :key="index">
++                            <td>
++                                {{ runLabel(run) }}
++                                <span v-if="run.phase === 'recheck'" class="text--secondary">
++                                    {{ $t('Tmc9660.Motion.Recheck') }}
++                                </span>
++                            </td>
++                            <td>{{ display(run.requested_speed, 1) }}</td>
++                            <td>{{ display(run.measured_speed, 1) }}</td>
++                            <td>{{ display(run.peak_error, 3) }}</td>
++                            <td>{{ display(run.flux_ma, 0) }}</td>
++                            <td>{{ display(run.peak_current_ma, 0) }}</td>
++                            <td>{{ $t(run.tracked ? 'Tmc9660.Motion.Tracked' : 'Tmc9660.Motion.TrackingLimit') }}</td>
++                        </tr>
++                    </tbody>
++                </v-simple-table>
++            </details>
++
++            <template v-if="result.trace && result.trace.length">
++                <div class="d-flex flex-wrap mt-4">
++                    <div class="motion-chart">
++                        <tmc9660-trace
++                            :lines="pathLines"
++                            :x-label="$t('Tmc9660.Motion.AxisX')"
++                            :unit="$t('Tmc9660.Motion.AxisY')" />
++                    </div>
++                    <div class="motion-chart"><tmc9660-trace :lines="errorLines" unit="mm" /></div>
++                </div>
++                <p class="text--secondary mt-2 mb-0">
++                    {{
++                        $t('Tmc9660.Motion.PathResult', {
++                            error: display(result.peak_error, 3),
++                            time: display(result.timing_ms, 1),
++                        })
++                    }}
++                </p>
++            </template>
++
++            <template v-if="result.cells && result.cells.length">
++                <v-simple-table dense class="mt-4 motion-drag-map">
++                    <tbody>
++                        <tr v-for="row in dragGrid" :key="row.index">
++                            <th>{{ $t('Tmc9660.Motion.AxisY') }} {{ display(row.y, 1) }}</th>
++                            <td
++                                v-for="(cell, index) in row.cells"
++                                :key="index"
++                                :style="cellColor(cell)"
++                                :title="cellTitle(cell)">
++                                {{ cell ? display(cell.a_ma + cell.b_ma, 0) : '—' }}
++                            </td>
++                        </tr>
++                    </tbody>
++                </v-simple-table>
++                <p class="text--secondary mt-2 mb-0">{{ $t('Tmc9660.Motion.DragResult') }}</p>
++            </template>
++        </v-card-text>
++    </v-card>
++</template>
++
++<script lang="ts">
++import { Component, Prop, Vue } from 'vue-property-decorator'
++import Tmc9660Trace from '@/components/tmc9660/Tmc9660Trace.vue'
++import { demoMotionResult, fieldSpeedLines, motionCsv, motionErrorLines, speedGain } from '@/plugins/tmc9660-motion'
++import type { DragCell, MotionMode, MotionResult, MotionRun } from '@/plugins/tmc9660-motion'
++import type { ToolRequest } from '@/plugins/tmc9660-setup'
++import { downloadScopeCsv } from '@/plugins/tmc9660-workbench'
++
++interface MotionSettings {
++    voltage_limit: number
++    current_limit_ma: number
++    field_gain: number
++    field_threshold: number
++    paired: boolean
++    step: {
++        velocity_feedforward: number
++        step_extrapolation: number
++        step_timeout_ms: number
++        step_extrapolation_max_erpm: number
++    }
++}
++
++interface Trial {
++    state: 'idle' | 'running' | 'complete' | 'cancelled' | 'failed'
++    id?: string
++    mode?: MotionMode
++    error?: string
++    progress?: string
++    result?: MotionResult
++}
++
++const demoSettings: MotionSettings = {
++    voltage_limit: 16383,
++    current_limit_ma: 1200,
++    field_gain: 0,
++    field_threshold: 32767,
++    paired: true,
++    step: {
++        velocity_feedforward: 0,
++        step_extrapolation: 0,
++        step_timeout_ms: 1000,
++        step_extrapolation_max_erpm: 2147483647,
++    },
++}
++
++@Component({ components: { Tmc9660Trace } })
++export default class Tmc9660MotionTests extends Vue {
++    @Prop({ type: Function, required: true }) readonly requestTool!: ToolRequest
++    @Prop(Boolean) readonly disabled!: boolean
++    @Prop(Boolean) readonly demo!: boolean
++    @Prop(Boolean) readonly showTitle!: boolean
++    @Prop({ type: Array, default: () => ['field', 'step', 'corexy', 'drag'] }) readonly allowedModes!: MotionMode[]
++
++    mode: MotionMode = 'field'
++    advanced = false
++    size = '40'
++    speed = '60'
++    high = '100'
++    steps = '3'
++    tolerance = '0.1'
++    gain = '1'
++    autoField = true
++    threshold = ''
++    flux = ''
++    feedforward = false
++    extrapolation = false
++    timeout = ''
++    maxErpm = ''
++    rows = '4'
++    columns = '6'
++    busy = false
++    otherTestRunning = false
++    cancelling = false
++    applied = false
++    error = ''
++    settings: MotionSettings | null = null
++    trial: Trial = { state: 'idle' }
++    readonly runHeaders = [
++        'RunLabel',
++        'CommandedSpeed',
++        'MeasuredSpeed',
++        'PeakError',
++        'FluxCurrent',
++        'PeakCurrent',
++        'Tracking',
++    ]
++    private timer?: ReturnType<typeof setTimeout>
++    private closed = false
++
++    get modes() {
++        return [
++            { value: 'field', text: this.$t('Tmc9660.Motion.Field') },
++            { value: 'step', text: this.$t('Tmc9660.Motion.Step') },
++            { value: 'corexy', text: this.$t('Tmc9660.Motion.CoreXY'), disabled: !this.settings?.paired },
++            { value: 'drag', text: this.$t('Tmc9660.Motion.Drag'), disabled: !this.settings?.paired },
++        ].filter((option) => this.allowedModes.includes(option.value as MotionMode))
++    }
++
++    get running() {
++        return this.trial.state === 'running'
++    }
++    get locked() {
++        return this.disabled || this.running || this.otherTestRunning || this.busy
++    }
++    get comparison() {
++        return this.mode === 'field' || this.mode === 'step'
++    }
++    get result() {
++        return this.trial.result ?? {}
++    }
++    get csv() {
++        return motionCsv(this.result)
++    }
++    get gainResult() {
++        return speedGain(this.result)
++    }
++    get fieldLines() {
++        return this.trial.mode === 'field' ? fieldSpeedLines(this.result.runs ?? [], this.runLabel) : []
++    }
++    get fieldResultMessage() {
++        const verification = this.result.field_verification
++        if (this.gainResult !== null) {
++            const message = verification === 'confirmed' ? 'ConfirmedGain' : 'GainResult'
++            return this.$t('Tmc9660.Motion.' + message, { gain: this.display(this.gainResult, 1) })
++        }
++        if (verification && verification !== 'confirmed') return this.$t('Tmc9660.Motion.Verification.' + verification)
++        return this.$t('Tmc9660.Motion.Inconclusive')
++    }
++    get showApply() {
++        return (
++            !this.demo && this.trial.mode === 'step' && this.trial.state === 'complete' && this.result.candidate_tracked
++        )
++    }
++
++    get valid() {
++        if (!this.settings || !this.numberIn(this.size, 1, 1000) || !this.numberIn(this.speed, 1, Infinity))
++            return false
++        if (this.comparison && !this.numberIn(this.tolerance, 0.001, 10)) return false
++        if (this.mode === 'field') {
++            return (
++                this.numberIn(this.high, Number(this.speed), Infinity) &&
++                this.integerIn(this.steps, 2, 8) &&
++                (this.autoField ||
++                    (this.integerIn(this.gain, 1, 32767) &&
++                        this.integerIn(this.threshold, 1, this.settings.voltage_limit - 1))) &&
++                this.integerIn(this.flux, 1, this.settings.current_limit_ma - 1)
++            )
++        }
++        if (this.mode === 'step')
++            return this.integerIn(this.timeout, 1, 2000) && this.integerIn(this.maxErpm, 0, 2147483647)
++        if (this.mode === 'drag')
++            return this.settings.paired && this.integerIn(this.rows, 2, 8) && this.integerIn(this.columns, 2, 12)
++        return this.settings.paired
++    }
++
++    get pathLines() {
++        const trace = this.result.trace ?? []
++        return [
++            {
++                name: String(this.$t('Tmc9660.Motion.TargetPath')),
++                data: trace.map((row) => [row[1], row[2]] as [number, number]),
++            },
++            {
++                name: String(this.$t('Tmc9660.Motion.EstimatedPath')),
++                data: trace.map((row) => [row[3], row[4]] as [number, number]),
++            },
++        ]
++    }
++
++    get errorLines() {
++        return motionErrorLines(
++            this.result.trace ?? [],
++            String(this.$t('Tmc9660.Motion.ErrorX')),
++            String(this.$t('Tmc9660.Motion.ErrorY'))
++        )
++    }
++
++    get dragGrid() {
++        const cells = this.result.cells ?? []
++        return Array.from({ length: this.result.rows ?? 0 }, (_, index) => {
++            const row = (this.result.rows ?? 0) - 1 - index
++            const members = cells.filter((cell) => cell.row === row)
++            return {
++                index: row,
++                y: members[0]?.y,
++                cells: Array.from({ length: this.result.columns ?? 0 }, (_, column) =>
++                    members.find((cell) => cell.column === column)
++                ),
++            }
++        })
++    }
++
++    get maxDrag() {
++        return Math.max(1, ...(this.result.cells ?? []).map((cell) => cell.a_ma + cell.b_ma))
++    }
++
++    created() {
++        this.mode = this.allowedModes[0] ?? 'field'
++    }
++
++    mounted() {
++        void this.load()
++    }
++
++    beforeDestroy() {
++        this.closed = true
++        if (this.timer) clearTimeout(this.timer)
++    }
++
++    display(value: number | undefined | null, digits: number) {
++        return value == null ? '—' : value.toFixed(digits)
++    }
++
++    runLabel(run: MotionRun) {
++        if (run.label === 'baseline') return String(this.$t('Tmc9660.Motion.Baseline'))
++        if (run.gain === undefined) return String(this.$t('Tmc9660.Motion.Candidate'))
++        return String(this.$t('Tmc9660.Motion.FieldProfile', { gain: run.gain, threshold: run.threshold }))
++    }
++
++    numberIn(value: string, lo: number, hi: number) {
++        const number = Number(value)
++        return value.trim().length > 0 && Number.isFinite(number) && lo <= number && number <= hi
++    }
++
++    integerIn(value: string, lo: number, hi: number) {
++        return this.numberIn(value, lo, hi) && Number.isInteger(Number(value))
++    }
++
++    cellColor(cell?: DragCell) {
++        return cell
++            ? { backgroundColor: 'rgba(255, 152, 0, ' + (0.08 + (0.58 * (cell.a_ma + cell.b_ma)) / this.maxDrag) + ')' }
++            : {}
++    }
++
++    cellTitle(cell?: DragCell) {
++        return cell
++            ? 'X ' +
++                  this.display(cell.x, 1) +
++                  ' mm, Y ' +
++                  this.display(cell.y, 1) +
++                  ' mm · A ' +
++                  this.display(cell.a_ma, 0) +
++                  ' mA · B ' +
++                  this.display(cell.b_ma, 0) +
++                  ' mA'
++            : ''
++    }
++
++    async load() {
++        if (!this.demo) await this.poll()
++        await this.run(async () => {
++            const settings = this.demo ? demoSettings : ((await this.requestTool('motion_settings')) as MotionSettings)
++            this.settings = settings
++            this.gain = String(settings.field_gain || 1)
++            this.threshold = String(
++                settings.field_threshold < settings.voltage_limit
++                    ? settings.field_threshold
++                    : Math.floor(settings.voltage_limit * 0.95)
++            )
++            this.feedforward = Boolean(settings.step.velocity_feedforward)
++            this.extrapolation = Boolean(settings.step.step_extrapolation)
++            this.timeout = String(settings.step.step_timeout_ms)
++            this.maxErpm = String(settings.step.step_extrapolation_max_erpm)
++            if (this.demo) this.flux = '120'
++        })
++    }
++
++    async poll() {
++        if (this.timer) clearTimeout(this.timer)
++        await this.run(async () => {
++            const trial = (await this.requestTool('motion_status')) as Trial
++            if (this.closed) return
++            if (trial.mode && !this.allowedModes.includes(trial.mode)) {
++                this.otherTestRunning = trial.state === 'running'
++                if (this.running) this.trial = { state: 'idle', result: this.trial.result }
++                this.cancelling = false
++                return
++            }
++            this.otherTestRunning = false
++            if (!this.trial.id && trial.mode) this.mode = trial.mode
++            this.trial = trial
++            if (!this.running) this.cancelling = false
++        })
++        if (!this.closed && (this.running || this.otherTestRunning)) {
++            this.timer = setTimeout(() => void this.poll(), 750)
++        }
++    }
++
++    async start() {
++        if (!this.valid || this.locked) return
++        this.applied = false
++        const size = Number(this.size),
++            speed = Number(this.speed),
++            high = Number(this.high)
++        if (this.demo) {
++            this.trial = {
++                state: 'complete',
++                mode: this.mode,
++                result: demoMotionResult(this.mode, size, speed, high, Number(this.rows), Number(this.columns)),
++            }
++            return
++        }
++        await this.run(async () => {
++            this.trial = (await this.requestTool('motion_start', {
++                mode: this.mode,
++                settings: {
++                    size,
++                    speed,
++                    end_speed: high,
++                    steps: Number(this.steps),
++                    tolerance: Number(this.tolerance),
++                    auto: this.autoField,
++                    gain: Number(this.gain),
++                    threshold: Number(this.threshold),
++                    flux: Number(this.flux),
++                    rows: Number(this.rows),
++                    columns: Number(this.columns),
++                    step: {
++                        velocity_feedforward: Number(this.feedforward),
++                        step_extrapolation: Number(this.extrapolation),
++                        step_timeout_ms: Number(this.timeout),
++                        step_extrapolation_max_erpm: Number(this.maxErpm),
++                    },
++                },
++            })) as Trial
++        })
++        if (!this.closed && this.running) this.timer = setTimeout(() => void this.poll(), 500)
++    }
++
++    async cancel() {
++        if (!this.trial.id || this.busy) return
++        await this.run(async () => {
++            await this.requestTool('motion_cancel', { id: this.trial.id })
++            this.cancelling = true
++        })
++    }
++
++    async apply() {
++        if (!this.showApply || this.locked || this.applied) return
++        await this.run(async () => {
++            await this.requestTool('motion_apply_step', { id: this.trial.id })
++            this.applied = true
++        })
++    }
++
++    exportCsv() {
++        if (this.csv) downloadScopeCsv(this.csv, 'tmc9660-' + this.trial.mode + (this.demo ? '-demo' : '') + '.csv')
++    }
++
++    async run(action: () => Promise<void>) {
++        if (this.closed || this.busy) return
++        this.busy = true
++        this.error = ''
++        try {
++            await action()
++        } catch (error) {
++            this.error = error instanceof Error ? error.message : String(error)
++        } finally {
++            this.busy = false
++        }
++    }
++}
++</script>
++
++<style scoped>
++.motion-inputs,
++.motion-actions {
++    gap: 12px;
++}
++.motion-inputs > * {
++    flex: 1 1 140px;
++    min-width: 130px;
++}
++.motion-chart {
++    flex: 1 1 320px;
++    min-width: min(100%, 320px);
++}
++.motion-drag-map td {
++    text-align: center;
++    font-variant-numeric: tabular-nums;
++}
++</style>
 diff --git a/src/components/tmc9660/Tmc9660Parameters.vue b/src/components/tmc9660/Tmc9660Parameters.vue
 new file mode 100644
+index 0000000..793b26d
 --- /dev/null
 +++ b/src/components/tmc9660/Tmc9660Parameters.vue
-@@ -0,0 +1,348 @@
+@@ -0,0 +1,344 @@
 +<template>
 +    <div>
 +        <v-alert v-if="error" type="error" text dense>{{ error }}</v-alert>
@@ -1539,9 +3050,6 @@ new file mode 100644
 +                                {{ $t('Tmc9660.Setup.ApplyProfile') }}
 +                            </v-btn>
 +                        </template>
-+                        <v-btn v-if="!bench && canSave" text :disabled="busy" @click="$emit('save')">
-+                            {{ $t('Tmc9660.Save') }}
-+                        </v-btn>
 +                    </v-card-text>
 +                </v-card>
 +            </v-col>
@@ -1576,7 +3084,6 @@ new file mode 100644
 +    @Prop(Boolean) readonly bench!: boolean
 +    @Prop(Boolean) readonly disabled!: boolean
 +    @Prop(Boolean) readonly canWrite!: boolean
-+    @Prop(Boolean) readonly canSave!: boolean
 +
 +    kind: ReadKind = 'axis'
 +    numberText = '290'
@@ -1786,6 +3293,7 @@ new file mode 100644
 +</style>
 diff --git a/src/components/tmc9660/Tmc9660Scope.vue b/src/components/tmc9660/Tmc9660Scope.vue
 new file mode 100644
+index 0000000..47a389c
 --- /dev/null
 +++ b/src/components/tmc9660/Tmc9660Scope.vue
 @@ -0,0 +1,226 @@
@@ -2017,6 +3525,7 @@ new file mode 100644
 +</script>
 diff --git a/src/components/tmc9660/Tmc9660Scripts.vue b/src/components/tmc9660/Tmc9660Scripts.vue
 new file mode 100644
+index 0000000..9bf591b
 --- /dev/null
 +++ b/src/components/tmc9660/Tmc9660Scripts.vue
 @@ -0,0 +1,219 @@
@@ -2241,9 +3750,10 @@ new file mode 100644
 +</style>
 diff --git a/src/components/tmc9660/Tmc9660Trace.vue b/src/components/tmc9660/Tmc9660Trace.vue
 new file mode 100644
+index 0000000..0e465cd
 --- /dev/null
 +++ b/src/components/tmc9660/Tmc9660Trace.vue
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,52 @@
 +<template>
 +    <e-chart :option="options" :init-options="{ renderer: 'svg' }" autoresize style="height: 205px; width: 100%" />
 +</template>
@@ -2259,18 +3769,21 @@ new file mode 100644
 +    @Prop({ type: Array, required: true }) readonly lines!: Trace[]
 +    @Prop({ type: String, required: true }) readonly unit!: string
 +    @Prop({ type: String, default: '' }) readonly xLabel!: string
++    @Prop(Boolean) readonly showSymbols!: boolean
 +
 +    get options(): EChartsOption {
 +        const axis = { color: this.fgColorMid }
 +        return {
 +            animation: false,
 +            color: ['#2196f3', '#ff9800', '#4caf50', '#ab75dd'],
-+            grid: { top: 55, bottom: 10, left: 8, right: 30, containLabel: true },
++            grid: { top: 55, bottom: this.xLabel ? 28 : 10, left: 8, right: 30, containLabel: true },
 +            tooltip: { trigger: 'axis', valueFormatter: (value) => String(value) },
-+            legend: { top: 0, textStyle: axis },
++            legend: { type: 'scroll', top: 0, textStyle: axis },
 +            xAxis: {
 +                type: 'value',
 +                name: this.xLabel || String(this.$t('Tmc9660.Seconds')),
++                nameLocation: this.xLabel ? 'middle' : 'end',
++                nameGap: this.xLabel ? 26 : 8,
 +                axisLabel: axis,
 +                nameTextStyle: axis,
 +                scale: true,
@@ -2283,12 +3796,18 @@ new file mode 100644
 +                splitLine: { lineStyle: { color: this.fgColorFaint } },
 +                scale: true,
 +            },
-+            series: this.lines.map((line) => ({ ...line, type: 'line', showSymbol: false, lineStyle: { width: 2 } })),
++            series: this.lines.map((line) => ({
++                ...line,
++                type: 'line',
++                showSymbol: this.showSymbols,
++                lineStyle: { width: 2 },
++            })),
 +        }
 +    }
 +}
 +</script>
 diff --git a/src/locales/en.json b/src/locales/en.json
+index 538ceb4..f679763 100644
 --- a/src/locales/en.json
 +++ b/src/locales/en.json
 @@ -1105,6 +1105,7 @@
@@ -2299,7 +3818,7 @@ diff --git a/src/locales/en.json b/src/locales/en.json
          "Webcam": "Webcam"
      },
      "ScrewsTiltAdjust": {
-@@ -1637,5 +1638,328 @@
+@@ -1637,5 +1638,554 @@
          "Variable": "Variable",
          "Video": "Video"
      },
@@ -2318,6 +3837,7 @@ diff --git a/src/locales/en.json b/src/locales/en.json
 +        "AutotuneApply": "Apply to demo motor",
 +        "AutotuneBefore": "Initial response",
 +        "AutotuneDemoHint": "The demo uses a simulated step response to test P and I candidates for the selected loop.",
++        "AutotuneFlux": "Flux current",
 +        "AutotuneI": "I gain",
 +        "AutotuneLoop": "Control loop",
 +        "AutotuneNoImprovement": "This search found no candidate that improved the response.",
@@ -2367,12 +3887,228 @@ diff --git a/src/locales/en.json b/src/locales/en.json
 +        "FastTrigger": "Trigger",
 +        "FastTriggerSource": "Trigger channel",
 +        "Fault": "The drive reports a fault.",
++        "Foc": {
++            "Apply": "Apply filter",
++            "ApplyOverload": "Apply I²t limits",
++            "Bus": "Bus voltage",
++            "CaptureCurrent": "FOC winding current",
++            "CaptureThermal": "I²t motor load",
++            "CaptureVoltage": "FOC voltage outputs",
++            "Coefficient": "Q4.20 coefficient",
++            "Coefficients": "Filter coefficients",
++            "CurrentCaps": "Torque / flux current caps",
++            "DriveVoltage": "X / Y / q-axis voltage outputs (raw)",
++            "FilterRate": "Filter sample rate {rate} Hz",
++            "FilterSource": "Filter signal",
++            "Frequency": "Notch frequency",
++            "InUse": "In use",
++            "LimitOff": "Protection currently off",
++            "LimitOn": "Protection currently on",
++            "Long": "Long I²t window",
++            "Notch": "Resonance notch",
++            "NotchHint": "Enter a measured resonance frequency and preview the coefficients. Disable the motors before applying. Compare tracking on a slow move.",
++            "OutputCap": "Voltage output limit (raw)",
++            "Overload": "Winding overload protection (I²t)",
++            "OverloadDuration": "Effective window {duration} s at this PWM rate",
++            "OverloadHint": "Set the two window lengths and energy limits for your motor. A limit of 4294967295 disables that window. Disable the motors before applying.",
++            "OverloadLimit": "Limit (drive units)",
++            "OverloadTime": "Programmed window",
++            "Preview": "Preview",
++            "Pwm": "Motor PWM frequency",
++            "Quality": "Q (higher is narrower)",
++            "Readings": "FOC readings",
++            "Restore": "Restore previous filter",
++            "RestoreOverload": "Restore previous I²t limits",
++            "Sample": "Velocity feedback sample rate",
++            "Short": "Short I²t window",
++            "Tab": "FOC tools",
++            "Temperature": "Drive temperature",
++            "Thermal": "Short / long I²t sums (raw)",
++            "TorqueFilter": "Torque target",
++            "TotalCurrent": "Total winding current",
++            "VelocityFilter": "Velocity feedback",
++            "VoltageQ": "q-axis output",
++            "VoltageX": "X phase output",
++            "VoltageY": "Y phase output"
++        },
++        "FollowingError": "Following error",
++        "Guide": {
++            "All": "PI gains only",
++            "ApplyFull": "Apply verified tune",
++            "Check": {
++                "feedback": "Slow encoder check",
++                "field": "Field weakening",
++                "gains": "FOC control loops",
++                "protection": "Motor protection",
++                "resonance": "Resonance filters",
++                "step": "STEP/DIR response",
++                "verification": "Combined verification"
++            },
++            "CheckState": {
++                "already_enabled": "Using the active field weakening settings",
++                "cancelled": "Stopped",
++                "commissioned": "Using the commissioned current and I²t limits",
++                "confirmed": "Passed repeat runs in both directions",
++                "failed": "Stopped at this check",
++                "no_flux_budget": "Needs a commissioned flux cap and current limit",
++                "no_resonance": "No repeatable ringing detected",
++                "range_limited": "The test area was too short for a steady-speed comparison",
++                "rejected": "Outside the tracking or current limits",
++                "requires_corexy": "The speed sweep requires CoreXY",
++                "running": "Testing",
++                "unchanged": "Kept the starting settings",
++                "verified": "Verified",
++                "waiting": "Waiting"
++            },
++            "Combined": "The combined settings passed a tracking check. Position RMS error went from {before} to {after} drive units.",
++            "CombinedRejected": "The combined settings exceeded the tracking or current limits. The original settings are restored.",
++            "ControlClocks": "{poles} pole pairs · current {current} kHz · velocity {velocity} kHz · position {position} kHz",
++            "Current": "Use a box size and speed you have already run successfully.",
++            "CurrentDelay": "Measured current response delay {delay} ms.",
++            "CurrentUnits": "Current-loop tracking errors are in mA.",
++            "DefaultMove": "Uses a 40 mm XY test box and a 75 mm/s speed cap. Allow several minutes for the drive to record and download the tests.",
++            "Details": "Show trial details",
++            "DriverUnits": "Following errors are reported in drive units.",
++            "FieldGraph": "Field weakening speed comparison",
++            "FluxSettling": "Settling (ms)",
++            "Full": "Full autotune",
++            "FullRestored": "The starting settings are restored. Apply the verified tune to stage it for Save tuning.",
++            "LatestMove": "{loop} · latest capture",
++            "LoadFit": "The load fit explains {correlation}% of measured current variation. The acceleration component was {current} mA RMS.",
++            "MaxTestSpeed": "Maximum test speed",
++            "MeasuredFlux": "Measured flux current",
++            "MeasuredTorque": "Measured torque current",
++            "NotchResult": "{bank} notch at {frequency} Hz reduced ringing by {reduction}% in both directions.",
++            "P95": "95th percentile error",
++            "PassGraph": "{loop} · tracking by trial",
++            "PeakCurrent": "Peak total (mA)",
++            "PeakError": "Peak error",
++            "Preflight": "Use a commissioned two-phase stepper with aligned ABN feedback and a verified current limit. Home X and Y and center the toolhead in a clear area.",
++            "Rejected": "Outside comparison limits",
++            "Search": "Set the test box and maximum speed or select an individual loop. The Pi repeats promising runs before offering settings to apply.",
++            "SeparateFlux": "Separate flux gains are enabled. See the flux stage for its measured response.",
++            "Stage": {
++                "baseline": "Baseline",
++                "baseline_check": "Baseline recheck",
++                "refine": "Fine search",
++                "search": "Gain search",
++                "verify": "Candidate recheck"
++            },
++            "StageGains": "Verified P {p} and I {i}",
++            "StageResult": "Stage result",
++            "StageState": {
++                "cancelled": "Stopped",
++                "complete": "Kept the baseline",
++                "failed": "Check the test error",
++                "idle": "Waiting",
++                "running": "Testing",
++                "skipped": "The move did not excite this loop enough to tune it"
++            },
++            "Start": "Start autotune",
++            "Starting": "Recording the original tracking baseline",
++            "Tab": "Autotune",
++            "TestSettings": "Test settings",
++            "Tracking": "Complete autotune tests current, velocity and position in order. Choose an individual loop to tune it separately.",
++            "TrackingTrace": "Tracking error",
++            "Verify": "Apply the verified gains, check a repeat move, then save them to printer.cfg."
++        },
 +        "Initialize": "Initialize",
 +        "InputVoltage": "Input voltage",
 +        "InvalidScopeParameters": "Enter up to four parameter numbers from 0 to 4095, separated by commas.",
++        "Live": {
++            "Angle": "Shaft angle within one turn",
++            "Counts": "Encoder counts",
++            "EncoderTitle": "Encoder live graphs",
++            "Pause": "Pause",
++            "ReadFailed": "Could not read {motors}. Retrying while this panel is open.",
++            "Resume": "Resume",
++            "SecondsAgo": "Time from latest (s)",
++            "Signal": "Signal",
++            "Title": "Live graphs",
++            "Waiting": "Waiting for drive readings",
++            "Window": "Last {seconds} seconds"
++        },
 +        "Milliseconds": "Milliseconds",
++        "Motion": {
++            "ApplyStep": "Apply tested STEP/DIR settings",
++            "AutoField": "Find field-weakening settings automatically",
++            "AutoSettings": "Automatic settings",
++            "AxisX": "X (mm)",
++            "AxisY": "Y (mm)",
++            "Baseline": "Baseline",
++            "Box": "XY test box",
++            "Candidate": "Candidate",
++            "Columns": "Drag columns",
++            "CommandedSpeed": "Commanded (mm/s)",
++            "CompareSpeeds": "Compare speeds",
++            "ConfirmedGain": "Confirmed a {gain} mm/s speed gain with field weakening.",
++            "CoreXY": "CoreXY path error",
++            "Drag": "Drag map",
++            "DragResult": "Cells show combined torque-producing current in mA from steady passes in both directions. Hover for each motor and location.",
++            "EndSpeed": "Highest test speed",
++            "ErrorX": "X error",
++            "ErrorY": "Y error",
++            "EstimatedPath": "Encoder estimate",
++            "Extrapolation": "STEP extrapolation",
++            "Feedforward": "Velocity feedforward",
++            "Field": "Field Weakening",
++            "FieldGain": "Field weakening I gain",
++            "FieldHint": "Compare speed with field weakening off and on. The test rechecks the fastest result before recommending settings and then restores the original settings.",
++            "FieldPosition": "Home X and Y and center the toolhead in a clear area before starting.",
++            "FieldProfile": "Gain {gain} · threshold {threshold}",
++            "FieldWinner": "Best tested settings use gain {gain}, threshold {threshold}, and a {flux} mA flux cap. The drive’s original settings were restored.",
++            "FluxBelow": "Enter a cap below {limit} mA.",
++            "FluxCap": "Flux current cap",
++            "FluxCurrent": "Cruise flux (mA)",
++            "GainResult": "Tracked {gain} mm/s faster with field weakening.",
++            "Inconclusive": "Speed gain unconfirmed in this sweep.",
++            "ManualSettings": "Manual settings",
++            "MaxErpm": "Extrapolation speed limit",
++            "MeasuredSpeed": "Measured (mm/s)",
++            "OtherTest": "Another motion test is running on this motor.",
++            "PathResult": "Peak estimated shaft-based XY error {error} mm. UART capture timing allowance {time} ms.",
++            "PeakCurrent": "Peak total (mA)",
++            "PeakError": "Peak error (mm)",
++            "PositionHint": "Home X and Y and center the toolhead in a clear area. The test moves inside the selected box. Comparison settings are restored when the test finishes.",
++            "Recheck": "(recheck)",
++            "Rows": "Drag rows",
++            "Run": "Run test",
++            "RunDetails": "Run details",
++            "RunLabel": "Settings",
++            "SpeedSteps": "Speed steps",
++            "StartSpeed": "Starting speed",
++            "Step": "STEP/DIR response",
++            "Stop": "Stop after current pass",
++            "SweepSettings": "{size} mm box · {steps} speed steps · {mode}",
++            "Tab": "Motion tests",
++            "TargetPath": "Drive target",
++            "Threshold": "Voltage threshold (drive units)",
++            "Timeout": "Step timeout",
++            "Tolerance": "Tracking error limit",
++            "Tracked": "Passed",
++            "Tracking": "Tracking",
++            "TrackingLimit": "Outside limits or cruise not reached",
++            "Verification": {
++                "baseline_changed": "The baseline tracked a higher speed on the recheck. Speed gain remains unconfirmed.",
++                "baseline_untracked": "The baseline fell outside the tracking limit at the starting speed.",
++                "candidate_changed": "The fastest candidate gave a different result on its recheck. Speed gain remains unconfirmed.",
++                "no_gain": "Speed gain unconfirmed in this sweep.",
++                "range_limited": "The baseline tracked the highest speed in this sweep.",
++                "recheck_missing_cruise": "The baseline recheck needs a steady-speed capture to confirm the comparison."
++            },
++            "VoltageBelow": "Enter a threshold below {limit}."
++        },
 +        "MotionPattern": "XY test pattern",
 +        "Motor": "Motor",
++        "Navigation": {
++            "BenchSetup": "Setup",
++            "Diagnostics": "Diagnostics",
++            "Foc": "FOC settings",
++            "Live": "Live View",
++            "Manual": "Manual gains and current",
++            "PathTests": "Path and drag tests",
++            "Tool": "Diagnostic tool"
++        },
 +        "NoDrivers": "Configure a TMC9660 printer axis or bench connection to use the hardware tools.",
 +        "NotInitialized": "Initialize the drive with the motors disabled.",
 +        "Parameter": "Parameter",
@@ -2599,6 +4335,14 @@ diff --git a/src/locales/en.json b/src/locales/en.json
 +                "Overflow": "CORDIC overflow",
 +                "Zero": "Programmed zero (counts)"
 +            },
++            "SpiActive": "SPI velocity feedback is active in drive RAM. Rehome and check a slow move before tuning.",
++            "SpiBegin": "Start SPI check",
++            "SpiEnable": "Verify and use SPI",
++            "SpiFeedback": "SPI velocity feedback",
++            "SpiFeedbackHelp": "Enable SPI0 in the drive’s boot configuration first. Disable the motors to compare the SPI sensor against aligned ABN1 feedback. ABN1 still supplies commutation and position.",
++            "SpiInactive": "SPI velocity feedback is off.",
++            "SpiMove": "Move the selected motor by hand a small amount, less than a quarter turn. Stop, then verify.",
++            "SpiRestore": "Restore previous feedback",
 +            "StartTrials": "Run XY gain trials",
 +            "StoppingTrials": "Stopping after this move",
 +            "StopScript": "Stop and disable drive",
@@ -2617,12 +4361,13 @@ diff --git a/src/locales/en.json b/src/locales/en.json
 +            "XySelect": "Select stepper_x or stepper_y to run XY gain trials.",
 +            "Yes": "Yes"
 +        },
++        "Speed": "Actual velocity",
 +        "TargetFlux": "Target flux current",
 +        "TargetPosition": "Target position",
 +        "TargetTorque": "Target torque current",
 +        "TargetVelocity": "Target velocity",
 +        "TryDemo": "Try demo",
-+        "Tuning": "TMC9660 tuning",
++        "Tuning": "Tuning",
 +        "Unavailable": "—",
 +        "Value": "Value",
 +        "VelocityError": "Velocity PI error",
@@ -2631,9 +4376,10 @@ diff --git a/src/locales/en.json b/src/locales/en.json
  }
 diff --git a/src/pages/Tmc9660.vue b/src/pages/Tmc9660.vue
 new file mode 100644
+index 0000000..352071e
 --- /dev/null
 +++ b/src/pages/Tmc9660.vue
-@@ -0,0 +1,609 @@
+@@ -0,0 +1,829 @@
 +<template>
 +    <div>
 +        <v-alert v-if="error" type="error" text>{{ error }}</v-alert>
@@ -2653,198 +4399,292 @@ new file mode 100644
 +        <v-progress-linear v-if="busy" indeterminate color="primary" class="mb-2" />
 +
 +        <v-card v-if="driveOptions.length" outlined class="mb-3">
-+            <v-card-text class="pb-0">
-+                <v-select
-+                    v-model="motor"
-+                    :items="driveOptions"
-+                    :label="$t('Tmc9660.Motor')"
-+                    :disabled="busy"
-+                    outlined
++            <v-card-text>
++                <div class="tmc9660-drive-bar d-flex align-center flex-wrap">
++                    <v-select
++                        v-model="motor"
++                        :items="driveOptions"
++                        :label="$t('Tmc9660.Motor')"
++                        :disabled="busy"
++                        outlined
++                        dense
++                        hide-details
++                        class="tmc9660-motor"
++                        @change="refresh" />
++                    <v-select
++                        v-if="demo && isBench"
++                        v-model="benchMode"
++                        :items="benchModes"
++                        :label="$t('Tmc9660.Setup.Mode')"
++                        outlined
++                        dense
++                        hide-details
++                        class="tmc9660-motor"
++                        @change="benchSection = 'setup'" />
++                    <v-btn
++                        v-if="isAxis && !demo"
++                        icon
++                        :disabled="busy"
++                        :aria-label="$t('Tmc9660.Refresh')"
++                        :title="$t('Tmc9660.Refresh')"
++                        @click="refresh">
++                        <v-icon>{{ mdiRefresh }}</v-icon>
++                    </v-btn>
++                    <v-btn
++                        v-if="isAxis && !demo && activeDrive && !activeDrive.initialized"
++                        small
++                        outlined
++                        :disabled="!canTune"
++                        @click="initialize">
++                        {{ $t('Tmc9660.Initialize') }}
++                    </v-btn>
++                </div>
++                <v-alert v-if="activeDrive?.fault_pin_asserted" type="error" text dense class="mt-3 mb-0">
++                    {{ $t('Tmc9660.Fault') }}
++                </v-alert>
++                <v-alert
++                    v-else-if="activeDrive && !activeDrive.initialized"
++                    type="warning"
++                    text
 +                    dense
-+                    class="tmc9660-motor"
-+                    @change="refresh" />
-+                <v-select
-+                    v-if="demo && motor === 'bench'"
-+                    v-model="benchMode"
-+                    :items="benchModes"
-+                    :label="$t('Tmc9660.Setup.Mode')"
-+                    outlined
-+                    dense
-+                    class="tmc9660-motor"
-+                    @change="benchTool = 0" />
-+                <v-tabs v-if="motor !== 'bench'" v-model="tool" show-arrows>
-+                    <v-tab>{{ $t('Tmc9660.Tuning') }}</v-tab>
-+                    <v-tab>{{ $t('Tmc9660.Scope') }}</v-tab>
-+                    <v-tab>{{ $t('Tmc9660.Autotune') }}</v-tab>
-+                    <v-tab>{{ $t('Tmc9660.FastCapture') }}</v-tab>
-+                    <v-tab>{{ $t('Tmc9660.Setup.EncoderTab') }}</v-tab>
-+                    <v-tab>{{ $t('Tmc9660.Setup.ParametersTab') }}</v-tab>
-+                </v-tabs>
-+                <v-tabs v-else-if="benchMode === 'parameter'" v-model="benchTool" show-arrows>
-+                    <v-tab>{{ $t('Tmc9660.Setup.MotorSetup') }}</v-tab>
-+                    <v-tab>{{ $t('Tmc9660.Setup.EncoderTab') }}</v-tab>
-+                    <v-tab>{{ $t('Tmc9660.Setup.ParametersTab') }}</v-tab>
-+                    <v-tab>{{ $t('Tmc9660.Setup.Scripts') }}</v-tab>
-+                </v-tabs>
++                    class="mt-3 mb-0">
++                    {{ $t('Tmc9660.NotInitialized') }}
++                </v-alert>
++                <div v-if="pendingCount" class="tmc9660-drive-bar d-flex flex-wrap align-center mt-3">
++                    <span>{{ $t('Tmc9660.Pending', { count: pendingCount }) }}</span>
++                    <v-btn small :disabled="!canSave" @click="save">
++                        {{ $t(demo ? 'Tmc9660.SaveDemo' : 'Tmc9660.Save') }}
++                    </v-btn>
++                </div>
 +            </v-card-text>
++            <v-divider v-if="isAxis || (isBench && benchMode === 'parameter')" />
++            <v-tabs v-if="isAxis" v-model="section" show-arrows>
++                <v-tab href="#tuning">{{ $t('Tmc9660.Tuning') }}</v-tab>
++                <v-tab href="#live">{{ $t('Tmc9660.Navigation.Live') }}</v-tab>
++                <v-tab href="#encoder">{{ $t('Tmc9660.Setup.EncoderTab') }}</v-tab>
++                <v-tab href="#diagnostics">{{ $t('Tmc9660.Navigation.Diagnostics') }}</v-tab>
++            </v-tabs>
++            <v-tabs v-else-if="isBench && benchMode === 'parameter'" v-model="benchSection" show-arrows>
++                <v-tab href="#setup">{{ $t('Tmc9660.Navigation.BenchSetup') }}</v-tab>
++                <v-tab href="#encoder">{{ $t('Tmc9660.Setup.EncoderTab') }}</v-tab>
++                <v-tab href="#diagnostics">{{ $t('Tmc9660.Navigation.Diagnostics') }}</v-tab>
++            </v-tabs>
 +        </v-card>
 +
-+        <v-row v-if="motor && motor !== 'bench'" v-show="tool === 0">
-+            <v-col cols="12" md="6">
-+                <v-card>
-+                    <v-card-title>{{ $t('Tmc9660.Tuning') }}</v-card-title>
-+                    <v-card-text>
-+                        <v-select
-+                            v-model="parameter"
-+                            :items="parameters"
-+                            :label="$t('Tmc9660.Parameter')"
-+                            :disabled="busy"
-+                            outlined
-+                            dense
-+                            @change="loadValue" />
-+                        <v-text-field
-+                            v-model="value"
-+                            :label="$t('Tmc9660.Value')"
-+                            :hint="parameter === 'run_current' ? $t('Tmc9660.CurrentHint') : undefined"
-+                            :persistent-hint="parameter === 'run_current'"
-+                            :step="parameter === 'run_current' ? 'any' : 1"
-+                            :disabled="busy"
-+                            type="number"
-+                            outlined
-+                            dense
-+                            @keydown.enter.prevent="apply" />
-+                        <v-alert v-if="!demo && printerIsPrinting" type="info" dense text>
-+                            {{ $t('Tmc9660.WaitForPrint') }}
-+                        </v-alert>
-+                        <div v-if="pendingCount" class="mb-3">{{ $t('Tmc9660.Pending', { count: pendingCount }) }}</div>
-+                        <div class="d-flex flex-wrap align-center">
-+                            <v-btn color="primary" class="mr-2 mb-2" :disabled="!canApply" @click="apply">
-+                                {{ $t('Tmc9660.Apply') }}
-+                            </v-btn>
-+                            <v-btn class="mb-2" :disabled="!canSave" @click="save">
-+                                {{ $t(demo ? 'Tmc9660.SaveDemo' : 'Tmc9660.Save') }}
-+                            </v-btn>
-+                            <v-btn
-+                                v-if="!demo"
-+                                text
-+                                class="mb-2"
-+                                :disabled="busy || printerIsPrinting"
-+                                @click="initialize">
-+                                {{ $t('Tmc9660.Initialize') }}
-+                            </v-btn>
-+                        </div>
-+                    </v-card-text>
-+                </v-card>
-+            </v-col>
-+
-+            <v-col cols="12" md="6">
-+                <v-card>
-+                    <v-card-title>
-+                        {{ $t('Tmc9660.DriveStatus') }}
-+                        <v-spacer />
-+                        <v-btn small text :disabled="busy || !motor" @click="refresh">
-+                            <v-icon left small>{{ mdiRefresh }}</v-icon>
-+                            {{ $t('Tmc9660.Refresh') }}
-+                        </v-btn>
-+                    </v-card-title>
-+                    <v-card-text>
-+                        <v-alert v-if="activeDrive?.fault_pin_asserted" type="error" text dense>
-+                            {{ $t('Tmc9660.Fault') }}
-+                        </v-alert>
-+                        <v-alert v-else-if="activeDrive && !activeDrive.initialized" type="warning" text dense>
-+                            {{ $t('Tmc9660.NotInitialized') }}
-+                        </v-alert>
-+                        <v-simple-table dense>
-+                            <tbody>
-+                                <tr v-for="reading in readings" :key="reading.key">
-+                                    <th scope="row">{{ $t('Tmc9660.Readings.' + reading.key) }}</th>
-+                                    <td class="text-right">{{ reading.value ?? $t('Tmc9660.Unavailable') }}</td>
-+                                </tr>
-+                            </tbody>
-+                        </v-simple-table>
-+                    </v-card-text>
-+                </v-card>
-+            </v-col>
-+        </v-row>
-+        <v-row v-if="motor && motor !== 'bench'" v-show="tool === 1 || tool === 3">
-+            <v-col v-if="!demo && (tool === 1 || tool === 3)" cols="12" lg="4">
-+                <toolhead-control-panel />
-+                <v-card v-if="motor === 'stepper_x' || motor === 'stepper_y'" outlined class="mt-3">
-+                    <v-card-title class="text-subtitle-1">{{ $t('Tmc9660.MotionPattern') }}</v-card-title>
-+                    <v-card-text>
-+                        <v-text-field
-+                            v-model="patternSize"
-+                            :label="$t('Tmc9660.PatternSize')"
-+                            suffix="mm"
-+                            :disabled="busy"
-+                            type="number"
-+                            outlined
-+                            dense />
-+                        <v-text-field
-+                            v-model="patternSpeed"
-+                            :label="$t('Tmc9660.PatternSpeed')"
-+                            suffix="mm/s"
-+                            :disabled="busy"
-+                            type="number"
-+                            outlined
-+                            dense />
-+                        <v-btn color="primary" :disabled="!canRunPattern" @click="runPattern">
-+                            {{ $t('Tmc9660.PatternRun') }}
-+                        </v-btn>
-+                        <p class="text--secondary mt-3 mb-0">{{ $t('Tmc9660.PatternHint') }}</p>
-+                    </v-card-text>
-+                </v-card>
-+            </v-col>
-+            <v-col cols="12" :lg="demo ? 12 : 8">
-+                <tmc9660-scope v-show="tool === 1" :stepper="motor" :demo="demo" />
-+                <tmc9660-fast-capture v-if="tool === 3" :stepper="motor" :demo="demo" />
-+            </v-col>
-+        </v-row>
-+        <div v-if="motor && motor !== 'bench' && tool === 2">
-+            <tmc9660-autotune v-if="demo && activeDrive" :stepper="motor" :drive="activeDrive" @apply="applyDemoTune" />
-+            <tmc9660-live-autotune
-+                v-else-if="motor === 'stepper_x' || motor === 'stepper_y'"
-+                :key="motor + '-autotune'"
-+                :request-tool="requestTool"
-+                :disabled="!canTestAxis"
-+                :can-save="canSave"
-+                @save="save" />
-+            <v-alert v-else type="info" text>
-+                {{ $t('Tmc9660.Setup.XySelect') }}
++        <section v-if="isAxis && section === 'tuning'">
++            <v-alert v-if="!demo && printerIsPrinting" type="info" dense text>
++                {{ $t('Tmc9660.WaitForPrint') }}
 +            </v-alert>
-+        </div>
-+        <tmc9660-encoder
-+            v-if="motor && (motor === 'bench' ? benchMode === 'parameter' && benchTool === 1 : tool === 4)"
-+            :key="motor + '-encoder'"
-+            :request-tool="requestTool"
-+            :bench="motor === 'bench'"
++            <template v-if="supportsXyTools">
++                <tmc9660-live-autotune
++                    :key="motor + '-autotune'"
++                    class="mb-3"
++                    :stepper="motor"
++                    :demo="demo"
++                    :demo-status="demo ? activeDrive?.driver_status : undefined"
++                    :request-tool="requestTool"
++                    :disabled="!demo && !canTestAxis"
++                    @apply-demo="applyDemoTune" />
++                <tmc9660-motion-tests
++                    id="tmc9660-field"
++                    :key="motor + '-field'"
++                    class="mb-3"
++                    :allowed-modes="['field']"
++                    :request-tool="requestTool"
++                    :demo="demo"
++                    :disabled="!demo && !canTestAxis"
++                    show-title />
++            </template>
++            <v-alert v-else type="info" text>{{ $t('Tmc9660.Setup.XySelect') }}</v-alert>
++
++            <v-expansion-panels v-model="tuningPanels" multiple>
++                <v-expansion-panel id="tmc9660-foc">
++                    <v-expansion-panel-header>{{ $t('Tmc9660.Navigation.Foc') }}</v-expansion-panel-header>
++                    <v-expansion-panel-content>
++                        <tmc9660-foc-tools
++                            :key="motor + '-foc'"
++                            :request-tool="requestTool"
++                            :can-read="demo || klipperReadyForGui"
++                            :can-write="!demo && canTune"
++                            @capture="openTool('fast')" />
++                    </v-expansion-panel-content>
++                </v-expansion-panel>
++                <v-expansion-panel>
++                    <v-expansion-panel-header>{{ $t('Tmc9660.Navigation.Manual') }}</v-expansion-panel-header>
++                    <v-expansion-panel-content>
++                        <v-row dense>
++                            <v-col cols="12" sm="6">
++                                <v-select
++                                    v-model="parameter"
++                                    :items="parameters"
++                                    :label="$t('Tmc9660.Parameter')"
++                                    :disabled="!canTune"
++                                    outlined
++                                    dense
++                                    @change="loadValue" />
++                            </v-col>
++                            <v-col cols="12" sm="6">
++                                <v-text-field
++                                    v-model="value"
++                                    :label="$t('Tmc9660.Value')"
++                                    :hint="parameter === 'run_current' ? $t('Tmc9660.CurrentHint') : undefined"
++                                    :persistent-hint="parameter === 'run_current'"
++                                    :step="parameter === 'run_current' ? 'any' : 1"
++                                    :disabled="!canTune"
++                                    type="number"
++                                    outlined
++                                    dense
++                                    @keydown.enter.prevent="apply" />
++                            </v-col>
++                        </v-row>
++                        <v-btn color="primary" :disabled="!canApply" @click="apply">
++                            {{ $t('Tmc9660.Apply') }}
++                        </v-btn>
++                    </v-expansion-panel-content>
++                </v-expansion-panel>
++                <v-expansion-panel v-if="supportsXyTools" id="tmc9660-step">
++                    <v-expansion-panel-header>{{ $t('Tmc9660.Motion.Step') }}</v-expansion-panel-header>
++                    <v-expansion-panel-content>
++                        <tmc9660-motion-tests
++                            :key="motor + '-step'"
++                            :allowed-modes="['step']"
++                            :request-tool="requestTool"
++                            :demo="demo"
++                            :disabled="!demo && !canTestAxis" />
++                    </v-expansion-panel-content>
++                </v-expansion-panel>
++            </v-expansion-panels>
++        </section>
++
++        <template v-if="showEncoder">
++            <tmc9660-live-feedback
++                :key="motor + '-encoder-plot'"
++                :motors="[motor]"
++                :read-bench="readBenchEncoder"
++                :ready="klipperReadyForGui"
++                :demo="demo"
++                class="mb-3"
++                encoder />
++            <tmc9660-encoder
++                :key="motor + '-encoder'"
++                :request-tool="requestTool"
++                :bench="isBench"
++                :demo="demo"
++                :disabled="!canTune" />
++        </template>
++        <tmc9660-live-feedback
++            v-if="isAxis && section === 'live'"
++            :motors="motors"
++            :ready="klipperReadyForGui"
 +            :demo="demo"
-+            :disabled="!canTune"
-+            :can-save="canSave"
-+            @save="save" />
++            all-graphs />
++
++        <section v-if="isAxis" v-show="section === 'diagnostics'">
++            <v-select
++                v-model="diagnostic"
++                :items="diagnosticOptions"
++                :label="$t('Tmc9660.Navigation.Tool')"
++                outlined
++                dense
++                hide-details
++                class="tmc9660-motor mb-3" />
++            <v-card v-if="diagnostic === 'status'" outlined>
++                <v-card-text>
++                    <v-simple-table dense>
++                        <tbody>
++                            <tr v-for="reading in readings" :key="reading.key">
++                                <th scope="row">{{ $t('Tmc9660.Readings.' + reading.key) }}</th>
++                                <td class="text-right">{{ reading.value ?? $t('Tmc9660.Unavailable') }}</td>
++                            </tr>
++                        </tbody>
++                    </v-simple-table>
++                    <v-btn v-if="!demo" text class="mt-3" :disabled="!canTune" @click="initialize">
++                        {{ $t('Tmc9660.Initialize') }}
++                    </v-btn>
++                </v-card-text>
++            </v-card>
++            <v-row v-show="diagnostic === 'scope' || diagnostic === 'fast'">
++                <v-col
++                    v-if="!demo && section === 'diagnostics' && (diagnostic === 'scope' || diagnostic === 'fast')"
++                    cols="12"
++                    lg="4">
++                    <toolhead-control-panel />
++                    <v-card v-if="supportsXyTools" outlined class="mt-3">
++                        <v-card-title class="text-subtitle-1">{{ $t('Tmc9660.MotionPattern') }}</v-card-title>
++                        <v-card-text>
++                            <v-text-field
++                                v-model="patternSize"
++                                :label="$t('Tmc9660.PatternSize')"
++                                suffix="mm"
++                                :disabled="busy"
++                                type="number"
++                                outlined
++                                dense />
++                            <v-text-field
++                                v-model="patternSpeed"
++                                :label="$t('Tmc9660.PatternSpeed')"
++                                suffix="mm/s"
++                                :disabled="busy"
++                                type="number"
++                                outlined
++                                dense />
++                            <v-btn color="primary" :disabled="!canRunPattern" @click="runPattern">
++                                {{ $t('Tmc9660.PatternRun') }}
++                            </v-btn>
++                            <p class="text--secondary mt-3 mb-0">{{ $t('Tmc9660.PatternHint') }}</p>
++                        </v-card-text>
++                    </v-card>
++                </v-col>
++                <v-col cols="12" :lg="demo ? 12 : 8">
++                    <tmc9660-scope
++                        v-show="diagnostic === 'scope'"
++                        :key="motor + '-scope'"
++                        :stepper="motor"
++                        :demo="demo" />
++                    <tmc9660-fast-capture
++                        v-if="section === 'diagnostics' && diagnostic === 'fast'"
++                        :key="motor + '-fast'"
++                        :stepper="motor"
++                        :demo="demo" />
++                </v-col>
++            </v-row>
++            <tmc9660-motion-tests
++                v-if="section === 'diagnostics' && diagnostic === 'motion' && supportsXyTools"
++                :key="motor + '-path'"
++                :allowed-modes="['corexy', 'drag']"
++                :request-tool="requestTool"
++                :demo="demo"
++                :disabled="!demo && !canTestAxis" />
++            <v-alert v-else-if="diagnostic === 'motion'" type="info" text>{{ $t('Tmc9660.Setup.XySelect') }}</v-alert>
++        </section>
++
++        <v-select
++            v-if="isBench && benchMode === 'parameter' && benchSection === 'diagnostics'"
++            v-model="benchDiagnostic"
++            :items="benchDiagnosticOptions"
++            :label="$t('Tmc9660.Navigation.Tool')"
++            outlined
++            dense
++            hide-details
++            class="tmc9660-motor mb-3" />
 +        <tmc9660-parameters
-+            v-if="
-+                motor &&
-+                (motor === 'bench'
-+                    ? benchMode === 'register' || (benchMode === 'parameter' && benchTool === 2)
-+                    : tool === 5)
-+            "
++            v-if="showParameters"
 +            :key="motor + '-parameters-' + benchMode"
 +            :request-tool="requestTool"
-+            :mode="motor === 'bench' ? benchMode : 'parameter'"
-+            :bench="motor === 'bench'"
++            :mode="isBench ? benchMode : 'parameter'"
++            :bench="isBench"
 +            :disabled="busy || (!demo && !klipperReadyForGui)"
-+            :can-write="canTune"
-+            :can-save="canSave"
-+            @save="save" />
++            :can-write="canTune" />
 +        <tmc9660-bench
-+            v-if="motor === 'bench' && (benchMode === 'bootloader' || (benchMode === 'parameter' && benchTool === 0))"
++            v-if="isBench && (benchMode === 'bootloader' || (benchMode === 'parameter' && benchSection === 'setup'))"
 +            :key="benchMode"
 +            :request-tool="requestTool"
 +            :mode="benchMode"
 +            :disabled="busy || (!demo && !klipperReadyForGui)" />
 +        <tmc9660-scripts
-+            v-if="motor === 'bench' && benchMode === 'parameter' && benchTool === 3"
++            v-if="
++                isBench && benchMode === 'parameter' && benchSection === 'diagnostics' && benchDiagnostic === 'scripts'
++            "
 +            :request-tool="requestTool"
 +            :disabled="busy || (!demo && !klipperReadyForGui)" />
 +    </div>
@@ -2855,11 +4695,13 @@ new file mode 100644
 +import { Component, Mixins, Watch } from 'vue-property-decorator'
 +import BaseMixin from '@/components/mixins/base'
 +import ToolheadControlPanel from '@/components/panels/ToolheadControlPanel.vue'
-+import Tmc9660Autotune from '@/components/tmc9660/Tmc9660Autotune.vue'
 +import Tmc9660Bench from '@/components/tmc9660/Tmc9660Bench.vue'
 +import Tmc9660Encoder from '@/components/tmc9660/Tmc9660Encoder.vue'
 +import Tmc9660FastCapture from '@/components/tmc9660/Tmc9660FastCapture.vue'
++import Tmc9660FocTools from '@/components/tmc9660/Tmc9660FocTools.vue'
 +import Tmc9660LiveAutotune from '@/components/tmc9660/Tmc9660LiveAutotune.vue'
++import Tmc9660LiveFeedback from '@/components/tmc9660/Tmc9660LiveFeedback.vue'
++import Tmc9660MotionTests from '@/components/tmc9660/Tmc9660MotionTests.vue'
 +import Tmc9660Parameters from '@/components/tmc9660/Tmc9660Parameters.vue'
 +import Tmc9660Scope from '@/components/tmc9660/Tmc9660Scope.vue'
 +import Tmc9660Scripts from '@/components/tmc9660/Tmc9660Scripts.vue'
@@ -2874,14 +4716,19 @@ new file mode 100644
 +    tuningParameters,
 +} from '@/plugins/tmc9660'
 +
++type Section = 'tuning' | 'live' | 'encoder' | 'diagnostics'
++type Diagnostic = 'status' | 'scope' | 'fast' | 'motion' | 'parameters'
++
 +@Component({
 +    components: {
 +        ToolheadControlPanel,
-+        Tmc9660Autotune,
 +        Tmc9660Bench,
 +        Tmc9660Encoder,
 +        Tmc9660FastCapture,
++        Tmc9660FocTools,
 +        Tmc9660LiveAutotune,
++        Tmc9660LiveFeedback,
++        Tmc9660MotionTests,
 +        Tmc9660Parameters,
 +        Tmc9660Scope,
 +        Tmc9660Scripts,
@@ -2898,9 +4745,13 @@ new file mode 100644
 +    error = ''
 +    message = ''
 +    demo = false
-+    tool = 0
++    section: Section = 'tuning'
++    diagnostic: Diagnostic = 'status'
++    tuningPanels: number[] = []
++    private tuningTarget: 'field' | 'foc' | 'step' | null = null
 +    benchMode: BenchMode | null = null
-+    benchTool = 0
++    benchSection: 'setup' | 'encoder' | 'diagnostics' = 'setup'
++    benchDiagnostic: 'parameters' | 'scripts' = 'parameters'
 +    private demoSetup = createDemoSetup()
 +    patternSize = '40'
 +    patternSpeed = '75'
@@ -2908,6 +4759,53 @@ new file mode 100644
 +
 +    get activeDrive(): Tmc9660Status | undefined {
 +        return this.drives[this.motor]
++    }
++
++    get isBench() {
++        return this.motor === 'bench'
++    }
++
++    get isAxis() {
++        return Boolean(this.motor) && !this.isBench
++    }
++
++    get supportsXyTools() {
++        return this.motor === 'stepper_x' || this.motor === 'stepper_y'
++    }
++
++    get showEncoder() {
++        return this.isBench
++            ? this.benchMode === 'parameter' && this.benchSection === 'encoder'
++            : this.isAxis && this.section === 'encoder'
++    }
++
++    get showParameters() {
++        if (this.isBench) {
++            return (
++                this.benchMode === 'register' ||
++                (this.benchMode === 'parameter' &&
++                    this.benchSection === 'diagnostics' &&
++                    this.benchDiagnostic === 'parameters')
++            )
++        }
++        return this.isAxis && this.section === 'diagnostics' && this.diagnostic === 'parameters'
++    }
++
++    get diagnosticOptions() {
++        return [
++            { value: 'status', text: this.$t('Tmc9660.DriveStatus') },
++            { value: 'scope', text: this.$t('Tmc9660.Scope') },
++            { value: 'fast', text: this.$t('Tmc9660.FastCapture') },
++            { value: 'motion', text: this.$t('Tmc9660.Navigation.PathTests'), disabled: !this.supportsXyTools },
++            { value: 'parameters', text: this.$t('Tmc9660.Setup.ParametersTab') },
++        ]
++    }
++
++    get benchDiagnosticOptions() {
++        return [
++            { value: 'parameters', text: this.$t('Tmc9660.Setup.ParametersTab') },
++            { value: 'scripts', text: this.$t('Tmc9660.Setup.Scripts') },
++        ]
 +    }
 +
 +    get driveOptions() {
@@ -2980,7 +4878,7 @@ new file mode 100644
 +            this.canTune &&
 +            !this.activeDrive?.fault_pin_asserted &&
 +            Boolean(this.activeDrive?.initialized) &&
-+            ['stepper_x', 'stepper_y'].includes(this.motor)
++            this.supportsXyTools
 +        )
 +    }
 +
@@ -2992,17 +4890,63 @@ new file mode 100644
 +    }
 +
 +    mounted() {
-+        if (this.$route?.query.demo === '1') this.startDemo()
-+        if (this.$route?.query.tool === 'scope') this.tool = 1
-+        if (this.$route?.query.tool === 'autotune') this.tool = 2
-+        if (this.$route?.query.tool === 'fast') this.tool = 3
-+        if (this.$route?.query.tool === 'encoder') this.tool = 4
-+        if (this.$route?.query.tool === 'parameters') this.tool = 5
-+        if (this.demo && this.$route?.query.tool === 'bench') {
++        const query = this.$route?.query
++        if (query?.demo === '1') this.startDemo()
++        this.openTool(query?.tool)
++        if (this.demo && query?.tool === 'bench') {
 +            this.motor = 'bench'
-+            const mode = this.$route.query.mode
++            const mode = query.mode
 +            if (mode === 'register' || mode === 'bootloader') this.benchMode = mode
-+            if (this.$route.query.view === 'scripts') this.benchTool = 3
++            if (query.view === 'scripts') {
++                this.benchSection = 'diagnostics'
++                this.benchDiagnostic = 'scripts'
++            }
++        }
++    }
++
++    @Watch('$route.query.tool')
++    openTool(tool: unknown) {
++        this.tuningTarget = null
++        switch (tool) {
++            case 'scope':
++            case 'fast':
++            case 'parameters':
++                this.section = 'diagnostics'
++                this.diagnostic = tool
++                return
++            case 'diagnostics':
++            case 'path':
++                this.section = 'diagnostics'
++                this.diagnostic = tool === 'path' ? 'motion' : 'status'
++                return
++            case 'live':
++            case 'encoder':
++                this.section = tool
++                return
++            case 'foc':
++            case 'step':
++                this.tuningPanels = [tool === 'foc' ? 0 : 2]
++                this.tuningTarget = tool
++                break
++            case 'motion':
++            case 'field':
++            case 'field-weakening':
++                this.tuningTarget = 'field'
++                break
++        }
++        this.section = 'tuning'
++        void this.revealTuningTool()
++    }
++
++    @Watch('motor')
++    async revealTuningTool() {
++        const target = this.tuningTarget
++        if (!target || !this.isAxis || this.section !== 'tuning') return
++        await this.$nextTick()
++        const anchor = this.$el?.querySelector('#tmc9660-' + target)
++        if (anchor && target === this.tuningTarget) {
++            anchor.scrollIntoView({ block: 'start' })
++            this.tuningTarget = null
 +        }
 +    }
 +
@@ -3015,7 +4959,8 @@ new file mode 100644
 +        this.motors = ['stepper_x', 'stepper_y']
 +        this.motor = this.motors[0]
 +        this.benchMode = 'parameter'
-+        this.benchTool = 0
++        this.benchSection = 'setup'
++        this.benchDiagnostic = 'parameters'
 +        this.demoSetup = createDemoSetup()
 +        this.drives = Object.fromEntries(
 +            this.motors.map((motor, index) => [
@@ -3061,7 +5006,8 @@ new file mode 100644
 +        this.motor = ''
 +        this.motors = []
 +        this.benchMode = null
-+        this.benchTool = 0
++        this.benchSection = 'setup'
++        this.benchDiagnostic = 'parameters'
 +        this.drives = {}
 +        this.value = ''
 +        if (!ready) return
@@ -3132,8 +5078,24 @@ new file mode 100644
 +        }
 +        const session = this.session
 +        const result = await this.$socket.emitAndWait('printer.tmc9660.tools', { ...data, stepper: this.motor, action })
-+        if ((action === 'apply' || action === 'trial_apply') && this.motor !== 'bench') await this.readStatus(session)
++        if (
++            [
++                'apply',
++                'trial_apply',
++                'motion_apply_step',
++                'foc_apply',
++                'foc_restore',
++                'foc_i2t_apply',
++                'foc_i2t_restore',
++            ].includes(action) &&
++            this.motor !== 'bench'
++        )
++            await this.readStatus(session)
 +        return result
++    }
++
++    async readBenchEncoder() {
++        return this.requestTool('encoder')
 +    }
 +
 +    async runPattern() {
@@ -3239,12 +5201,367 @@ new file mode 100644
 +</script>
 +
 +<style scoped>
++.tmc9660-drive-bar {
++    gap: 12px;
++}
 +.tmc9660-motor {
++    flex: 1 1 190px;
 +    max-width: 340px;
 +}
 +</style>
+diff --git a/src/plugins/tmc9660-autotune-graphs.ts b/src/plugins/tmc9660-autotune-graphs.ts
+new file mode 100644
+index 0000000..6b0caac
+--- /dev/null
++++ b/src/plugins/tmc9660-autotune-graphs.ts
+@@ -0,0 +1,113 @@
++import { tuneDemoLoop, tuneDemoPattern, type DemoLoop, type Trace } from './tmc9660-workbench'
++
++export type AutotuneLoop = 'all' | 'flux' | DemoLoop
++export type AutotunePoint = [number, number, number] | [number, number, number, number, number]
++export type AutotuneWaveform = { id: string; loop: DemoLoop | 'flux'; points: AutotunePoint[] }
++export interface AutotuneReading {
++    p: number
++    i: number
++    rms: number
++    p95?: number
++    peak?: number
++    current?: number
++    settling_ms?: number
++    overshoot_ma?: number
++    accepted?: boolean
++    stage?: 'baseline' | 'search' | 'refine' | 'baseline_check' | 'verify'
++}
++
++export interface AutotuneDemoPass {
++    waveform: AutotuneWaveform
++    reading: AutotuneReading
++    improved: boolean
++}
++
++export function isCurrentLoop(loop?: string): boolean {
++    return loop === 'torque' || loop === 'flux'
++}
++
++export function autotuneWaveformLines(
++    waveform: AutotuneWaveform,
++    labels: { target: string; actual: string; error: string; current: string }
++): { motion: Trace[]; current: Trace[] } {
++    const currentLoop = isCurrentLoop(waveform.loop)
++    const scale = currentLoop ? 1000 : 1
++    const motion: Trace[] = []
++    if (currentLoop) {
++        for (const [index, name] of [
++            [3, labels.target],
++            [4, labels.actual],
++        ] as const) {
++            motion.push({
++                name,
++                data: waveform.points.flatMap((point): [number, number][] =>
++                    point[index] === undefined ? [] : [[point[0], point[index] / scale]]
++                ),
++            })
++        }
++    }
++    motion.push({ name: labels.error, data: waveform.points.map(([time, error]) => [time, error / scale]) })
++    return {
++        motion,
++        current: [{ name: labels.current, data: waveform.points.map(([time, , current]) => [time, current / 1000]) }],
++    }
++}
++
++export function autotuneScores(
++    readings: Pick<AutotuneReading, 'rms' | 'p95'>[],
++    currentLoop: boolean,
++    rms: string,
++    p95: string
++): Trace[] {
++    const scale = currentLoop ? 1000 : 1
++    return [
++        { name: rms, data: readings.map((reading, index) => [index + 1, reading.rms / scale]) },
++        {
++            name: p95,
++            data: readings.flatMap((reading, index): [number, number][] =>
++                reading.p95 === undefined ? [] : [[index + 1, reading.p95 / scale]]
++            ),
++        },
++    ].filter((trace) => trace.data.length) as Trace[]
++}
++
++export function demoAutotunePasses(
++    selection: AutotuneLoop,
++    status: Record<string, number>,
++    stepper: string
++): AutotuneDemoPass[] {
++    if (selection === 'flux') return []
++    const loops: DemoLoop[] = selection === 'all' ? ['torque', 'velocity', 'position'] : [selection]
++    return loops.flatMap((loop) => {
++        const gains = { p: status[loop + '_p'], i: status[loop + '_i'] }
++        if (!Object.values(gains).every(Number.isInteger)) return []
++        const { before, after } =
++            loop === 'torque' ? tuneDemoLoop(loop, gains, stepper) : tuneDemoPattern(loop, gains, stepper)
++        const scale = loop === 'torque' ? 10 : 1
++        return [before, after].map((response, index) => {
++            const stride = Math.ceil(response.samples.length / 200)
++            const points = response.samples
++                .filter((_, sample, all) => sample % stride === 0 || sample === all.length - 1)
++                .map(({ time, target, actual }): AutotunePoint => {
++                    const error = (target - actual) * scale
++                    const current = Math.abs(actual) * 10
++                    return loop === 'torque'
++                        ? [time, error, current, target * scale, actual * scale]
++                        : [time, error, current]
++                })
++            const errors = points.map((point) => Math.abs(point[1])).sort((a, b) => a - b)
++            return {
++                waveform: { id: loop + '-' + index, loop, points },
++                reading: {
++                    ...response.gains,
++                    rms: response.trackingError * scale,
++                    p95: errors[Math.ceil(0.95 * errors.length) - 1],
++                    peak: errors[errors.length - 1],
++                    current: Math.max(...points.map((point) => point[2])),
++                    stage: index ? 'verify' : 'baseline',
++                },
++                improved: index === 1 && after.score < before.score,
++            }
++        })
++    })
++}
+diff --git a/src/plugins/tmc9660-live.ts b/src/plugins/tmc9660-live.ts
+new file mode 100644
+index 0000000..5c042c1
+--- /dev/null
++++ b/src/plugins/tmc9660-live.ts
+@@ -0,0 +1,17 @@
++import type { ScopeSample } from './tmc9660-workbench'
++
++export const LIVE_WINDOW_SECONDS = 90
++
++export function encoderAngle(counts: number, countsPerTurn: number): number | undefined {
++    if (!Number.isFinite(counts) || !Number.isInteger(countsPerTurn) || countsPerTurn < 1) return undefined
++    return ((((counts % countsPerTurn) + countsPerTurn) % countsPerTurn) * 360) / countsPerTurn
++}
++
++export function appendLiveSample(
++    history: ScopeSample[],
++    sample: ScopeSample,
++    seconds: number = LIVE_WINDOW_SECONDS
++): ScopeSample[] {
++    if (!Number.isFinite(sample.time) || sample.time <= (history[history.length - 1]?.time ?? -Infinity)) return history
++    return [...history.filter((point) => point.time >= sample.time - seconds), sample].slice(-240)
++}
+diff --git a/src/plugins/tmc9660-motion.ts b/src/plugins/tmc9660-motion.ts
+new file mode 100644
+index 0000000..d94d171
+--- /dev/null
++++ b/src/plugins/tmc9660-motion.ts
+@@ -0,0 +1,202 @@
++export type MotionMode = 'field' | 'step' | 'corexy' | 'drag'
++export type MotionTrace = [number, number, number, number, number, number, number]
++export type FieldVerification =
++    | 'confirmed'
++    | 'range_limited'
++    | 'baseline_untracked'
++    | 'baseline_changed'
++    | 'recheck_missing_cruise'
++    | 'candidate_changed'
++    | 'no_gain'
++export interface MotionRun {
++    label: 'baseline' | 'candidate'
++    requested_speed: number
++    measured_speed: number | null
++    peak_error: number
++    tracked: boolean
++    flux_ma: number | null
++    peak_current_ma: number
++    gain?: number
++    threshold?: number
++    flux_cap?: number
++    phase?: 'sweep' | 'recheck'
++}
++export interface DragCell {
++    row: number
++    column: number
++    x: number
++    y: number
++    a_ma: number
++    b_ma: number
++}
++export interface MotionResult {
++    runs?: MotionRun[]
++    baseline_best?: number | null
++    candidate_best?: number | null
++    candidate_tracked?: boolean
++    field_recommended?: MotionRun | null
++    field_verification?: FieldVerification
++    trace?: MotionTrace[]
++    timing_ms?: number
++    peak_error?: number
++    cells?: DragCell[]
++    rows?: number
++    columns?: number
++}
++
++export function motionErrorLines(trace: MotionTrace[], x: string, y: string) {
++    return [
++        { name: x, data: trace.map((row) => [row[0], row[3] - row[1]] as [number, number]) },
++        { name: y, data: trace.map((row) => [row[0], row[4] - row[2]] as [number, number]) },
++    ]
++}
++
++export function speedGain(result: MotionResult): number | null {
++    const { baseline_best: before, candidate_best: after, runs } = result
++    if (before == null || after == null || after <= before || !runs) return null
++    const baseline = runs.filter((run) => run.label === 'baseline' && run.tracked)
++    const baselineSpeed = Math.max(0, ...baseline.map((run) => run.measured_speed ?? 0))
++    const winner =
++        result.field_recommended !== undefined
++            ? result.field_recommended
++            : runs.find((run) => run.label === 'candidate' && run.requested_speed === after && run.tracked)
++    if (!baselineSpeed || !winner?.tracked || winner.measured_speed == null) return null
++    if (result.field_recommended === undefined) {
++        const baselineFlux = Math.max(0, ...baseline.map((run) => Math.abs(run.flux_ma ?? 0)))
++        if (winner.flux_ma == null || winner.flux_ma >= -baselineFlux) return null
++    }
++    return winner.measured_speed > baselineSpeed ? winner.measured_speed - baselineSpeed : null
++}
++
++export function fieldSpeedLines(runs: MotionRun[], label: (run: MotionRun) => string) {
++    const lines = new Map<string, [number, number][]>()
++    for (const run of runs) {
++        if (run.phase === 'recheck' || run.measured_speed == null) continue
++        const name = label(run)
++        const data = lines.get(name) ?? []
++        data.push([run.requested_speed, run.measured_speed])
++        lines.set(name, data)
++    }
++    return Array.from(lines, ([name, data]) => ({ name, data }))
++}
++
++export function motionCsv(result: MotionResult): string {
++    if (result.trace?.length) {
++        return [
++            'time_s,target_x_mm,target_y_mm,estimated_x_mm,estimated_y_mm,error_x_mm,error_y_mm,a_ma,b_ma',
++            ...result.trace.map(([time, x, y, a, b, qa, qb]) => [time, x, y, a, b, a - x, b - y, qa, qb].join(',')),
++        ].join('\n')
++    }
++    if (result.cells?.length) {
++        return [
++            'x_mm,y_mm,a_ma,b_ma',
++            ...result.cells.map((cell) => [cell.x, cell.y, cell.a_ma, cell.b_ma].join(',')),
++        ].join('\n')
++    }
++    if (result.runs?.length) {
++        const field = result.runs.some((run) => run.gain !== undefined)
++        return [
++            'setting,commanded_mm_s,measured_mm_s,peak_error_mm,tracked,flux_ma,peak_total_ma' +
++                (field ? ',field_gain,field_threshold,flux_cap_ma,phase' : ''),
++            ...result.runs.map((run) =>
++                [
++                    run.label,
++                    run.requested_speed,
++                    run.measured_speed,
++                    run.peak_error,
++                    run.tracked,
++                    run.flux_ma,
++                    run.peak_current_ma,
++                    ...(field ? [run.gain, run.threshold, run.flux_cap, run.phase ?? 'sweep'] : []),
++                ].join(',')
++            ),
++        ].join('\n')
++    }
++    return ''
++}
++
++export function demoMotionResult(
++    mode: MotionMode,
++    size: number,
++    speed: number,
++    high: number,
++    rows: number,
++    columns: number
++): MotionResult {
++    if (mode === 'corexy') {
++        const corners = [
++            [0, 0],
++            [size, 0],
++            [size, size],
++            [0, size],
++            [0, 0],
++        ]
++        const trace: MotionTrace[] = corners.map(([x, y], i) => [
++            (i * size) / speed,
++            x + 100,
++            y + 100,
++            x + 100 + 0.08 * Math.sin(i),
++            y + 100 - 0.06 * Math.sin(i),
++            150,
++            180,
++        ])
++        return { trace, peak_error: 0.1, timing_ms: 20 }
++    }
++    if (mode === 'drag') {
++        const cells = Array.from({ length: rows * columns }, (_, index) => {
++            const row = Math.floor(index / columns)
++            const column = index % columns
++            return {
++                x: 100 + ((column + 0.5) * size) / columns,
++                y: 100 + (row * size) / (rows - 1),
++                row,
++                column,
++                a_ma: 120 + 90 * Math.exp(-((column - columns / 2) ** 2 + (row - 1) ** 2)),
++                b_ma: 155 + 15 * Math.sin(column + row),
++            }
++        })
++        return { cells, rows, columns }
++    }
++    const runs: MotionRun[] = [
++        {
++            label: 'baseline',
++            requested_speed: speed,
++            measured_speed: speed * 0.994,
++            peak_error: 0.07,
++            tracked: true,
++            flux_ma: 0,
++            peak_current_ma: 850,
++        },
++        {
++            label: 'candidate',
++            requested_speed: mode === 'field' ? high : speed,
++            measured_speed: (mode === 'field' ? high : speed) * 0.997,
++            peak_error: 0.04,
++            tracked: true,
++            flux_ma: mode === 'field' ? -45 : 0,
++            peak_current_ma: 890,
++            ...(mode === 'field' ? { gain: 1, threshold: 15400, flux_cap: 120 } : {}),
++        },
++    ]
++    if (mode !== 'field') return { runs, candidate_tracked: true }
++    const [baseline, candidate] = runs
++    const candidateAtStart = { ...candidate, requested_speed: speed, measured_speed: speed * 0.998 }
++    const boundary = { ...baseline, requested_speed: high, tracked: false, peak_error: 0.24 }
++    const repeat = { ...candidate, measured_speed: high * 0.995, phase: 'recheck' as const }
++    const gain = high > speed && repeat.measured_speed > (baseline.measured_speed ?? 0) + Math.max(1, speed * 0.01)
++    if (gain) {
++        return {
++            runs: [baseline, boundary, candidateAtStart, candidate, { ...boundary, phase: 'recheck' }, repeat],
++            baseline_best: speed,
++            candidate_best: high,
++            field_recommended: repeat,
++            field_verification: 'confirmed',
++        }
++    }
++    return {
++        runs: [{ ...baseline, requested_speed: high, measured_speed: high * 0.994 }, candidate],
++        baseline_best: high,
++        field_recommended: null,
++        field_verification: 'range_limited',
++    }
++}
 diff --git a/src/plugins/tmc9660-parameters.ts b/src/plugins/tmc9660-parameters.ts
 new file mode 100644
+index 0000000..c9fbaee
 --- /dev/null
 +++ b/src/plugins/tmc9660-parameters.ts
 @@ -0,0 +1,291 @@
@@ -3541,9 +5858,10 @@ new file mode 100644
 +}
 diff --git a/src/plugins/tmc9660-ramdebug.ts b/src/plugins/tmc9660-ramdebug.ts
 new file mode 100644
+index 0000000..7b9cff8
 --- /dev/null
 +++ b/src/plugins/tmc9660-ramdebug.ts
-@@ -0,0 +1,113 @@
+@@ -0,0 +1,139 @@
 +import { scopeGroups, scopeValue } from './tmc9660-workbench'
 +
 +const axisParameters: Record<string, number> = {
@@ -3565,10 +5883,36 @@ new file mode 100644
 +    adc1: 14,
 +    adc2: 15,
 +    adc3: 16,
++    total_current_ma: 231,
++    foc_voltage_x: 305,
++    foc_voltage_y: 306,
++    foc_voltage_q: 314,
++    i2t_short: 226,
++    i2t_long: 229,
 +}
 +
 +export const ramDebugGroups = {
 +    ...scopeGroups,
++    foc_current: {
++        label: 'Foc.CaptureCurrent',
++        unit: 'A',
++        channels: {
++            target_torque_ma: 'TargetTorque',
++            actual_torque_ma: 'Torque',
++            actual_flux_ma: 'Flux',
++            total_current_ma: 'Foc.TotalCurrent',
++        },
++    },
++    foc_voltage: {
++        label: 'Foc.CaptureVoltage',
++        unit: 'DriverUnits',
++        channels: { foc_voltage_x: 'Foc.VoltageX', foc_voltage_y: 'Foc.VoltageY', foc_voltage_q: 'Foc.VoltageQ' },
++    },
++    i2t: {
++        label: 'Foc.CaptureThermal',
++        unit: 'DriverUnits',
++        channels: { i2t_short: 'Foc.Short', i2t_long: 'Foc.Long' },
++    },
 +    adc: {
 +        label: 'CurrentAdc',
 +        unit: 'AdcCounts',
@@ -3659,9 +6003,10 @@ new file mode 100644
 +}
 diff --git a/src/plugins/tmc9660-setup.ts b/src/plugins/tmc9660-setup.ts
 new file mode 100644
+index 0000000..3fb5e3a
 --- /dev/null
 +++ b/src/plugins/tmc9660-setup.ts
-@@ -0,0 +1,512 @@
+@@ -0,0 +1,565 @@
 +import { axisParameters } from '@/plugins/tmc9660-parameters'
 +
 +export type BenchMode = 'parameter' | 'register' | 'bootloader'
@@ -3937,7 +6282,7 @@ new file mode 100644
 +            const line = original.split(/[;#]/)[0].trim()
 +            if (!line) return
 +            if (line.startsWith('[')) {
-+                selected = /^\[module_settings_axis(?:_?0|%00|\x00)?\]$/i.test(line)
++                selected = /^\[module_settings_axis(?:_?0|%00)?\]$/i.test(line.replace('\0', '%00'))
 +                return
 +            }
 +            const entry = /^([^=]+)=(.*)$/.exec(line)
@@ -3982,7 +6327,12 @@ new file mode 100644
 +}
 +
 +type SetupDemoDrive = { driver_status: Record<string, number>; pending_tuning: Partial<Profile> }
-+type SetupDemo = { profiles: Record<string, Profile>; counters: Record<string, number>; script: ScriptStatus }
++type SetupDemo = {
++    profiles: Record<string, Profile>
++    counters: Record<string, number>
++    spi: Record<string, 'checking' | 'active'>
++    script: ScriptStatus
++}
 +
 +const demoEncoder: Profile = {
 +    encoder_counts_per_rev: 2000,
@@ -4019,6 +6369,7 @@ new file mode 100644
 +    return {
 +        profiles: { bench: { ...demoEncoder, ...bench }, stepper_x: { ...demoEncoder }, stepper_y: { ...demoEncoder } },
 +        counters: { bench: 0, stepper_x: 1100, stepper_y: 750 },
++        spi: {},
 +        script: { state: 0, pc: 0, accumulator: 0, x_register: 0 },
 +    }
 +}
@@ -4044,6 +6395,53 @@ new file mode 100644
 +        delete settings.flux_i
 +    }
 +    switch (action) {
++        case 'spi_begin':
++        case 'spi_enable':
++        case 'spi_restore':
++        case 'spi_status': {
++            if (action === 'spi_begin') demo.spi[motor] = 'checking'
++            if (action === 'spi_enable' && demo.spi[motor] === 'checking') demo.spi[motor] = 'active'
++            if (action === 'spi_restore') delete demo.spi[motor]
++            const active = demo.spi[motor] === 'active'
++            return { active, checking: demo.spi[motor] === 'checking', restorable: active }
++        }
++        case 'foc_read':
++        case 'foc_preview': {
++            const torque = data.bank === 'torque'
++            const first = torque ? 318 : 324
++            const pwm = 25000
++            const velocityRate = pwm / 6
++            const scale = 2 ** 20
++            const pack = (values: number[]) => Object.fromEntries(values.map((value, index) => [first + index, value]))
++            if (action === 'foc_preview') {
++                const omega = (2 * Math.PI * Number(data.frequency)) / (torque ? pwm : velocityRate)
++                const alpha = Math.sin(omega) / (2 * Number(data.quality))
++                const a1 = Math.round((scale * 2 * Math.cos(omega)) / (1 + alpha))
++                const a2 = Math.round((scale * (alpha - 1)) / (1 + alpha))
++                const b0 = Math.round(scale / (1 + alpha))
++                return { filter: pack([1, a1, a2, b0, -a1, scale - a2 - b0]), filter_backup: false }
++            }
++            return {
++                pwm_hz: pwm,
++                sample_rate: velocityRate,
++                total_current_ma: 160,
++                max_torque_ma: status.max_torque_ma ?? 1200,
++                max_flux_ma: status.max_flux_ma ?? 100,
++                voltage_limit: 16383,
++                voltage_x: 548,
++                voltage_y: 285,
++                voltage_q: 540,
++                bus_decivolts: 480,
++                chip_temperature_raw: 19390,
++                i2t_short: 15200,
++                i2t_long: 35000,
++                i2t_divider: 1,
++                filter: pack([0, 0, 0, scale, 0, 0]),
++                filter_backup: false,
++                i2t: { 224: 3000, 225: 4294967295, 227: 6000, 228: 4294967295 },
++                i2t_backup: false,
++            }
++        }
 +        case 'encoder': {
 +            demo.counters[motor] = (demo.counters[motor] + 248) % counterSize
 +            const encoder: EncoderFeedback = {
@@ -4176,6 +6574,7 @@ new file mode 100644
 +}
 diff --git a/src/plugins/tmc9660-workbench.ts b/src/plugins/tmc9660-workbench.ts
 new file mode 100644
+index 0000000..67c621b
 --- /dev/null
 +++ b/src/plugins/tmc9660-workbench.ts
 @@ -0,0 +1,281 @@
@@ -4462,6 +6861,7 @@ new file mode 100644
 +}
 diff --git a/src/plugins/tmc9660.ts b/src/plugins/tmc9660.ts
 new file mode 100644
+index 0000000..f2ac73f
 --- /dev/null
 +++ b/src/plugins/tmc9660.ts
 @@ -0,0 +1,61 @@
@@ -4527,34 +6927,36 @@ new file mode 100644
 +    return [...commands, 'SAVE_CONFIG'].join('\n')
 +}
 diff --git a/src/routes/index.ts b/src/routes/index.ts
+index 94117ff..74b04be 100644
 --- a/src/routes/index.ts
 +++ b/src/routes/index.ts
-@@ -17,6 +17,7 @@
+@@ -17,6 +17,7 @@ import {
      mdiVideo3d,
      mdiHistory,
      mdiTimelapse,
-+    mdiTune,
++    mdiMemory,
      mdiWrench,
  } from '@mdi/js'
  
-@@ -60,6 +61,16 @@
-         showInNavi: true,
+@@ -61,6 +62,16 @@ const routes: AppRoute[] = [
          klipperIsConnected: true,
          position: 30,
-+    },
+     },
 +    {
 +        name: 'tmc9660',
 +        title: 'TMC9660',
 +        path: '/tmc9660',
-+        icon: mdiTune,
++        icon: mdiMemory,
 +        component: () => import('../pages/Tmc9660.vue'),
 +        alwaysShow: true,
 +        showInNavi: true,
 +        position: 35,
-     },
++    },
      {
          name: 'heightmap',
+         title: 'Heightmap',
 diff --git a/src/types/moonraker/PrinterRPC.ts b/src/types/moonraker/PrinterRPC.ts
+index 59c8586..3e9aa0f 100644
 --- a/src/types/moonraker/PrinterRPC.ts
 +++ b/src/types/moonraker/PrinterRPC.ts
 @@ -7,6 +7,27 @@
@@ -4585,8 +6987,69 @@ diff --git a/src/types/moonraker/PrinterRPC.ts b/src/types/moonraker/PrinterRPC.
      /**
       * Returns a list of all available printer objects.
       */
+diff --git a/tests/tmc9660-autotune-graphs.spec.ts b/tests/tmc9660-autotune-graphs.spec.ts
+new file mode 100644
+index 0000000..9bbd91b
+--- /dev/null
++++ b/tests/tmc9660-autotune-graphs.spec.ts
+@@ -0,0 +1,54 @@
++import { describe, expect, it } from 'vitest'
++import { autotuneScores, autotuneWaveformLines, demoAutotunePasses } from '../src/plugins/tmc9660-autotune-graphs'
++
++describe('autotune progress graphs', () => {
++    it.each(['torque', 'flux'] as const)('plots signed %s target, response, and winding current', (loop) => {
++        const trace = {
++            id: '1',
++            loop,
++            points: [[0, -50, 225, -250, -200]] as [number, number, number, number, number][],
++        }
++        const lines = autotuneWaveformLines(trace, {
++            target: 'requested',
++            actual: 'measured',
++            error: 'error',
++            current: 'total',
++        })
++        expect(lines.motion).toEqual([
++            { name: 'requested', data: [[0, -0.25]] },
++            { name: 'measured', data: [[0, -0.2]] },
++            { name: 'error', data: [[0, -0.05]] },
++        ])
++        expect(lines.current).toEqual([{ name: 'total', data: [[0, 0.225]] }])
++    })
++
++    it('plots available scores against actual pass numbers without filling missing values with zero', () => {
++        expect(autotuneScores([{ rms: 8 }, { rms: 5, p95: 7 }], false, 'RMS', 'P95')).toEqual([
++            {
++                name: 'RMS',
++                data: [
++                    [1, 8],
++                    [2, 5],
++                ],
++            },
++            { name: 'P95', data: [[2, 7]] },
++        ])
++    })
++
++    it('demonstrates the same three stages in order with trace points', () => {
++        const passes = demoAutotunePasses(
++            'all',
++            { torque_p: 61, torque_i: 3, velocity_p: 480, velocity_i: 11, position_p: 420, position_i: 9 },
++            'stepper_x'
++        )
++        expect(passes.map((pass) => pass.waveform.loop)).toEqual([
++            'torque',
++            'torque',
++            'velocity',
++            'velocity',
++            'position',
++            'position',
++        ])
++        expect(passes.every((pass) => pass.waveform.points.length > 20)).toBe(true)
++    })
++})
 diff --git a/tests/tmc9660-fast-capture.spec.ts b/tests/tmc9660-fast-capture.spec.ts
 new file mode 100644
+index 0000000..ab41bee
 --- /dev/null
 +++ b/tests/tmc9660-fast-capture.spec.ts
 @@ -0,0 +1,58 @@
@@ -4648,16 +7111,210 @@ new file mode 100644
 +        page.$destroy()
 +    })
 +})
+diff --git a/tests/tmc9660-live.spec.ts b/tests/tmc9660-live.spec.ts
+new file mode 100644
+index 0000000..8c160af
+--- /dev/null
++++ b/tests/tmc9660-live.spec.ts
+@@ -0,0 +1,98 @@
++import Vue, { type VNode } from 'vue'
++import VueI18n from 'vue-i18n'
++import { compileToFunctions, parseComponent } from 'vue-template-compiler'
++import { describe, expect, it, vi } from 'vitest'
++import LiveFeedback from '@/components/tmc9660/Tmc9660LiveFeedback.vue'
++import liveSource from '@/components/tmc9660/Tmc9660LiveFeedback.vue?raw'
++import en from '@/locales/en.json'
++import { appendLiveSample, encoderAngle } from '../src/plugins/tmc9660-live'
++import type { ScopeSample, Trace } from '@/plugins/tmc9660-workbench'
++
++Vue.use(VueI18n)
++
++type LiveView = Vue & {
++    samples: Record<string, ScopeSample[]>
++    read(motor: string, index: number): Promise<ScopeSample>
++}
++
++describe('TMC9660 live telemetry', () => {
++    it('shows all five live plots from one sample per motor with no signal selector', async () => {
++        const sample = {
++            time: 10,
++            values: {
++                target_velocity: 500,
++                actual_velocity: 490,
++                ramp_velocity: 500,
++                target_torque_ma: 950,
++                actual_torque_ma: 900,
++                target_flux_ma: 0,
++                actual_flux_ma: 20,
++                target_position: 200,
++                actual_position: 195,
++                ramp_position: 200,
++                position_pi_error: 5,
++                velocity_pi_error: 10,
++                supply_voltage_decivolts: 498,
++                chip_temperature_raw: 19200,
++            },
++        }
++        const request = vi.fn().mockResolvedValue(sample)
++        const motor = 'stepper_x'
++        const live = new LiveFeedback({
++            propsData: { motors: [motor], ready: true, allGraphs: true },
++            i18n: new VueI18n({ locale: 'en', messages: { en } }),
++        }) as unknown as LiveView
++        Object.defineProperty(live, '$socket', { value: { emitAndWait: request } })
++
++        try {
++            live.samples = { [motor]: [await live.read(motor, 0)] }
++            const template = parseComponent(liveSource).template!
++            const compiled = compileToFunctions(template.content)
++            live.$options.staticRenderFns = compiled.staticRenderFns
++            const descendants = (node: VNode): VNode[] => [
++                node,
++                ...(node.children ?? node.componentOptions?.children ?? []).flatMap(descendants),
++            ]
++            const nodes = descendants(compiled.render.call(live) as VNode)
++            const plots = nodes
++                .filter((node) => node.componentOptions?.tag === 'tmc9660-trace')
++                .map((node) => (node.componentOptions?.propsData as { lines: Trace[] }).lines)
++                .map((lines) => lines.map((line) => line.data[0][1]))
++
++            expect(plots).toEqual([[500, 490, 500], [0.95, 0.9, 0, 0.02], [5], [49.8], [41.93]])
++            expect(nodes.some((node) => node.tag === 'v-select' || node.componentOptions?.tag === 'v-select')).toBe(
++                false
++            )
++            expect(request).toHaveBeenCalledTimes(1)
++            expect(request).toHaveBeenCalledWith('printer.tmc9660.sample', {
++                stepper: motor,
++                group: 'all',
++                parameters: [],
++            })
++        } finally {
++            vi.stubGlobal('document', { removeEventListener: () => undefined })
++            live.$destroy()
++            vi.unstubAllGlobals()
++        }
++    })
++
++    it('wraps mechanical angle for negative encoder counts', () => {
++        expect(encoderAngle(-500, 2000)).toBe(270)
++        expect(encoderAngle(2500, 2000)).toBe(90)
++        expect(encoderAngle(25, 0)).toBeUndefined()
++    })
++
++    it('drops old print history, duplicates and caps retained samples', () => {
++        const samples = [
++            { time: 1, values: { position: 4 } },
++            { time: 49, values: { position: 12 } },
++        ]
++        expect(appendLiveSample(samples, { time: 90, values: { position: 15 } }, 60)).toEqual([
++            samples[1],
++            { time: 90, values: { position: 15 } },
++        ])
++        expect(appendLiveSample(samples, samples[1], 60)).toBe(samples)
++        const history = Array.from({ length: 300 }, (_, time) => ({ time: time / 100, values: {} }))
++        expect(appendLiveSample(history, { time: 3, values: {} }, 60)).toHaveLength(240)
++    })
++})
+diff --git a/tests/tmc9660-motion.spec.ts b/tests/tmc9660-motion.spec.ts
+new file mode 100644
+index 0000000..00b366d
+--- /dev/null
++++ b/tests/tmc9660-motion.spec.ts
+@@ -0,0 +1,81 @@
++import { describe, expect, it } from 'vitest'
++import type Vue from 'vue'
++import Tmc9660MotionTests from '@/components/tmc9660/Tmc9660MotionTests.vue'
++import { fieldSpeedLines, motionCsv, motionErrorLines, speedGain } from '../src/plugins/tmc9660-motion'
++
++describe('Tower Servo motion test results', () => {
++    it('plots the sweep samples while keeping verification passes distinct in the CSV', () => {
++        const baseline = {
++            label: 'baseline' as const,
++            requested_speed: 50,
++            measured_speed: 50,
++            peak_error: 0.05,
++            tracked: true,
++            flux_ma: 0,
++            peak_current_ma: 200,
++        }
++        const candidate = {
++            ...baseline,
++            label: 'candidate' as const,
++            requested_speed: 70,
++            measured_speed: 69.5,
++            gain: 1,
++            threshold: 15000,
++            flux_cap: 100,
++        }
++        const repeat = { ...candidate, measured_speed: 69.2, phase: 'recheck' as const }
++        const noCruise = { ...candidate, requested_speed: 90, measured_speed: null }
++        const runs = [baseline, candidate, noCruise, repeat]
++        expect(fieldSpeedLines(runs, (run) => run.label)).toEqual([
++            { name: 'baseline', data: [[50, 50]] },
++            { name: 'candidate', data: [[70, 69.5]] },
++        ])
++        expect(motionCsv({ runs })).toContain(',recheck')
++    })
++
++    it('keeps Field Weakening selected when the drive is running or has finished a different test', async () => {
++        let state = 'running'
++        const view = new Tmc9660MotionTests({
++            propsData: {
++                allowedModes: ['field'],
++                requestTool: async () => ({ state, mode: 'step', id: 'different-test' }),
++            },
++        }) as unknown as Vue & { poll(): Promise<void>; mode: string; locked: boolean; running: boolean }
++        await view.poll()
++        expect(view.mode).toBe('field')
++        expect(view.locked).toBe(true)
++        expect(view.running).toBe(false)
++        state = 'complete'
++        await view.poll()
++        expect(view.mode).toBe('field')
++        expect(view.locked).toBe(false)
++        view.$destroy()
++    })
++
++    it('exports signed CoreXY error in millimeters', () => {
++        const trace: [number, number, number, number, number, number, number][] = [[0.5, 22, 30, 21.75, 30.5, 80, -75]]
++        expect(motionCsv({ trace })).toContain('0.5,22,30,21.75,30.5,-0.25,0.5,80,-75')
++        expect(motionErrorLines(trace, 'X', 'Y')).toEqual([
++            { name: 'X', data: [[0.5, -0.25]] },
++            { name: 'Y', data: [[0.5, 0.5]] },
++        ])
++    })
++
++    it('requires negative flux at the faster tracking point to report a gain', () => {
++        const run = {
++            label: 'candidate' as const,
++            requested_speed: 120,
++            measured_speed: 119.5,
++            peak_error: 0.05,
++            tracked: true,
++            flux_ma: -30,
++            peak_current_ma: 250,
++        }
++        const baseline = { ...run, label: 'baseline' as const, requested_speed: 100, measured_speed: 100.1, flux_ma: 0 }
++        const result = { baseline_best: 100, candidate_best: 120, runs: [baseline, run] }
++        expect(speedGain(result)).toBeCloseTo(19.4)
++        expect(speedGain({ ...result, runs: [baseline, { ...run, flux_ma: 0 }] })).toBeNull()
++        expect(speedGain({ ...result, runs: [baseline, { ...run, tracked: false }] })).toBeNull()
++        expect(speedGain({ ...result, runs: [baseline, { ...run, measured_speed: 100.1 }] })).toBeNull()
++    })
++})
 diff --git a/tests/tmc9660-page.spec.ts b/tests/tmc9660-page.spec.ts
 new file mode 100644
+index 0000000..29b3dab
 --- /dev/null
 +++ b/tests/tmc9660-page.spec.ts
-@@ -0,0 +1,139 @@
-+import Vue from 'vue'
+@@ -0,0 +1,201 @@
++import Vue, { type VNode } from 'vue'
 +import VueI18n from 'vue-i18n'
++import { compileToFunctions, parseComponent } from 'vue-template-compiler'
 +import Vuex from 'vuex'
 +import { describe, expect, it, vi } from 'vitest'
 +import PageTmc9660 from '@/pages/Tmc9660.vue'
++import pageSource from '@/pages/Tmc9660.vue?raw'
 +import en from '@/locales/en.json'
 +import type { Tmc9660Status } from '@/plugins/tmc9660'
 +
@@ -4671,6 +7328,10 @@ new file mode 100644
 +    loadValue(): void
 +    motor: string
 +    motors: string[]
++    diagnostic: string
++    section: string
++    tuningPanels: number[]
++    openTool(tool: string): void
 +    pendingCount: number
 +    readings: { value?: number }[]
 +    driveOptions: { value: string }[]
@@ -4682,6 +7343,62 @@ new file mode 100644
 +}
 +
 +describe('TMC9660 sidebar page', () => {
++    function disconnectedPage() {
++        const store = new Vuex.Store({
++            state: {
++                socket: { isConnected: false },
++                server: { klippy_connected: false, klippy_state: 'disconnected' },
++                printer: { print_stats: { state: 'standby' } },
++            },
++        })
++        return new PageTmc9660({
++            store,
++            i18n: new VueI18n({ locale: 'en', messages: { en } }),
++        }) as unknown as TuningPage
++    }
++
++    it('opens on Tuning with one-click Autotune, FOC settings and a dedicated Field Weakening test', () => {
++        const page = disconnectedPage()
++        page.startDemo()
++        expect(page.section).toBe('tuning')
++        const template = parseComponent(pageSource).template
++        expect(template).toBeTruthy()
++        const compiled = compileToFunctions(template!.content)
++        page.$options.staticRenderFns = compiled.staticRenderFns
++        const root = compiled.render.call(page) as VNode
++        const descendants = (node: VNode): VNode[] => [
++            node,
++            ...(node.children ?? node.componentOptions?.children ?? []).flatMap(descendants),
++        ]
++        const components = descendants(root).filter((node) => node.componentOptions)
++        expect(components.some((node) => node.componentOptions?.tag === 'tmc9660-live-autotune')).toBe(true)
++        expect(components.some((node) => node.componentOptions?.tag === 'tmc9660-foc-tools')).toBe(true)
++        expect(components.some((node) => node.componentOptions?.tag === 'tmc9660-scope')).toBe(true)
++        expect(
++            components
++                .filter((node) => node.componentOptions?.tag === 'tmc9660-motion-tests')
++                .map((node) => node.componentOptions?.propsData)
++        ).toContainEqual(expect.objectContaining({ allowedModes: ['field'] }))
++        page.$destroy()
++    })
++
++    it('keeps existing tool links working in the simpler navigation', () => {
++        const page = disconnectedPage()
++        page.openTool('scope')
++        expect(page.section).toBe('diagnostics')
++        expect(page.diagnostic).toBe('scope')
++        page.openTool('fast')
++        expect(page.diagnostic).toBe('fast')
++        page.openTool('foc')
++        expect(page.section).toBe('tuning')
++        expect(page.tuningPanels).toContain(0)
++        page.openTool('motion')
++        expect(page.section).toBe('tuning')
++        page.openTool('encoder')
++        expect(page.section).toBe('encoder')
++        page.$destroy()
++    })
++
 +    it('lets both simulated motors be tuned and saved without printer RPC calls', async () => {
 +        const rpc = vi.fn()
 +        const store = new Vuex.Store({
@@ -4794,6 +7511,7 @@ new file mode 100644
 +})
 diff --git a/tests/tmc9660-ramdebug.spec.ts b/tests/tmc9660-ramdebug.spec.ts
 new file mode 100644
+index 0000000..6325997
 --- /dev/null
 +++ b/tests/tmc9660-ramdebug.spec.ts
 @@ -0,0 +1,29 @@
@@ -4828,6 +7546,7 @@ new file mode 100644
 +})
 diff --git a/tests/tmc9660-scope.spec.ts b/tests/tmc9660-scope.spec.ts
 new file mode 100644
+index 0000000..fd431f0
 --- /dev/null
 +++ b/tests/tmc9660-scope.spec.ts
 @@ -0,0 +1,46 @@
@@ -4879,6 +7598,7 @@ new file mode 100644
 +})
 diff --git a/tests/tmc9660-setup.spec.ts b/tests/tmc9660-setup.spec.ts
 new file mode 100644
+index 0000000..b830222
 --- /dev/null
 +++ b/tests/tmc9660-setup.spec.ts
 @@ -0,0 +1,59 @@
@@ -4943,6 +7663,7 @@ new file mode 100644
 +})
 diff --git a/tests/tmc9660-workbench.spec.ts b/tests/tmc9660-workbench.spec.ts
 new file mode 100644
+index 0000000..ca56e18
 --- /dev/null
 +++ b/tests/tmc9660-workbench.spec.ts
 @@ -0,0 +1,85 @@
@@ -5033,6 +7754,7 @@ new file mode 100644
 +})
 diff --git a/tests/tmc9660.spec.ts b/tests/tmc9660.spec.ts
 new file mode 100644
+index 0000000..ef3ea9c
 --- /dev/null
 +++ b/tests/tmc9660.spec.ts
 @@ -0,0 +1,38 @@
