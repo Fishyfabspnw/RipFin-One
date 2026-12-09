@@ -40,7 +40,7 @@ The RP2350 bridge defaults to 115,200 baud, 8 data bits, no parity and 1 stop bi
 
 ## Mainsail
 
-The TMC9660 add-on includes a Klipper module and a Mainsail v2.19.0 tuning and diagnostics panel. Setup backs up the printer configuration and existing web interface before installing. The same download provides the uninstall command. [Install and uninstall guide](firmware/mainsail/README.md) · [Download the installer ZIP](https://raw.githubusercontent.com/Fishyfabspnw/tmc9660-nema17-servo/main/firmware/mainsail/tmc9660-mainsail-install.zip)
+The TMC9660 add-on brings two-phase stepper autotune, field-weakening tests, and live encoder and drive graphs to Mainsail v2.19.0. The guide covers installation, the first tune, how to read the test results, and how to restore the previous installation. [Mainsail tuning guide](firmware/mainsail/README.md) · [Download the installer ZIP](https://raw.githubusercontent.com/Fishyfabspnw/tmc9660-nema17-servo/main/firmware/mainsail/tmc9660-mainsail-install.zip)
 
 ## Fabrication
 
