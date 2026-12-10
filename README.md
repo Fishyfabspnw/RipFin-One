@@ -8,7 +8,7 @@ A compact TMC9660 drive for a two-phase NEMA 17 stepper and a motor-mounted HT-0
 
 ![Ripfin One driver wired to a NEMA 17 motor with its HT-06A encoder and cover installed](docs/renders/ripfin-one-wired-assembly.png)
 
-The render shows the **106.00 × 45.75 mm** driver layout. The published Rev 1 KiCad and fabrication files cover the **74.60 × 64.60 mm** board. [Driver fabrication package](manufacturing/driver/README.md)
+The render shows the **106.00 × 45.75 mm** driver layout.
 
 [Wired assembly](docs/renders/README.md#wired-assembly) · [Board views](docs/renders/README.md#rev-1-driver) · [Connector locator](docs/renders/README.md#connector-locations) · [Motor and encoder](docs/renders/README.md#ht-06a-encoder) · [Crimp housings](docs/renders/README.md#crimp-housings) · [Magnet bonding](docs/renders/README.md#magnet-bonding)
 
