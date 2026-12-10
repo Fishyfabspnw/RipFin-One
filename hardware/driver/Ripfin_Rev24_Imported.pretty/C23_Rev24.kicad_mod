@@ -1,0 +1,327 @@
+(footprint "C23_Rev24"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0.031496 0.091923 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "df80113a-85c0-4ac1-9a17-74a1087ee0e3")
+		(effects
+			(font
+				(size 0.786892 0.583946)
+				(thickness 0.1524)
+			)
+		)
+	)
+	(property "Value" "0.1uF"
+		(at 0.53975 0.127 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "923e4bc1-3022-4d97-b069-c56a30fb391f")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0987d79f-ccb0-45c0-a802-7516843e598e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ad90dde1-0215-49d2-a7b5-e1b337407247")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Device Type" "CAP_SM-0.1UF,100V,10,E033449,C1206H71-C1206H71"
+		(at 1.42875 0.127 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a6f4ce38-6bc1-4265-b22b-8539b532084c")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Tolerance" "10"
+		(at -0.34925 0.127 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "552fa768-7823-4247-8416-5c3dbe90abdb")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "User Part Number" "UPN"
+		(at -1.23825 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "30f9ccfb-5a71-44bd-9cdc-d86b8971256b")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Manufacturer" "KEMET"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "810a531d-948c-4bff-8f9b-618e63f0e15f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part Number" "C1206X104K2RACAUTO"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "961dc554-17e6-496a-a14b-48ffce0b8ddd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part #" "C2167698"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "7b835448-6622-432b-b5ec-af72d6640170")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetname" "Two-phase power bridges and current sensing"
+		(at 0 0 -90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dbb7d76d-faf1-44c5-b95c-04bab9f366a5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetfile" "03_Power_bridges.kicad_sch"
+		(at 0 0 -90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6430826a-1e5e-4ca2-b4a6-0a761e923592")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy 2.5781 1.3843) (xy -2.5781 1.3843) (xy -2.5781 -1.3843) (xy 2.5781 -1.3843)
+		)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "62065e9a-a51e-4409-95cc-8c1a90a1951c")
+	)
+	(fp_line
+		(start -1.651 -0.889)
+		(end -1.651 0.889)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "49b6487d-a6c7-4be8-933a-355954dcaac6")
+	)
+	(fp_line
+		(start -1.651 0.889)
+		(end 1.651 0.889)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "d2072de8-2287-4ab3-acbd-d2e179d761c4")
+	)
+	(fp_line
+		(start 1.651 -0.889)
+		(end -1.651 -0.889)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "87a0bef9-5478-4873-b03a-cbe0b2a1c36e")
+	)
+	(fp_line
+		(start 1.651 0.889)
+		(end 1.651 -0.889)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "742a9e50-a624-45e8-8b72-b3337db830f3")
+	)
+	(fp_circle
+		(center 0 0)
+		(end -0.254 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "User.3")
+		(uuid "9737b59b-66c3-4976-9f42-9a1fe720403a")
+	)
+	(fp_text user "63X79"
+		(at 0 -2.4765 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "48416879-297b-4dbf-b872-bf11b752e60c")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "C1206H71"
+		(at 0 3.7465 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "d0a09816-96ed-463d-bded-f7cafd761baf")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "15AUG08"
+		(at -4.72567 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "4b5ae5cc-b040-40c9-9532-5911c50fab3e")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "QA/MER"
+		(at -3.45567 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "13d26397-c6ac-43b9-892e-5823f953b50e")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "15AUG08"
+		(at 4.16433 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "e72bf133-cf3e-434f-90f7-cb6f780b6b6f")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "ADI/EYM"
+		(at 5.43433 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "483e5a7f-7c20-4594-9d37-57de6e63be1d")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(pad "1" smd rect
+		(at 1.397 0 180)
+		(size 1.599946 2.007108)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(clearance 0.254)
+		(thermal_gap 0.254)
+		(uuid "54e54ab3-ce3b-4e1f-b114-0c3653e16938")
+	)
+	(pad "2" smd rect
+		(at -1.397 0 180)
+		(size 1.599946 2.007108)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(clearance 0.254)
+		(thermal_gap 0.254)
+		(uuid "136594ac-85bf-4284-9cc0-4f79be14ad63")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
+)

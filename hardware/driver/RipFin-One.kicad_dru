@@ -1,0 +1,428 @@
+(version 1)
+
+# ADRD3161-01Z Rev C fabrication drawing, notes 25 and 26.
+(rule "JLCDFM copper gap with manufacturing margin"
+  (constraint clearance (min 0.155mm)))
+
+# The released artwork uses one spoke on these exact pads and layers.
+# The two-spoke check still applies to newly added connections.
+
+(rule "ADI released thermal U6 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('U6') && A.Pad_Number == '1' && A.NetName == '+5V8_VBUCK_TMC') || (B.memberOfFootprint('U6') && B.Pad_Number == '1' && B.NetName == '+5V8_VBUCK_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C24 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('C24') && A.Pad_Number == '2' && A.NetName == 'UX1_TMC') || (B.memberOfFootprint('C24') && B.Pad_Number == '2' && B.NetName == 'UX1_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q8 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q8') && A.Pad_Number == '2' && A.NetName == 'UNNAMED_4_RES_I226_N2') || (B.memberOfFootprint('Q8') && B.Pad_Number == '2' && B.NetName == 'UNNAMED_4_RES_I226_N2')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q5 pad 3 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q5') && A.Pad_Number == '3' && A.NetName == 'CSP1_TMC') || (B.memberOfFootprint('Q5') && B.Pad_Number == '3' && B.NetName == 'CSP1_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q2 pad 3 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q2') && A.Pad_Number == '3' && A.NetName == 'CSP2_TMC') || (B.memberOfFootprint('Q2') && B.Pad_Number == '3' && B.NetName == 'CSP2_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal U6 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('U6') && A.Pad_Number == '2' && A.NetName == '+5V8_VBUCK_TMC') || (B.memberOfFootprint('U6') && B.Pad_Number == '2' && B.NetName == '+5V8_VBUCK_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal U2 pad 25 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('U2') && A.Pad_Number == '25' && A.NetName == '+5V8_VBUCK_TMC') || (B.memberOfFootprint('U2') && B.Pad_Number == '25' && B.NetName == '+5V8_VBUCK_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q3 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q3') && A.Pad_Number == '1' && A.NetName == 'UX1_TMC') || (B.memberOfFootprint('Q3') && B.Pad_Number == '1' && B.NetName == 'UX1_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C6 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('C6') && A.Pad_Number == '2' && A.NetName == '+5V8_VBUCK_TMC') || (B.memberOfFootprint('C6') && B.Pad_Number == '2' && B.NetName == '+5V8_VBUCK_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal P14 pad 1 on In1.Cu"
+  (layer "In1.Cu")
+  (condition "(A.memberOfFootprint('P14') && A.Pad_Number == '1' && A.NetName == 'OUT_BC') || (B.memberOfFootprint('P14') && B.Pad_Number == '1' && B.NetName == 'OUT_BC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q3 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q3') && A.Pad_Number == '2' && A.NetName == 'UX1_TMC') || (B.memberOfFootprint('Q3') && B.Pad_Number == '2' && B.NetName == 'UX1_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q3 pad 3 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q3') && A.Pad_Number == '3' && A.NetName == 'UX1_TMC') || (B.memberOfFootprint('Q3') && B.Pad_Number == '3' && B.NetName == 'UX1_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal P18 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('P18') && A.Pad_Number == '1' && A.NetName == 'Y2_TMC') || (B.memberOfFootprint('P18') && B.Pad_Number == '1' && B.NetName == 'Y2_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C20 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('C20') && A.Pad_Number == '1' && A.NetName == '+5V8_VBUCK_TMC') || (B.memberOfFootprint('C20') && B.Pad_Number == '1' && B.NetName == '+5V8_VBUCK_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C30 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('C30') && A.Pad_Number == '2' && A.NetName == 'Y2_TMC') || (B.memberOfFootprint('C30') && B.Pad_Number == '2' && B.NetName == 'Y2_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C28 pad 2 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('C28') && A.Pad_Number == '2' && A.NetName == '+SUPPLY_POWER_TMC') || (B.memberOfFootprint('C28') && B.Pad_Number == '2' && B.NetName == '+SUPPLY_POWER_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C32 pad 2 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('C32') && A.Pad_Number == '2' && A.NetName == '+SUPPLY_POWER_TMC') || (B.memberOfFootprint('C32') && B.Pad_Number == '2' && B.NetName == '+SUPPLY_POWER_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q1 pad 3 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q1') && A.Pad_Number == '3' && A.NetName == 'CSP0_TMC') || (B.memberOfFootprint('Q1') && B.Pad_Number == '3' && B.NetName == 'CSP0_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C25 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('C25') && A.Pad_Number == '2' && A.NetName == 'WY1_TMC') || (B.memberOfFootprint('C25') && B.Pad_Number == '2' && B.NetName == 'WY1_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C31 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('C31') && A.Pad_Number == '2' && A.NetName == 'VX2_TMC') || (B.memberOfFootprint('C31') && B.Pad_Number == '2' && B.NetName == 'VX2_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal P17 pad 1 on In1.Cu"
+  (layer "In1.Cu")
+  (condition "(A.memberOfFootprint('P17') && A.Pad_Number == '1' && A.NetName == '+SUPPLY_POWER_TMC') || (B.memberOfFootprint('P17') && B.Pad_Number == '1' && B.NetName == '+SUPPLY_POWER_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal R16 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('R16') && A.Pad_Number == '2' && A.NetName == '+VCCIO_TMC') || (B.memberOfFootprint('R16') && B.Pad_Number == '2' && B.NetName == '+VCCIO_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C23 pad 2 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('C23') && A.Pad_Number == '2' && A.NetName == '+SUPPLY_POWER_TMC') || (B.memberOfFootprint('C23') && B.Pad_Number == '2' && B.NetName == '+SUPPLY_POWER_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal P18 pad 1 on In1.Cu"
+  (layer "In1.Cu")
+  (condition "(A.memberOfFootprint('P18') && A.Pad_Number == '1' && A.NetName == 'Y2_TMC') || (B.memberOfFootprint('P18') && B.Pad_Number == '1' && B.NetName == 'Y2_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q7 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q7') && A.Pad_Number == '1' && A.NetName == 'VX2_TMC') || (B.memberOfFootprint('Q7') && B.Pad_Number == '1' && B.NetName == 'VX2_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q7 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q7') && A.Pad_Number == '2' && A.NetName == 'VX2_TMC') || (B.memberOfFootprint('Q7') && B.Pad_Number == '2' && B.NetName == 'VX2_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q7 pad 3 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q7') && A.Pad_Number == '3' && A.NetName == 'VX2_TMC') || (B.memberOfFootprint('Q7') && B.Pad_Number == '3' && B.NetName == 'VX2_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal P17 pad 1 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('P17') && A.Pad_Number == '1' && A.NetName == '+SUPPLY_POWER_TMC') || (B.memberOfFootprint('P17') && B.Pad_Number == '1' && B.NetName == '+SUPPLY_POWER_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q6 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q6') && A.Pad_Number == '2' && A.NetName == 'CSP3_TMC') || (B.memberOfFootprint('Q6') && B.Pad_Number == '2' && B.NetName == 'CSP3_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q4 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q4') && A.Pad_Number == '1' && A.NetName == 'WY1_TMC') || (B.memberOfFootprint('Q4') && B.Pad_Number == '1' && B.NetName == 'WY1_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal P14 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('P14') && A.Pad_Number == '1' && A.NetName == 'OUT_BC') || (B.memberOfFootprint('P14') && B.Pad_Number == '1' && B.NetName == 'OUT_BC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q6 pad 3 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q6') && A.Pad_Number == '3' && A.NetName == 'CSP3_TMC') || (B.memberOfFootprint('Q6') && B.Pad_Number == '3' && B.NetName == 'CSP3_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q4 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q4') && A.Pad_Number == '2' && A.NetName == 'WY1_TMC') || (B.memberOfFootprint('Q4') && B.Pad_Number == '2' && B.NetName == 'WY1_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C26 pad 2 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('C26') && A.Pad_Number == '2' && A.NetName == '+SUPPLY_POWER_TMC') || (B.memberOfFootprint('C26') && B.Pad_Number == '2' && B.NetName == '+SUPPLY_POWER_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal P17 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('P17') && A.Pad_Number == '1' && A.NetName == '+SUPPLY_POWER_TMC') || (B.memberOfFootprint('P17') && B.Pad_Number == '1' && B.NetName == '+SUPPLY_POWER_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal Q4 pad 3 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('Q4') && A.Pad_Number == '3' && A.NetName == 'WY1_TMC') || (B.memberOfFootprint('Q4') && B.Pad_Number == '3' && B.NetName == 'WY1_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal U2 pad 17 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('U2') && A.Pad_Number == '17' && A.NetName == 'SW_TMC') || (B.memberOfFootprint('U2') && B.Pad_Number == '17' && B.NetName == 'SW_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal P13 pad 1 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('P13') && A.Pad_Number == '1' && A.NetName == '+SUPPLY_POWER_TMC') || (B.memberOfFootprint('P13') && B.Pad_Number == '1' && B.NetName == '+SUPPLY_POWER_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C22 pad 2 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('C22') && A.Pad_Number == '2' && A.NetName == '+SUPPLY_POWER_TMC') || (B.memberOfFootprint('C22') && B.Pad_Number == '2' && B.NetName == '+SUPPLY_POWER_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal L1 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('L1') && A.Pad_Number == '1' && A.NetName == 'SW_TMC') || (B.memberOfFootprint('L1') && B.Pad_Number == '1' && B.NetName == 'SW_TMC')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal R16 pad 1 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('R16') && A.Pad_Number == '1' && A.NetName == 'UNNAMED_3_ADMAX2007X_I15_OUT') || (B.memberOfFootprint('R16') && B.Pad_Number == '1' && B.NetName == 'UNNAMED_3_ADMAX2007X_I15_OUT')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal L2 pad 2 on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('L2') && A.Pad_Number == '2' && A.NetName == 'UNNAMED_3_ADMAX2007X_I15_OUT') || (B.memberOfFootprint('L2') && B.Pad_Number == '2' && B.NetName == 'UNNAMED_3_ADMAX2007X_I15_OUT')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C66 pad 1 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('C66') && A.Pad_Number == '1' && A.NetName == 'GND') || (B.memberOfFootprint('C66') && B.Pad_Number == '1' && B.NetName == 'GND')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal R51 pad 2 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('R51') && A.Pad_Number == '2' && A.NetName == 'GND') || (B.memberOfFootprint('R51') && B.Pad_Number == '2' && B.NetName == 'GND')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal C27 pad 1 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('C27') && A.Pad_Number == '1' && A.NetName == 'GND') || (B.memberOfFootprint('C27') && B.Pad_Number == '1' && B.NetName == 'GND')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal R52 pad 2 on B.Cu"
+  (layer "B.Cu")
+  (condition "(A.memberOfFootprint('R52') && A.Pad_Number == '2' && A.NetName == 'GND') || (B.memberOfFootprint('R52') && B.Pad_Number == '2' && B.NetName == 'GND')")
+  (constraint min_resolved_spokes 1))
+
+(rule "ADI released thermal S2 pad 2B on F.Cu"
+  (layer "F.Cu")
+  (condition "(A.memberOfFootprint('S2') && A.Pad_Number == '2B' && A.NetName == 'GND') || (B.memberOfFootprint('S2') && B.Pad_Number == '2B' && B.NetName == 'GND')")
+  (constraint min_resolved_spokes 1))
+
+(rule "JLCPCB 2 oz inner copper"
+  (layer inner)
+  (constraint clearance (min 0.16mm))
+  (constraint track_width (min 0.16mm)))
+
+(rule "JLCPCB outer SMD pad spacing"
+  (layer outer)
+  (condition "A.Pad_Type == 'SMD' && B.Pad_Type == 'SMD'")
+  (constraint clearance (min 0.15mm)))
+
+(rule "JLCPCB plated component hole separation"
+  (condition "A.Pad_Type == 'Through-hole' && B.Pad_Type == 'Through-hole'")
+  (constraint hole_to_hole (min 0.45mm)))
+
+(rule "JLCPCB plated component annular ring on outer copper"
+  (layer outer)
+  (condition "A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.20mm)))
+
+(rule "JLCPCB plated component annular ring on 2 oz inner copper"
+  (layer inner)
+  (condition "A.Pad_Type == 'Through-hole'")
+  (constraint annular_width (min 0.254mm)))
+
+(rule "JLCPCB plated component drill clearance on outer copper"
+  (layer outer)
+  (condition "A.Pad_Type == 'Through-hole' || B.Pad_Type == 'Through-hole'")
+  (constraint hole_clearance (min 0.28mm)))
+
+(rule "JLCPCB plated component drill clearance on inner copper"
+  (layer inner)
+  (condition "A.Pad_Type == 'Through-hole' || B.Pad_Type == 'Through-hole'")
+  (constraint hole_clearance (min 0.30mm)))
+
+(rule "P19 nominal finished-bore drawing size"
+  (condition "A.Reference == 'P19' && A.Pad_Type == 'Through-hole'")
+  (constraint hole_size (min 1.015mm) (max 1.025mm)))
+
+(rule "JLC inner clearance at unused RP2350 socket holes"
+  (layer inner)
+  (condition "((A.memberOfFootprint('U4') && (A.Pad_Number == '10' || A.Pad_Number == '11')) || (B.memberOfFootprint('U4') && (B.Pad_Number == '10' || B.Pad_Number == '11')))")
+  (constraint hole_clearance (min 0.310mm)))
+
+
+# The socket headers are 8.5 mm tall. These three passives are under the
+# removable RP2350 module and are installed during SMT, before the module.
+(rule "SPI passives below the removable RP2350 module"
+  (severity ignore)
+  (condition "(A.Reference == 'U4' && (B.Reference == 'C75' || B.Reference == 'C76' || B.Reference == 'R85')) || (B.Reference == 'U4' && (A.Reference == 'C75' || A.Reference == 'C76' || A.Reference == 'R85'))")
+  (constraint courtyard_clearance (min 0mm)))
+
+# JLCDFM checks reviewed on the Rev 24 fabrication candidate.
+# Keep the selected stackup and existing pad-specific requirements in force.
+
+(rule "JLCDFM copper at routed edges"
+  (condition "A.Type == 'Track' || A.Type == 'Pad' || A.Type == 'Via'")
+  (constraint edge_clearance (min 0.25mm)))
+
+(rule "JLCDFM acute track junctions"
+  (severity warning)
+  (constraint track_angle (min 90)))
+
+(rule "JLCDFM mechanical spacing at via drills"
+  (condition "A.Type == 'Via' || B.Type == 'Via'")
+  (constraint hole_to_hole (min 0.25mm)))
+
+(rule "JLCDFM plated via drill and annular ring"
+  (condition "A.Type == 'Via' && A.Via_Type == 'Through'")
+  (constraint hole_size (min 0.20mm))
+  (constraint via_diameter (min 0.40mm))
+  (constraint annular_width (min 0.10mm)))
+
+(rule "JLCDFM round plated component bores"
+  (condition "A.Pad_Type == 'Through-hole' && A.Reference != 'P19' && A.Hole_Size_X == A.Hole_Size_Y")
+  (constraint hole_size (min 0.20mm) (max 6.30mm)))
+
+(rule "JLCDFM drilled plated lands"
+  (condition "A.Pad_Type == 'Through-hole'")
+  (constraint assertion "A.Hole_Size_X > 0 && A.Hole_Size_Y > 0"))
+
+(rule "JLCDFM round mechanical bores"
+  (condition "A.Pad_Type == 'NPTH, mechanical' && A.Hole_Size_X == A.Hole_Size_Y")
+  (constraint hole_size (min 0.50mm) (max 6.30mm)))
+
+(rule "JLCDFM plated slot minimum width"
+  (condition "A.Pad_Type == 'Through-hole' && A.Hole_Size_X != A.Hole_Size_Y")
+  (constraint hole_size (min 0.50mm)))
+
+(rule "JLCDFM milled slot minimum width"
+  (condition "A.Pad_Type == 'NPTH, mechanical' && A.Hole_Size_X != A.Hole_Size_Y")
+  (constraint hole_size (min 1.00mm)))
+
+(rule "JLCDFM slot length relative to its width"
+  (condition "A.Type == 'Pad' && A.Hole_Size_X > 0 && A.Hole_Size_Y > 0 && A.Hole_Size_X != A.Hole_Size_Y")
+  (constraint assertion "A.Hole_Size_X >= 2 * A.Hole_Size_Y || A.Hole_Size_Y >= 2 * A.Hole_Size_X"))
+
+(rule "JLCDFM via drill to foreign copper"
+  (condition "A.Type == 'Via' && B.Pad_Type != 'Through-hole'")
+  (constraint hole_clearance (min 0.20mm)))
+
+(rule "JLCDFM mechanical drill to foreign copper"
+  (condition "A.Pad_Type == 'NPTH, mechanical' && B.Pad_Type != 'Through-hole'")
+  (constraint hole_clearance (min 0.20mm)))
+
+(rule "JLCDFM foreign via drill to SMT land"
+  (condition "A.Type == 'Via' && B.Pad_Type == 'SMD' && (B.existsOnLayer('F.Cu') || B.existsOnLayer('B.Cu')) && A.Net != B.Net")
+  (constraint physical_hole_clearance (min 0.20mm)))
+
+(rule "JLCDFM silkscreen to solder land"
+  (condition "(A.existsOnLayer('F.Silkscreen') || A.existsOnLayer('B.Silkscreen')) && B.Type == 'Pad'")
+  (constraint silk_clearance (min 0.15mm)))
+
+(rule "JLCDFM silkscreen to drilled holes"
+  (condition "(A.existsOnLayer('F.Silkscreen') || A.existsOnLayer('B.Silkscreen')) && (B.Type == 'Via' || B.Pad_Type == 'Through-hole' || B.Pad_Type == 'NPTH, mechanical')")
+  (constraint physical_hole_clearance (min 0.20mm)))
+
+(rule "JLCDFM negative pad soldermask expansion"
+  (severity warning)
+  (condition "A.Type == 'Pad' && (A.existsOnLayer('F.Mask') || A.existsOnLayer('B.Mask'))")
+  (constraint assertion "A.Soldermask_Margin_Override == null || A.Soldermask_Margin_Override >= 0mm"))
+
+(rule "JLCDFM assembly courtyard spacing"
+  (severity warning)
+  (condition "A.Reference != 'U4' && B.Reference != 'U4'")
+  (constraint courtyard_clearance (min 0.2032mm)))
+
+
+(rule "JLCDFM through-hole to SMD assembly gap on top"
+  (layer "F.Cu")
+  (severity warning)
+  (condition "A.Pad_Type == 'Through-hole' && B.Pad_Type == 'SMD'")
+  (constraint physical_clearance (min 3.048mm)))
+
+(rule "JLCDFM through-hole to SMD assembly gap on bottom"
+  (layer "B.Cu")
+  (severity warning)
+  (condition "A.Pad_Type == 'Through-hole' && B.Pad_Type == 'SMD'")
+  (constraint physical_clearance (min 3.048mm)))
+
+# JLCDFM annular-ring advisory applies to through-hole component pads.
+# The viewer explicitly excludes misidentified vias from that advisory.
+# Keep the actual 0.10 mm via annular-ring fabrication constraint above.
+
+# JLC capabilities checked 2026-12-09; cost-preserving through-via profile.
+# https://jlcpcb.com/capabilities/pcb-capabilities
+# Existing 0.127 mm outer clearance, 0.1524 mm outer track width,
+# 0.16 mm inner clearance/width, 0.25 mm routed-edge and 0.25 mm
+# via-hole separation remain conservatively above the applicable limits.
+# This is 4-layer FR4 TG155, 1 oz outer / 2 oz inner, ENIG, 1.6 mm.
+
+(rule "JLC cost profile - through vias only"
+  (condition "A.Type == 'Via'")
+  (constraint assertion "A.Via_Type == 'Through'"))
+
+(rule "JLC cost profile - minimum 0.30 drill and 0.50 copper"
+  (condition "A.Type == 'Via' && A.Via_Type == 'Through'")
+  (constraint hole_size (min 0.30mm) (max 0.55mm))
+  (constraint via_diameter (min 0.50mm))
+  (constraint annular_width (min 0.10mm)))
+
+(rule "JLC minimum copper SMD land dimensions"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'SMD' && (A.existsOnLayer('F.Cu') || A.existsOnLayer('B.Cu'))")
+  (constraint assertion "A.Size_X >= 0.25mm && A.Size_Y >= 0.25mm"))
+
+(rule "JLC copper annulus around an NPTH pad"
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical' && (A.Size_X > A.Hole_Size_X || A.Size_Y > A.Hole_Size_Y)")
+  (constraint annular_width (min 0.45mm)))
+
+(rule "JLC silkscreen character height and stroke"
+  (condition "A.Type == '*Text' && A.Visible && (A.existsOnLayer('F.Silkscreen') || A.existsOnLayer('B.Silkscreen'))")
+  (constraint text_height (min 1.0mm))
+  (constraint text_thickness (min 0.15mm)))
+
+# Mask-web geometry (0.10 mm, green / 1 oz), mask-to-neighbor copper
+# (0.09 mm), filled/capped drill treatment, same-net etching gaps,
+# stencil contact and physical package lead geometry are additionally
+# measured by check_jlcdfm_geometry.py and the matching JLCDFM run.
+# Same-net physical_clearance cannot safely be applied indiscriminately
+# to connected tracks: it would also reject intentional joints.
+
+# JLC pad-spacing check includes same-net via lands.
+(rule "JLCDFM physical via land spacing including same net"
+  (condition "A.Type == 'Via' && B.Type == 'Via'")
+  (constraint physical_clearance (min 0.155mm)))

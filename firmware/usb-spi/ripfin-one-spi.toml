@@ -1,0 +1,28 @@
+# Merge these fields into the complete RipFin One bootstrap profile.
+# Retain the board's power, clock and gate-driver settings in that profile.
+io_config_version = "v1.0"
+
+[app_settings]
+app_type = "param"
+
+[spi_slave]
+enabled = true
+spi_block = "SPI0"
+pin_spi0_sck = 11
+
+[spi_flash]
+enabled = false
+
+[spi_encoder]
+enabled = false
+
+[abn1]
+enabled = true
+pin_a = 17
+pin_b = 18
+pin_n = 14
+
+[step_dir]
+enabled = true
+pin_step = 16
+pin_dir = 15

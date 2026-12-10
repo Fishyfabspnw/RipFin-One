@@ -1,0 +1,327 @@
+(footprint "C13_Rev24"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at -0.08509 0.046965 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9df06bac-ec2c-4d02-8076-d50d73fb8c39")
+		(effects
+			(font
+				(size 0.786892 0.583946)
+				(thickness 0.1524)
+			)
+		)
+	)
+	(property "Value" "0.1uF"
+		(at 0.53975 0.127 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e7fd895e-0ed0-4f4c-b930-7a7220ca8d51")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9e3b99f9-1855-4723-ac10-e1bd9e0a3912")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0b238691-e01b-4f87-9e35-2a3191c61f2e")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Device Type" "CAP_SM-0.1UF,100V,10,E033449,C1206H71-C1206H71"
+		(at 1.42875 0.127 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4db3883e-7bba-4f96-b899-f37e2fee1ecb")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Tolerance" "10"
+		(at -0.34925 0.127 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f2791319-4ead-47ce-8756-3d1bab2b9c9c")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "User Part Number" "UPN"
+		(at -1.23825 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1601a737-2db6-4b37-ab98-7ba92fe01541")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Manufacturer" "KEMET"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "478a9f40-1c18-417a-a574-db2f101c4702")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part Number" "C1206X104K2RACAUTO"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e82b101c-d26c-4cd9-8063-724a48ee2c70")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part #" "C2167698"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b0be28a7-2730-44e7-b757-168edb316e34")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetname" "TMC9660 driver, charge pump and control"
+		(at 0 0 -90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "75dfa77e-b4e0-4ac4-9228-77b0d45cc5be")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetfile" "02_TMC9660.kicad_sch"
+		(at 0 0 -90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "00e4ed38-3b48-4955-9b57-52667f54e15d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy 2.5781 1.3843) (xy -2.5781 1.3843) (xy -2.5781 -1.3843) (xy 2.5781 -1.3843)
+		)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "9682af58-8330-4064-9ddf-48136247a8f4")
+	)
+	(fp_line
+		(start -1.651 -0.889)
+		(end -1.651 0.889)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "8ef51331-983b-42b3-91c5-aadf50c0c651")
+	)
+	(fp_line
+		(start -1.651 0.889)
+		(end 1.651 0.889)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "36a374fc-2931-4f0d-ad71-286333448b24")
+	)
+	(fp_line
+		(start 1.651 -0.889)
+		(end -1.651 -0.889)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "98e44e07-ea61-4d8f-a7bb-df05a48cca4f")
+	)
+	(fp_line
+		(start 1.651 0.889)
+		(end 1.651 -0.889)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "f9647e95-3bef-42d1-ac6f-29c64fb6b38c")
+	)
+	(fp_circle
+		(center 0 0)
+		(end -0.254 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "User.3")
+		(uuid "3540c8b0-b232-4609-9099-39c25658a585")
+	)
+	(fp_text user "63X79"
+		(at 0 -2.4765 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "d4351071-27eb-4dac-84db-1521d33e117c")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "C1206H71"
+		(at 0 3.7465 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "f1af958e-d6d1-4e33-a29f-84207b1d01ce")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "15AUG08"
+		(at -4.72567 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "2395299c-5296-4003-9a26-2245ee0a92c3")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "QA/MER"
+		(at -3.45567 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "7f6f12bb-6fc1-4cfd-92ff-3e6dd0bf65d4")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "15AUG08"
+		(at 4.16433 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "7ca328d2-5e90-4b20-9a6d-7a630886ef3c")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "ADI/EYM"
+		(at 5.43433 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "09288b23-1a03-4ab9-b494-feef083cdee5")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(pad "1" smd rect
+		(at 1.397 0 180)
+		(size 1.599946 2.007108)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(clearance 0.254)
+		(thermal_gap 0.254)
+		(uuid "984ae746-41f3-4911-a707-168e2025b2e9")
+	)
+	(pad "2" smd rect
+		(at -1.397 0 180)
+		(size 1.599946 2.007108)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(clearance 0.254)
+		(thermal_gap 0.254)
+		(uuid "b1c74701-676e-4594-bfd9-998066fd76c4")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
+)

@@ -1,0 +1,368 @@
+(footprint "C5_Rev24"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 3.750056 -0.202209 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "34f2a17c-ee67-4ab6-9452-6b75c75412ed")
+		(effects
+			(font
+				(size 0.786892 0.583946)
+				(thickness 0.1524)
+			)
+		)
+	)
+	(property "Value" "270UF"
+		(at 3.176016 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f6e118a0-b5bb-4d07-b69e-6581ade553a8")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "03e594f9-43ec-440f-ae8c-656c11e093a0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "db80b5a0-2895-4ce1-b181-a55d67eaf09c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "User Part Number" "UPN"
+		(at 5.176012 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1ecc3f49-c54c-4b91-9c71-e7bdee28a2c2")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Tolerance" "20"
+		(at 4.176014 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cf3368a5-b332-437f-b7f1-fe66a25d27c2")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Device Type" "CAPP_TH-270UF,100V,20,E059651,CPLRAD295D709H866LD31-CPLRAD295D709H866LD31"
+		(at 2.176018 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6246e1fd-bda0-46df-81f8-0d7b974c0d0c")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Manufacturer" "Ymin"
+		(at 0 0 270)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bc6e759e-e44e-42b5-aca9-e381aa7f5b6d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part Number" "LKMI1602A271MF"
+		(at 0 0 270)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3cdd4cc2-5753-47da-bf0a-6f154cd50aa9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part #" "C443151"
+		(at 0 0 270)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "345170ea-98d7-4a30-9903-dd4624f203a2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetname" "Input protection and low-voltage supplies"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c09cdc02-6b66-4a22-9bfc-74385781fd4f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetfile" "01_Input_and_regulators.kicad_sch"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "93e3211a-197e-4ec5-9fc5-0f457f7ef70d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 3.750056 0)
+		(end -4.499944 0)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "cda4dff4-640d-4d09-8c8b-895de428689d")
+	)
+	(fp_circle
+		(center 3.750056 0)
+		(end 3.750056 9.000236)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "6d6f4c94-9d4c-4456-90c3-a15424a5e269")
+	)
+	(fp_circle
+		(center 3.750056 0)
+		(end 3.750056 0.254254)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "User.3")
+		(uuid "206e25ef-6a07-479c-93db-b132d781394d")
+	)
+	(fp_text user "+"
+		(at -5.297424 4.313936 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "963b0667-81de-4589-8996-6d84138b4283")
+		(effects
+			(font
+				(size 2.032 1.524)
+				(thickness 0.1778)
+			)
+		)
+	)
+	(fp_text user "C5"
+		(at 8.545601 -9.271254 270)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "aa69bccc-b973-450c-ade4-2e64653df7b1")
+		(effects
+			(font
+				(size 1 0.742091)
+				(thickness 0.16)
+			)
+		)
+	)
+	(fp_text user "CPLRAD295D709H866LD31"
+		(at 3.750056 -11.648186 0)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "c6e12d9c-6044-437a-b964-1930cd0d30a4")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "S65D45"
+		(at 3.750056 10.352024 0)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "90808de7-d2a0-49fa-b771-c4fce090297e")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "C65D45"
+		(at 3.750056 11.851894 0)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "00bed028-3a23-4998-9c37-8a60998a696e")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "+"
+		(at -6.250178 0.492735 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "affc458b-a901-4d54-97bc-d083ae9870e8")
+		(effects
+			(font
+				(size 0.81 0.601094)
+				(thickness 0.1524)
+			)
+		)
+	)
+	(fp_text user "+"
+		(at -4.186428 -0.200914 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "706cf852-8c79-469d-a2d1-3d080ab56875")
+		(effects
+			(font
+				(size 1.905 1.4224)
+				(thickness 0.1778)
+			)
+		)
+	)
+	(fp_text user "ADI/FC"
+		(at -8.091678 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "3fbbea52-0a28-4813-b9d8-61c0c113e61e")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "04MAY19"
+		(at -7.09168 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "b21ea2c7-f957-488b-8c15-65ca2a4e77e2")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "QA/ABB"
+		(at 13.908278 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "b065077b-b300-48fb-8ec7-5e4ed892ff21")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "10MAY19"
+		(at 14.908276 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "cac9d305-192c-4115-ad97-5861eb8c0854")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(pad "N" thru_hole circle
+		(at 7.500112 0)
+		(size 1.651 1.651)
+		(drill 1.143)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.006)
+		(clearance 0.254)
+		(thermal_gap 0.254)
+		(uuid "6c48ddb5-253d-4da1-9a65-c88a57a36f77")
+	)
+	(pad "P" thru_hole rect
+		(at 0 0)
+		(size 1.651 1.651)
+		(drill 1.143)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0.006)
+		(clearance 0.254)
+		(thermal_gap 0.254)
+		(uuid "718ca493-3fd9-46a2-96bb-debbfbc3f5e0")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.651 1.651)
+				(clearance 0.254)
+			)
+			(layer "B.Cu"
+				(shape rect)
+				(size 1.651 1.651)
+				(clearance 0.254)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D16.0mm_P7.50mm.step"
+		(offset
+			(xyz 0.0000559999999998 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

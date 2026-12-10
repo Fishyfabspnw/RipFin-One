@@ -1,0 +1,343 @@
+(footprint "C19_Rev24"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at -1.777746 0.039345 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ac212823-84ba-4db8-944a-94b117733988")
+		(effects
+			(font
+				(size 0.786892 0.583946)
+				(thickness 0.1524)
+			)
+		)
+	)
+	(property "Value" "1uF"
+		(at 1.17475 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dde7dc8d-67cb-4879-9054-ce7f616a2271")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1b772430-bf7f-4641-813d-f6ef5d3662fc")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "48500b11-9624-4f9f-9464-f3a6945b2b6d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Device Type" "CAP_SM-1UF,16V,10,E025259,C0402H22-C0402H22"
+		(at 0.41275 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1d31d68c-2047-45cf-9722-9dbb7dab1da3")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Tolerance" "10"
+		(at -0.47625 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bad8972e-b8e5-4c14-9039-73f78fd1aad6")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "User Part Number" "UPN"
+		(at -1.23825 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0b481d40-1d5b-42d1-af2f-c8d2254757a4")
+		(effects
+			(font
+				(size 0.635 0.4064)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "LCSC Part #" "C92755"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "07a1dca3-bd03-49c7-8374-90d4a1693d02")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "TAIYO YUDEN"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9e41eccc-106e-4428-af25-87fc9de7687f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part Number" "EMK105BJ105KV-F"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "961a03a9-9e04-4385-ad32-fc8ebe967a6a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetname" "TMC9660 driver, charge pump and control"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "417d972e-fddd-41ea-9add-c8e924c87057")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetfile" "02_TMC9660.kicad_sch"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dacf07f5-9042-40f3-a4a9-5b2726985e41")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy 0.987298 -0.635) (xy -0.987298 -0.635) (xy -0.987298 0.635) (xy 0.987298 0.635)
+		)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ff3008da-3554-4d32-98bd-1f80bcc311b1")
+	)
+	(fp_line
+		(start -0.987298 -0.635)
+		(end 0.987298 -0.635)
+		(stroke
+			(width 0.16)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "aaea4c41-c94f-4ab9-be71-d5a1bb2d744b")
+	)
+	(fp_line
+		(start -0.500126 -0.249936)
+		(end -0.500126 0.249936)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9104d46c-6b0c-4c0a-9ce0-bd4d8643d9ef")
+	)
+	(fp_line
+		(start -0.500126 0.249936)
+		(end 0.500126 0.249936)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "51a744a0-68af-41d9-8b7f-0a2c27b7afe7")
+	)
+	(fp_line
+		(start 0.387298 0.635)
+		(end -1.587298 0.635)
+		(stroke
+			(width 0.16)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "e5ab5fc5-57c2-40a3-8759-e0b7b7894a5c")
+	)
+	(fp_line
+		(start 0.500126 -0.249936)
+		(end -0.500126 -0.249936)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a93972c5-01a9-4aad-897f-e49443cda418")
+	)
+	(fp_line
+		(start 0.500126 0.249936)
+		(end 0.500126 -0.249936)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "2b6a41c4-be5a-4646-8e7e-52c741167f7e")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0 -0.254)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "User.3")
+		(uuid "db7796bb-0dbc-44d0-8561-bf9c58ac91f6")
+	)
+	(fp_text user "C0402H22"
+		(at -0.24384 3.86842 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "c7d1f589-4c95-428c-a5a8-291d93638737")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "22X20"
+		(at 0 -2.85242 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "e4d61849-5037-4a6c-a0fa-63a2343b7fda")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "13OCT11"
+		(at -4.72567 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "ce634e8c-9784-4921-907d-783b31052e1d")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "QA/GMC"
+		(at -3.72491 -0.03302 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "da7da85b-68ce-4d7b-946c-416d224bb6a9")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "13OCT11"
+		(at 3.84175 0.05334 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "1239bc33-0ba4-42de-90ea-d5a4e6ffd6a7")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "ADI/KJBN"
+		(at 4.79933 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "d1f5c46c-7906-4396-afa6-1fbb3f19885f")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(pad "1" smd rect
+		(at 0.479298 0 180)
+		(size 0.5588 0.508)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "c723e7f0-257a-44f4-ab58-3b2444d71a6e")
+	)
+	(pad "2" smd rect
+		(at -0.479298 0 180)
+		(size 0.5588 0.508)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "e9a0675f-fd1b-475f-8541-062413f83acf")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
+)

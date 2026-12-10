@@ -1,0 +1,61 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-09T19:39:07",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.3",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/5f4fe7ed-fd96-5220-9adc-7b7208b0f349",
+            "violations": []
+        },
+        {
+            "path": "/Input protection and low-voltage supplies/",
+            "uuid_path": "/5f4fe7ed-fd96-5220-9adc-7b7208b0f349/536bf42d-041e-5c90-af53-c7c739a48126",
+            "violations": []
+        },
+        {
+            "path": "/TMC9660 driver, charge pump and control/",
+            "uuid_path": "/5f4fe7ed-fd96-5220-9adc-7b7208b0f349/eae4000d-f49c-53bf-acd4-fa0227b0c0a3",
+            "violations": []
+        },
+        {
+            "path": "/Two-phase power bridges and current sensing/",
+            "uuid_path": "/5f4fe7ed-fd96-5220-9adc-7b7208b0f349/ba2f5058-8328-5ea4-b930-f2158f648f71",
+            "violations": []
+        },
+        {
+            "path": "/RP2350 host and UART / SPI level translation/",
+            "uuid_path": "/5f4fe7ed-fd96-5220-9adc-7b7208b0f349/0898f5b2-b863-5c68-a61f-e3219dc90655",
+            "violations": []
+        },
+        {
+            "path": "/Encoder and STEP / DIR interfaces/",
+            "uuid_path": "/5f4fe7ed-fd96-5220-9adc-7b7208b0f349/0c15483e-3aab-529a-b9dc-a6c428d17fa1",
+            "violations": []
+        }
+    ],
+    "source": "RipFin-One.kicad_sch"
+}

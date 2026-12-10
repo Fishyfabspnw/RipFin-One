@@ -1,20 +1,20 @@
-# Ripfin One Rev 1 render gallery
+# RipFin One Rev 1 render gallery
 
-[Wired assembly](#wired-assembly) · [Driver](#rev-1-driver) · [Connectors](#connector-locations) · [Motor and encoder](#ht-06a-encoder) · [Crimp housings](#crimp-housings) · [Magnet bonding](#magnet-bonding)
+[Wired assembly](#wired-assembly) · [Driver](#ripfin-one-driver) · [Connectors](#connector-locations) · [Motor and encoder](#ht-06a-encoder) · [Crimp housings](#crimp-housings) · [Magnet bonding](#magnet-bonding)
 
 ## Wired assembly
 
-![Ripfin One driver wired to a covered NEMA 17 motor and HT-06A encoder](ripfin-one-wired-assembly.png)
+![RipFin One driver wired to a covered NEMA 17 motor and HT-06A encoder](ripfin-one-wired-assembly.png)
 
 The RP2350-Zero module, motor, encoder and harness are separate from the JLC driver-board assembly. Harness paths and wire colors are illustrative. [Wiring and pinouts](../wiring.md)
 
-## Rev 1 driver
+## RipFin One driver
 
-These views show the current **106.00 × 45.75 mm** layout. The published fabrication package covers the **74.60 × 64.60 mm** board. [Fabrication package](../../manufacturing/driver/README.md)
+These views show the current **106.00 × 45.75 mm** layout. The same layout is used in the current fabrication package. [Fabrication package](../../manufacturing/driver/README.md)
 
 | Angled component side | Angled underside |
 | --- | --- |
-| ![Ripfin One driver with the RP2350-Zero installed](driver-isometric.png) | ![Driver underside at an angle, showing the logo and pin labels](driver-back-isometric.webp) |
+| ![RipFin One driver with the RP2350-Zero installed](driver-isometric.png) | ![Driver underside at an angle, showing the logo and pin labels](driver-back-isometric.webp) |
 
 | Component side | Underside |
 | --- | --- |
@@ -28,7 +28,7 @@ These views show the current **106.00 × 45.75 mm** layout. The published fabric
 | --- | --- |
 | ![Close-up of the driver connector row from the component side](driver-connector-detail.webp) | ![Close-up of the P10, winding, encoder and STEP/DIR pin markings](driver-back-pinout.webp) |
 
-[Pin assignments for the pictured layout](../wiring.md#current-driver-layout)
+[Pin assignments for the pictured layout](../wiring.md#driver-connectors)
 
 ## HT-06A encoder
 

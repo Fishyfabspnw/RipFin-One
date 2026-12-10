@@ -2,4 +2,5 @@
  (lib (name "Tower_RP2350")(type "KiCad")(uri "${KIPRJMOD}/Tower_RP2350.pretty")(options "")(descr "Waveshare RP2350-Zero carrier socket"))
  (lib (name "ADRD3161_Interfaces")(type "KiCad")(uri "${KIPRJMOD}/ADRD3161_Interfaces.pretty")(options "")(descr "ADRD3161 Octopus connector"))
  (lib (name "ADRD3161_DFM")(type "KiCad")(uri "${KIPRJMOD}/ADRD3161_DFM.pretty")(options "")(descr "ADRD3161 footprints with checked stencil and silkscreen"))
+ (lib (name "Ripfin_Rev24_Imported")(type "KiCad")(uri "${KIPRJMOD}/Ripfin_Rev24_Imported.pretty")(options "")(descr "Exact imported footprints from current revision"))
 )

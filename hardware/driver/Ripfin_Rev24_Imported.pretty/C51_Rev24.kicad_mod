@@ -1,0 +1,323 @@
+(footprint "C51_Rev24"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 1.905254 0.039345 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ecbdb523-7ab8-48f3-9a15-3477b3ec28fb")
+		(effects
+			(font
+				(size 0.786892 0.583946)
+				(thickness 0.1524)
+			)
+		)
+	)
+	(property "Value" "0.1uF"
+		(at 0.57531 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8eb010fa-4851-4eb4-b2e4-db6ae5615547")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "feddb1dd-9eb2-413c-a343-5f798be7f73f")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bce92837-fa64-44ac-996b-a943a09df6c8")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "User Part Number" "UPN"
+		(at -1.42621 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1915d313-2af5-47a2-bf21-7db6240ba3c8")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Tolerance" "10"
+		(at -0.42545 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ae0b5d2b-d5ab-4be2-85ff-f21942a04375")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Device Type" "CAP_SM-0.1UF,50V,10,E026461,C0402-C0402"
+		(at 1.57353 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a07c9599-1fb9-470c-98e9-f2c7779b760b")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Manufacturer" "TDK"
+		(at 0 0 -90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "15bb8bea-5caf-4c5b-8795-5516fd626a84")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part Number" "C1005X7R1H104KT000S"
+		(at 0 0 -90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f76d2763-802e-494f-b166-6090b90e96ce")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part #" "C432917"
+		(at 0 0 -90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "79082c97-0e0f-418c-a8f5-62fce71335bd")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetname" "RP2350 host and UART / SPI level translation"
+		(at 0 0 -90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b8da980f-e59d-4344-b0b7-9ee0b9bb8d9b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetfile" "04_RP2350_interfaces.kicad_sch"
+		(at 0 0 -90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fba2c270-ffee-4bb3-bc3d-5f57e6e58644")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy 0.94996 0.499872) (xy 0.94996 -0.500126) (xy -0.94996 -0.500126) (xy -0.94996 0.499872)
+		)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "d0d7df68-d75a-4249-b20d-5589365e3f61")
+	)
+	(fp_line
+		(start -0.512572 -0.262636)
+		(end 0.512572 -0.262636)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "a579e63b-bf44-42af-9d23-263a335bdc41")
+	)
+	(fp_line
+		(start -0.512572 0.262382)
+		(end -0.512572 -0.262636)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "72454345-4ac9-40cc-b75f-bfb885a236bf")
+	)
+	(fp_line
+		(start 0.512572 -0.262636)
+		(end 0.512572 0.262382)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "f5823d6a-90d5-4b59-bfb0-980df7301b4d")
+	)
+	(fp_line
+		(start 0.512572 0.262382)
+		(end -0.512572 0.262382)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "72d08706-ac33-4a45-9cb9-f063e5001aa3")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0 -0.254)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "User.3")
+		(uuid "ea0f19a9-b51f-40ec-b434-94c7b7b8cb87")
+	)
+	(fp_text user "23X26"
+		(at 0 -1.851914 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "ab5f789d-4d22-4b41-926e-5dc5c5cdd756")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "C0402"
+		(at 0 3.148076 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "10556070-5df8-4caf-bde8-f3e8bbd690f7")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "19APR17"
+		(at -4.40817 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "0ce0f307-670e-488f-b03f-038099d2b438")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "QA/ABB"
+		(at -3.408172 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "8a2dc43e-a877-4847-b45e-cb048295e268")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "18APR17"
+		(at 3.591814 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "67e83c95-03a0-4903-a3f3-11d4e09ea8f9")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "ADI/LLL"
+		(at 4.591812 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "d65b6628-4199-4871-b0a9-600d7a86709f")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(pad "1" smd rect
+		(at 0.500126 0 180)
+		(size 0.5842 0.6604)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "f8ad49c2-fd69-4561-8e6e-0bc814146040")
+	)
+	(pad "2" smd rect
+		(at -0.500126 0 180)
+		(size 0.5842 0.6604)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "3967ace9-0375-4dfc-8cbd-da9b6022ccbe")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
+)

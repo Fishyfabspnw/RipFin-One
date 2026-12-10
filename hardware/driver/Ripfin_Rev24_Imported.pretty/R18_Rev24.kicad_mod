@@ -1,0 +1,323 @@
+(footprint "R18_Rev24"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 1.905 0.039345 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cab52739-459d-422b-828c-0af29a328d84")
+		(effects
+			(font
+				(size 0.786892 0.583946)
+				(thickness 0.1524)
+			)
+		)
+	)
+	(property "Value" "10K"
+		(at 0.57531 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dd603d7c-be05-4ef5-a637-50d055a5475f")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "773dd7ee-d8fa-42b3-bfa4-17c6f5c56b49")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "633c1cb7-c241-49f7-a586-3a81e101089c")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "User Part Number" "UPN"
+		(at -1.42621 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1d2cef6f-998c-4c66-bfb7-0b3a8a873149")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Tolerance" "1"
+		(at -0.42545 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5cae15c5-0bfa-4f55-9cda-ed697c8df401")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Device Type" "RES_SM-10K,E003751,1/10W,1,R0402-R0402"
+		(at 1.57353 0 -90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2d7e8eaa-68d6-4627-8b90-cf6a187cb143")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "LCSC Part #" "C191123"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8f359177-faf3-4bde-b701-07bd7069a9f3")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "PANASONIC"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "15174c5c-5928-490b-a741-821ad33941a9")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part Number" "ERJ2RKF1002X"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1d78e7f0-40f2-421e-93b0-18b8ad6c3c16")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetname" "TMC9660 driver, charge pump and control"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "11bb30a9-d707-4515-ba51-6be58bcab02b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetfile" "02_TMC9660.kicad_sch"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "87425eea-0e9b-4be9-b8e1-799917c38f0a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy 0.975106 0.525018) (xy 0.975106 -0.525018) (xy -0.975106 -0.525018) (xy -0.975106 0.525018)
+		)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "68653f09-5b0b-4146-9ecc-d8ad62f41187")
+	)
+	(fp_line
+		(start -0.534924 -0.280162)
+		(end 0.534924 -0.280162)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "9b39d2aa-b050-44f8-b52e-6d591fd2d727")
+	)
+	(fp_line
+		(start -0.534924 0.279908)
+		(end -0.534924 -0.280162)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "ba00c552-b6cb-4b2a-a1db-ca458eedf5ae")
+	)
+	(fp_line
+		(start 0.534924 -0.280162)
+		(end 0.534924 0.279908)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "eb2e404d-f190-43a6-bda1-9b465f40a437")
+	)
+	(fp_line
+		(start 0.534924 0.279908)
+		(end -0.534924 0.279908)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "5e3c3e16-6407-4e6e-a21e-5a50141f6ddf")
+	)
+	(fp_circle
+		(center 0 -0.000254)
+		(end -0.253746 -0.000254)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "User.3")
+		(uuid "a69db587-e899-4c46-8924-0024367f461c")
+	)
+	(fp_text user "25X29"
+		(at 0 -2.35204 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "33521962-a976-4a9d-98b6-f35682b1dc2c")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "R0402"
+		(at 0 3.648202 180)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "b469241d-b310-49b9-a16e-94ae988602c5")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "19APR17"
+		(at -4.40817 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "6df8a1fb-f13c-4aec-b8cc-09090820a81e")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "QA/ABB"
+		(at -3.408172 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "c4b99b6c-5045-4403-8db3-3a43ab77c860")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "19APR17"
+		(at 3.391916 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "71583373-1f05-4389-b68d-9f5399a22c37")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(fp_text user "ADI/LLL"
+		(at 4.391914 0 -90)
+		(unlocked yes)
+		(layer "User.5")
+		(uuid "15001882-aa24-4d7d-9e2b-cf91b6b0b468")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+			(justify mirror)
+		)
+	)
+	(pad "1" smd rect
+		(at 0.500126 0 180)
+		(size 0.635 0.7366)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "1ead912f-a076-4347-8ea9-eafe96a5473b")
+	)
+	(pad "2" smd rect
+		(at -0.500126 0 180)
+		(size 0.635 0.7366)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "5ff99766-dc3e-453e-8356-d5c804678bb2")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 180)
+		)
+	)
+)

@@ -4165,7 +4165,7 @@ index 538ceb4..f679763 100644
 +        "ScopeVelocity": "Velocity",
 +        "Seconds": "Seconds",
 +        "Setup": {
-+            "AbnHelp": "Set the quadrature counts per motor revolution, direction and initialization method. The Tower Servo uses the AS5047D ABI outputs for this feedback.",
++            "AbnHelp": "Set the quadrature counts per motor revolution, direction and initialization method. RipFin One reads A/B/Z feedback from the HT-06A encoder.",
 +            "AbnTitle": "ABN1 feedback",
 +            "AbnUnavailable": "ABN1 is disabled. Check the boot pin assignments and the encoder selector on the board.",
 +            "Accumulator": "Accumulator",
@@ -7226,7 +7226,7 @@ index 0000000..00b366d
 +import Tmc9660MotionTests from '@/components/tmc9660/Tmc9660MotionTests.vue'
 +import { fieldSpeedLines, motionCsv, motionErrorLines, speedGain } from '../src/plugins/tmc9660-motion'
 +
-+describe('Tower Servo motion test results', () => {
++describe('RipFin One motion test results', () => {
 +    it('plots the sweep samples while keeping verification passes distinct in the CSV', () => {
 +        const baseline = {
 +            label: 'baseline' as const,

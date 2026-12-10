@@ -1,0 +1,317 @@
+(footprint "R37_Rev24"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 1.841246 -0.039345 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1501e8a1-2de0-4283-898e-d9a3e63799b2")
+		(effects
+			(font
+				(size 0.786892 0.583946)
+				(thickness 0.1524)
+			)
+		)
+	)
+	(property "Value" "100"
+		(at -0.57531 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "97d07326-3a8e-4350-9c34-a317570b86b4")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "592cd34b-0bd2-4e58-b19e-413cd4010689")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "77697cb9-821a-4ee7-8217-23235a8ff972")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "User Part Number" "UPN"
+		(at 1.426464 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "54dba13e-9f27-450e-bc09-9244623a4c87")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Tolerance" "1"
+		(at 0.42545 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d1c58af5-8f43-4f1f-ba2d-e2cb3b9b89e7")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Device Type" "RES_SM-100,E016329,1/10W,1,R0402-R0402"
+		(at -1.57353 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "8f9373b5-3363-46e3-9bf3-27744271bcc9")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "LCSC Part #" "C413063"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "235497a1-ee96-4aae-8e14-b6e8652632c8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer" "PANASONIC"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2f74c657-94ec-46da-8c9c-9cdbcaa5aa53")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part Number" "ERJ2RKF1000X"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "af3f5569-bb10-4108-aa31-c2546002acbb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetname" "Encoder and STEP / DIR interfaces"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "84e44de9-c300-4ecb-8b5d-b624358af795")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetfile" "05_Encoder_StepDir.kicad_sch"
+		(at 0 0 90)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f76c9bbe-38b1-4ada-aa0a-3b031beb73b2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -0.974852 -0.525018) (xy -0.974852 0.525018) (xy 0.975106 0.525018) (xy 0.975106 -0.525018)
+		)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f58772d9-80e4-455c-9d66-d499ca575987")
+	)
+	(fp_line
+		(start -0.534924 -0.279908)
+		(end 0.535178 -0.279908)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "3a52b552-227b-4f85-97c0-5ea0ade084fe")
+	)
+	(fp_line
+		(start -0.534924 0.279908)
+		(end -0.534924 -0.279908)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "18e99b69-bfe0-45ea-a9e2-4a4bb2407673")
+	)
+	(fp_line
+		(start 0.535178 -0.279908)
+		(end 0.535178 0.279908)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "57f39655-1d5c-476c-a048-734f4721518f")
+	)
+	(fp_line
+		(start 0.535178 0.279908)
+		(end -0.534924 0.279908)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "fe4e06da-36e1-4d17-b1e4-575fa0d7d561")
+	)
+	(fp_circle
+		(center 0 0)
+		(end -0.254 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "User.3")
+		(uuid "a9435051-7a21-468a-a3dd-0f81d8ec4ac8")
+	)
+	(fp_text user "R0402"
+		(at 0 -3.648202 0)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "0c62f496-ec13-4e74-b3cf-c2b7ac24ccf7")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "25X29"
+		(at 0 2.351786 0)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "a939ea16-712c-410e-ac5c-65b41f78ffc2")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "ADI/LLL"
+		(at -4.39166 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "99699d58-bf77-4661-b22b-5b7bcaf3c647")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "19APR17"
+		(at -3.391662 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "25d82c14-9fe6-47f4-8677-34cd07bdff17")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "QA/ABB"
+		(at 3.408172 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "5c9bfc81-3f76-47de-ab33-2849ba199ec2")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "19APR17"
+		(at 4.40817 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "ca916890-cf60-4149-b619-b9d2488f8d34")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -0.515 0)
+		(size 0.54 0.58)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "8ec20f6e-0f75-43bc-bfb7-ee508fd8777f")
+	)
+	(pad "2" smd rect
+		(at 0.515 0)
+		(size 0.54 0.58)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "da9d3a3f-de84-4a2c-949e-33ee715570bb")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

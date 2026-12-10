@@ -1,10 +1,10 @@
-# TMC9660 tuning guide for Klipper and Mainsail
+# RipFin One tuning guide for Klipper and Mainsail
 
 **Rev 1 · Beta Release v1**
 
-Use the **TMC9660** sidebar in Mainsail to tune a commissioned two-phase stepper, compare field-weakening speed, and watch encoder and drive feedback while printing. The installer pairs a custom Mainsail v2.19.0 build with the Klipper module that runs the tests.
+Use the **TMC9660** sidebar in Mainsail to tune a commissioned two-phase stepper, compare field-weakening speed, and watch encoder and drive feedback while printing. The installer pairs a custom Mainsail v2.19.0 build with the Klipper module that runs the tests. Use the USB-to-UART firmware for this add-on.
 
-[Installer ZIP](https://raw.githubusercontent.com/Fishyfabspnw/tmc9660-nema17-servo/main/firmware/mainsail/tmc9660-mainsail-install.zip) · [Klipper module source](klippy/extras/tmc9660.py) · [Rev 1 configuration example](rev1.example.cfg)
+[Installer ZIP](https://raw.githubusercontent.com/Fishyfabspnw/RipFin-One/main/firmware/mainsail/tmc9660-mainsail-install.zip) · [Klipper module source](klippy/extras/tmc9660.py) · [Rev 1 configuration example](rev1.example.cfg)
 
 [Install](#install) · [Run autotune](#two-phase-stepper-autotune) · [Compare field weakening](#compare-field-weakening) · [Read the live graphs](#live-view-and-encoder) · [Troubleshoot](#troubleshooting) · [Uninstall](#uninstall)
 
@@ -16,12 +16,12 @@ Use the **TMC9660** sidebar in Mainsail to tune a commissioned two-phase stepper
 | HT-06A encoder → P16 | Incremental A, B and index signals. The TMC9660 uses them to close the motor position and velocity loops and commutate the two windings in FOC2. |
 | Mainsail → Moonraker → Klipper → RP2350 USB-to-UART bridge | Starts tests, reads parameters and captures, and applies tuning settings. The RP2350 forwards these requests to the drive. |
 
-The drive corrects motor tracking locally. Klipper keeps its planned coordinates. With both CoreXY motors connected, the add-on can estimate XY path error from their shaft encoders. The estimate covers shaft tracking. Use an independent measurement to quantify toolhead error from belt stretch, pulley slip or frame movement. [Rev 1 wiring](../../docs/wiring.md) · [Klipper kinematics](https://www.klipper3d.org/Kinematics.html)
+The drive corrects motor tracking locally. Klipper keeps its planned coordinates. With both CoreXY motors connected, the add-on can estimate XY path error from their shaft encoders. The estimate covers shaft tracking. Use an independent measurement to quantify toolhead error from belt stretch, pulley slip or frame movement. [RipFin One wiring](../../docs/wiring.md) · [Klipper kinematics](https://www.klipper3d.org/Kinematics.html)
 
 ## Before installing
 
 - Use an idle printer with working Klipper, Moonraker and Mainsail. SSH into the Linux host as the account that runs Klipper. The installer uses Python 3.8 or later. [Klipper installation guide](https://www.klipper3d.org/Installation.html)
-- Commission the driver with the motor's current limit and stable starting gains, aligned ABN1 feedback, and the Rev 1 UART and STEP/DIR settings. Flash the RP2350 bridge, connect its USB cable, and close any serial tool using the port. [Rev 1 firmware](../README.md) · [Wiring and bring-up](../../docs/wiring.md#first-powered-checks)
+- Commission the driver with the motor's current limit and stable starting gains, aligned ABN1 feedback, and the Rev 1 UART and STEP/DIR settings. Flash the RP2350 bridge, connect its USB cable, and close any serial tool using the port. [RipFin One firmware](../README.md) · [Wiring and bring-up](../../docs/wiring.md#first-powered-checks)
 - Verify the encoder count and direction with motion disabled. The Rev 1 HT-06A setup uses 4,096 decoded counts per motor turn and one index pulse per turn. [Encoder commissioning](../../docs/wiring.md#first-powered-checks)
 
 ## Install
@@ -30,7 +30,7 @@ Run these commands on the printer host. Keep the ZIP for uninstall.
 
 ```sh
 curl --fail --location \
-  'https://raw.githubusercontent.com/Fishyfabspnw/tmc9660-nema17-servo/main/firmware/mainsail/tmc9660-mainsail-install.zip' \
+  'https://raw.githubusercontent.com/Fishyfabspnw/RipFin-One/main/firmware/mainsail/tmc9660-mainsail-install.zip' \
   --output "$HOME/tmc9660-mainsail-install.zip"
 python3 "$HOME/tmc9660-mainsail-install.zip"
 ```

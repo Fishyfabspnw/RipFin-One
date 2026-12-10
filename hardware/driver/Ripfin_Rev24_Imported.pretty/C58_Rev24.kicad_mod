@@ -1,0 +1,329 @@
+(footprint "C58_Rev24"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at -1.714246 0.039345 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "97800b09-2d53-411b-af1b-e02a768f5690")
+		(effects
+			(font
+				(size 0.786892 0.583946)
+				(thickness 0.1524)
+			)
+		)
+	)
+	(property "Value" "0.1uF"
+		(at -0.57531 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0bbba2b9-ace1-4409-adde-4b443db817e2")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9b512bd9-76c8-495f-bb11-9a164dcc2597")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2d05def6-463d-40a8-8bdc-4be409cf5223")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "User Part Number" "UPN"
+		(at 1.42621 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "34dbbb56-aed9-40f4-bc34-30ab3ead24e1")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Tolerance" "10"
+		(at 0.42545 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bbd07102-efd4-4ae1-bc2d-06ac74d926cd")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Device Type" "CAP_SM-0.1UF,50V,10,E026461,C0402-C0402"
+		(at -1.57353 0 90)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2e454ba7-fb17-4675-b485-06f70beb5c21")
+		(effects
+			(font
+				(size 0.635 0.3302)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(property "Manufacturer" "TDK"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e662d793-2dae-42c8-b414-a6e4e03adb6e")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Manufacturer Part Number" "C1005X7R1H104KT000S"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "64d79f01-8dea-4cad-8f9b-fd6fdc07faf5")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC Part #" "C432917"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e73c2e68-c5b7-4ae0-95f3-a0a37ef42ba6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetname" "Input protection and low-voltage supplies"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5836cce7-7ff4-4d5e-9763-e2482b9ce4aa")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetfile" "01_Input_and_regulators.kicad_sch"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "02c605b1-81df-4697-930e-b50eacaf67f6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -0.94996 -0.500126) (xy -0.94996 0.499872) (xy 0.94996 0.499872) (xy 0.94996 -0.500126)
+		)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "650b5e4f-2a04-48b3-aad8-420decc785b6")
+	)
+	(fp_line
+		(start -0.512572 -0.262636)
+		(end 0.512318 -0.262636)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "53441df2-fa51-4812-bbf4-9e84b75b4c16")
+	)
+	(fp_line
+		(start -0.512572 0.262382)
+		(end -0.512572 -0.262636)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "b5711689-3ae9-4198-819b-1fe62315f8c2")
+	)
+	(fp_line
+		(start 0.512318 -0.262636)
+		(end 0.512318 0.262382)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "3d0fe079-d903-4308-849c-08bd19d61618")
+	)
+	(fp_line
+		(start 0.512318 0.262382)
+		(end -0.512572 0.262382)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.Fab")
+		(uuid "35e1a646-d5c9-460f-9c13-a34bf750a0e2")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.254 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "User.3")
+		(uuid "e550798b-47af-4d4b-a6dc-be07380d7c78")
+	)
+	(fp_text user "C58"
+		(at -0.952754 1.296899 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "384e3da6-c4e9-4746-9ead-885d531c316e")
+		(effects
+			(font
+				(size 1 0.742091)
+				(thickness 0.16)
+			)
+		)
+	)
+	(fp_text user "C0402"
+		(at 0 -3.14833 0)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "12006e1c-338d-472e-8bf4-6f514a46995b")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "23X26"
+		(at 0 1.851914 0)
+		(unlocked yes)
+		(layer "Cmts.User")
+		(uuid "6c1a2271-a159-452b-b5e6-f9c3c23af057")
+		(effects
+			(font
+				(size 1.27 0.9652)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "ADI/LLL"
+		(at -4.591812 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "a0691972-8854-4d71-a3be-2fd656f59934")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "18APR17"
+		(at -3.591814 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "d8d7150c-b0af-4327-8dee-ea2b93b88ff5")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "QA/ABB"
+		(at 3.408172 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "cba093d6-6916-4d7a-8bbb-95ca25cd6ba0")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(fp_text user "19APR17"
+		(at 4.40817 0 90)
+		(unlocked yes)
+		(layer "User.4")
+		(uuid "b2644494-6c35-4ab0-8bb9-6ac95eb8425e")
+		(effects
+			(font
+				(size 0.7874 0.5842)
+				(thickness 0.000001)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -0.500126 0)
+		(size 0.5842 0.6604)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "c097aeb8-17f0-4b63-8220-13864047e072")
+	)
+	(pad "2" smd rect
+		(at 0.500126 0)
+		(size 0.5842 0.6604)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.002)
+		(uuid "31649839-e774-47b8-b81e-11ad9f0bfbe0")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

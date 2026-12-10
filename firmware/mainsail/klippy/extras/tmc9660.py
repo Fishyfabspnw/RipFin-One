@@ -239,7 +239,7 @@ def stepper_tuning_snapshot(tmcl, full_steps):
 
 
 class AS5047D:
-    # Tower Servo single-transfer settings, also used in read_as5047d.py.
+    # RipFin One single-transfer settings, also used in read_as5047d.py.
     transfer_settings = {181: 500, 182: 2, 183: 2, 184: 0}
     decimal_counts = (2000, 1600, 1200, 800, 400, 200, 100, 32)
     binary_counts = (2048, 1024)
@@ -1722,7 +1722,7 @@ class MotionTests:
                 self.test.cancel = True
             return {}
         if self.kinematics != "corexy" or self.driver.stepper_name not in ("stepper_x", "stepper_y"):
-            raise DriverError("Select a Tower Servo on a CoreXY X or Y motor")
+            raise DriverError("Select a RipFin One on a CoreXY X or Y motor")
         tmcl = self.driver.tuning.tmcl
         if action == "motion_settings":
             field, budget = self._field_limits(tmcl)
@@ -1741,7 +1741,7 @@ class MotionTests:
             raise DriverError("Finish autotune before starting another motion test")
         if any(axis and axis.motion_tests.test and axis.motion_tests.test.state == "running"
                for axis in self._axes()):
-            raise DriverError("A Tower Servo motion test is already running")
+            raise DriverError("A RipFin One motion test is already running")
         mode = request.get_str("mode")
         if mode not in ("field", "step", "corexy", "drag"):
             raise DriverError("Select a supported motion test")
@@ -1782,7 +1782,7 @@ class MotionTests:
                 applied = self.driver.tuning.apply_profile(test.result["candidate"])
             except DriverError:
                 if not self.driver.tuning.initialized:
-                    self.printer.invoke_shutdown("Tower Servo STEP/DIR settings could not be restored")
+                    self.printer.invoke_shutdown("RipFin One STEP/DIR settings could not be restored")
                 raise
             self.driver.status.update(applied)
             return {"settings": applied}
@@ -2065,7 +2065,7 @@ class MotionTests:
                 restore_settings(tmcl, original, original)
             except DriverError as exc:
                 self.driver.tuning.initialized = False
-                self.printer.invoke_shutdown("Tower Servo motion test could not restore the drive settings")
+                self.printer.invoke_shutdown("RipFin One motion test could not restore the drive settings")
                 raise DriverError("Could not restore the original drive settings: %s" % exc) from exc
         if with_field:
             test.result["baseline_best"] = max((row["requested_speed"] for row in runs
@@ -3321,7 +3321,7 @@ class TMC9660:
                 axis and ((axis.motion_tests.test and axis.motion_tests.test.state == "running")
                           or (axis.trials and axis.trials.state == "running"))
                 for axis in self.motion_tests._axes()):
-            raise DriverError("Finish the active Tower Servo test before starting autotune")
+            raise DriverError("Finish the active RipFin One test before starting autotune")
         size = 40. if request.get("size", None) is None else request.get_float("size")
         reactor = self.printer.get_reactor()
         if request.get("speed", None) is None:

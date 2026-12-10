@@ -2,23 +2,25 @@
 	(version 20260206)
 	(generator "pcbnew")
 	(generator_version "10.0")
+	(locked yes)
 	(layer "F.Cu")
 	(descr "Socket for Waveshare RP2350-Zero-M, 23 contacts at 2.54 mm pitch with 15.24 mm side row spacing")
 	(property "Reference" "REF**"
-		(at 0 13.2 0)
+		(at 0 13.2 180)
 		(layer "F.SilkS")
-		(uuid "7865b8ea-cb0e-478e-af99-28929b4f500e")
+		(uuid "afe38ed3-7af4-4e85-8e06-10da70d16e09")
 		(effects
 			(font
-				(size 0.9 0.9)
-				(thickness 0.13)
+				(size 1 1)
+				(thickness 0.16)
 			)
 		)
 	)
-	(property "Value" "RP2350-Zero-M"
-		(at 0 0 0)
+	(property "Value" "RP2350-Zero"
+		(at 0 0 180)
 		(layer "F.Fab")
-		(uuid "af76be52-a5a6-403d-b082-984016878b63")
+		(hide yes)
+		(uuid "1c96263c-4ea8-44d5-a557-a53b86151c5d")
 		(effects
 			(font
 				(size 1 1)
@@ -26,11 +28,11 @@
 			)
 		)
 	)
-	(property "Datasheet" ""
-		(at 0 0 0)
+	(property "Datasheet" "https://www.waveshare.com/wiki/RP2350-Zero"
+		(at 0 0 180)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c64af09d-ac8e-43ee-8dbc-fcb1f2e7760c")
+		(uuid "2b5d88a6-ef2e-42c3-8507-1b4217471328")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38,13 +40,49 @@
 		)
 	)
 	(property "Description" ""
-		(at 0 0 0)
+		(at 0 0 180)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "312ab74c-cd9c-404e-bdc0-4a92c51824de")
+		(uuid "39b1b78b-b791-401f-afe5-c541c2baeb9a")
 		(effects
 			(font
 				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Assembly mapping" "Approved BOM: U4A and U4B socket strips; RP2350 module supplied separately"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a8d541b7-0093-4704-9e61-5ca78a7ec763")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetname" "RP2350 host and UART / SPI level translation"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a35b88a9-0dff-468f-b3fb-fd4ead645f2c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Sheetfile" "04_RP2350_interfaces.kicad_sch"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c3747d1b-6042-4622-855a-3e6fabe476de")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
 			)
 		)
 	)
@@ -58,7 +96,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "9443eaef-2020-4c25-bc87-3b174710bc1d")
+		(uuid "2730101f-b2d1-4b64-85ad-f2f701f127c6")
 	)
 	(fp_line
 		(start -9.12 11.66)
@@ -68,7 +106,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "846b73c5-5aa8-468f-9994-663f66237009")
+		(uuid "8707dbb4-9156-4b3c-84ee-40dc9ec5b8fb")
 	)
 	(fp_line
 		(start -6.12 -11.66)
@@ -78,7 +116,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "7e1144c0-1c81-4fb2-ba35-061c2a35d74f")
+		(uuid "dd2d14b5-ab5b-43aa-a373-70cc82e192f9")
 	)
 	(fp_line
 		(start -6.12 8.66)
@@ -88,7 +126,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "ead22608-6794-421b-ad32-ffdcbbad2a0a")
+		(uuid "479977c1-a3dc-45c7-a0bb-0442bc95869c")
 	)
 	(fp_line
 		(start 6.12 -11.66)
@@ -98,7 +136,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "dd51bccc-bdea-46c1-89b0-f18548001c84")
+		(uuid "78fb8f62-f3d0-4f52-a2a6-91ca1c32dbe5")
 	)
 	(fp_line
 		(start 6.12 8.66)
@@ -108,7 +146,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "0b9d35d0-4130-475b-bf9a-7977b2b636d1")
+		(uuid "92b1e135-c0c7-4b0d-a6d6-c6ede2e1379c")
 	)
 	(fp_line
 		(start 9.12 -11.66)
@@ -118,7 +156,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "7af06666-d2e9-4346-a1b4-eab9e4640bc5")
+		(uuid "cba00110-0058-4275-a108-84519d011851")
 	)
 	(fp_line
 		(start 9.12 11.66)
@@ -128,7 +166,7 @@
 			(type default)
 		)
 		(layer "F.CrtYd")
-		(uuid "a76e701f-1e25-468a-82fd-f03ff73a80ac")
+		(uuid "ae9a1ea3-bea0-4956-8129-22da78dd95ad")
 	)
 	(fp_rect
 		(start -9 -11.75)
@@ -139,7 +177,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "b27d72a5-cb0c-4e74-8d5d-b8b526b2a46c")
+		(uuid "bbad4546-f584-4ae0-8501-538acd0b284f")
 	)
 	(fp_rect
 		(start -8.87 -11.41)
@@ -150,7 +188,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "84be3b35-c91c-47d0-897e-ee747c923b26")
+		(uuid "62963078-55b4-41c3-aced-63ea70755cac")
 	)
 	(fp_rect
 		(start -6.33 8.91)
@@ -161,7 +199,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "7c327e82-1a09-40a9-aba0-00361700875a")
+		(uuid "4c2f15e0-f549-4c9a-8ecc-32a00cad3080")
 	)
 	(fp_rect
 		(start -4.33 -12.75)
@@ -172,7 +210,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "cd3da45b-c6f5-4641-b960-ffc17366353f")
+		(uuid "6f11d398-c980-4379-8ff6-72ec37c488e2")
 	)
 	(fp_rect
 		(start 6.37 -11.41)
@@ -183,7 +221,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "17368bb8-982c-45fd-a801-4cf8dced3d7d")
+		(uuid "927440de-e7cf-440a-b2d0-365a420dd608")
 	)
 	(pad "1" thru_hole rect
 		(at 7.62 -10.16)
@@ -191,7 +229,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "a06c29c2-cb91-471e-a23f-eb0f51496c81")
+		(solder_mask_margin 0.006)
+		(uuid "fa10f481-2119-486c-b2ed-ee122db31f69")
 	)
 	(pad "2" thru_hole circle
 		(at 7.62 -7.62)
@@ -199,7 +238,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "ef6a90cc-4fe5-4de5-9bd7-527f6b693c8c")
+		(solder_mask_margin 0.006)
+		(uuid "9bc93bc3-a503-403b-80c8-14d60ccb71a7")
 	)
 	(pad "3" thru_hole circle
 		(at 7.62 -5.08)
@@ -207,7 +247,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "399451fd-d27c-411b-a27c-bf686760cef0")
+		(solder_mask_margin 0.006)
+		(uuid "94a63f40-7d70-41f5-b602-bf9293d31cc7")
 	)
 	(pad "4" thru_hole circle
 		(at 7.62 -2.54)
@@ -215,7 +256,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "bc35ea69-f496-4f8e-b4e5-ce83b834d760")
+		(solder_mask_margin 0.006)
+		(uuid "67a7bf5b-0098-4a00-84fd-b357758cfaa6")
 	)
 	(pad "5" thru_hole circle
 		(at 7.62 0)
@@ -223,15 +265,36 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "5ed12974-5551-4704-800f-440fd0667bae")
+		(solder_mask_margin 0.006)
+		(uuid "3d55d460-f64a-47db-8d03-f77b2b4944ca")
 	)
 	(pad "6" thru_hole circle
 		(at 7.62 2.54)
-		(size 1.75 1.75)
+		(size 1.5 1.5)
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "68c19555-e64e-4a8a-887b-097cbde9759e")
+		(solder_mask_margin 0.006)
+		(uuid "ee281835-0ea1-4a67-8d04-e3fce69dc9b0")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape custom)
+				(size 1.75 1.75)
+				(options
+					(anchor circle)
+				)
+				(primitives)
+			)
+			(layer "B.Cu"
+				(shape custom)
+				(size 1.75 1.75)
+				(options
+					(anchor circle)
+				)
+				(primitives)
+			)
+		)
 	)
 	(pad "7" thru_hole circle
 		(at 7.62 5.08)
@@ -239,7 +302,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "8ac679c2-c187-41cf-a0b3-fc86bf71573d")
+		(solder_mask_margin 0.006)
+		(uuid "753fb653-777b-462a-bf5d-92c93ad62536")
 	)
 	(pad "8" thru_hole circle
 		(at 7.62 7.62)
@@ -247,7 +311,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "51e716d9-caba-46da-8853-d49155c6b420")
+		(solder_mask_margin 0.006)
+		(uuid "94632bf3-ff7d-4c32-bd09-2ecd5a91bc01")
 	)
 	(pad "9" thru_hole circle
 		(at 7.62 10.16)
@@ -255,43 +320,68 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "b7da78fd-a5af-43d2-8807-57a67269c9c9")
+		(solder_mask_margin 0.006)
+		(uuid "ad4c81ff-8144-4a37-bb03-1f89c01e48ae")
 	)
 	(pad "10" thru_hole circle
 		(at 5.08 10.16)
 		(size 1.45 1.45)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
-		(solder_mask_margin 0.05)
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
-		(uuid "3a6dfe30-89af-4bea-9de2-8165c477515b")
+		(solder_mask_margin 0.05)
+		(uuid "ab591bdc-0a9a-41ed-b636-41ce719b2061")
 	)
 	(pad "11" thru_hole circle
 		(at 2.54 10.16)
 		(size 1.45 1.45)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
-		(solder_mask_margin 0.05)
 		(remove_unused_layers yes)
 		(keep_end_layers yes)
-		(uuid "8ef0b6ca-4db0-47ae-ad0c-9eb6ecd81579")
+		(solder_mask_margin 0.05)
+		(uuid "2e3d81bf-c3dc-4aaa-94ea-5f10dd7138c8")
 	)
 	(pad "12" thru_hole circle
 		(at 0 10.16)
-		(size 1.75 1.75)
+		(size 1.61 1.61)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "8fd12532-d40d-4299-a3c9-542da8585c36")
+		(solder_mask_margin 0.006)
+		(uuid "4009b20d-8443-4736-b81d-675fd2536f8f")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.75 1.75)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.75 1.75)
+			)
+		)
 	)
 	(pad "13" thru_hole circle
 		(at -2.54 10.16)
-		(size 1.75 1.75)
+		(size 1.61 1.61)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "b65d0bf6-2c72-40e7-8d21-99397c460f0d")
+		(solder_mask_margin 0.006)
+		(uuid "e0bf81b7-cc5b-4be9-8688-f63ac85c8361")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.75 1.75)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.75 1.75)
+			)
+		)
 	)
 	(pad "14" thru_hole circle
 		(at -5.08 10.16)
@@ -299,15 +389,28 @@
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "c556c855-2b1d-4ebe-b825-52db2d71cce7")
+		(solder_mask_margin 0.006)
+		(uuid "a8af5afe-5c8b-47f0-804d-9879dc30a24f")
 	)
 	(pad "15" thru_hole circle
 		(at -7.62 10.16)
-		(size 1.75 1.75)
+		(size 1.63 1.63)
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "7f5a0574-666c-48c4-bc4f-d956f5929d32")
+		(solder_mask_margin 0.006)
+		(uuid "9b9b10e2-f084-4527-9386-bddb94872ac1")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.75 1.75)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.75 1.75)
+			)
+		)
 	)
 	(pad "16" thru_hole circle
 		(at -7.62 7.62)
@@ -315,7 +418,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "ffc335ba-05a4-49bd-9e93-772abff1943b")
+		(solder_mask_margin 0.006)
+		(uuid "bcca087a-b958-4336-bf26-886ef2e4e5ff")
 	)
 	(pad "17" thru_hole circle
 		(at -7.62 5.08)
@@ -323,15 +427,28 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "b635bf50-b242-4634-88b2-add0367bd520")
+		(solder_mask_margin 0.006)
+		(uuid "3312a790-319f-4bf8-8e8f-a6ac86d24b17")
 	)
 	(pad "18" thru_hole circle
 		(at -7.62 2.54)
-		(size 1.75 1.75)
+		(size 1.63 1.63)
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "cc2c805f-12bc-41af-86d4-0dc627542a2d")
+		(solder_mask_margin 0.006)
+		(uuid "6507f619-6d4f-45c0-be80-ad96d5958260")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.75 1.75)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.75 1.75)
+			)
+		)
 	)
 	(pad "19" thru_hole circle
 		(at -7.62 0)
@@ -339,7 +456,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "fbe27f5a-ceb9-43f8-9c3a-68d38bea8cd7")
+		(solder_mask_margin 0.006)
+		(uuid "33465bb3-915e-4099-805f-2417fdda6ab8")
 	)
 	(pad "20" thru_hole circle
 		(at -7.62 -2.54)
@@ -347,7 +465,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "583cebd7-477a-48aa-924b-67b56e72a556")
+		(solder_mask_margin 0.006)
+		(uuid "eb600c2f-cc2f-46d5-940b-26fa03482466")
 	)
 	(pad "21" thru_hole circle
 		(at -7.62 -5.08)
@@ -355,7 +474,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "12d05674-1181-4f4c-88ad-db7ad95212ab")
+		(solder_mask_margin 0.006)
+		(uuid "185d3182-5b11-420f-9543-38461476713a")
 	)
 	(pad "22" thru_hole circle
 		(at -7.62 -7.62)
@@ -363,7 +483,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "bc97ef6b-3115-4860-88df-de2eaf563d7b")
+		(solder_mask_margin 0.006)
+		(uuid "cbff774e-3aa6-4d87-8a50-912df8677708")
 	)
 	(pad "23" thru_hole circle
 		(at -7.62 -10.16)
@@ -371,7 +492,8 @@
 		(drill 1.08)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "983b01c4-91d1-43de-937c-23629afe0dd3")
+		(solder_mask_margin 0.006)
+		(uuid "146d6737-6939-4bd1-9a44-e9fd76d6b216")
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x09_P2.54mm_Vertical.step"

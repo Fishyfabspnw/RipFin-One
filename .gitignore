@@ -10,3 +10,4 @@ _autosave-*
 fp-info-cache
 __pycache__/
 firmware/usb-uart/build/
+firmware/usb-spi/build/

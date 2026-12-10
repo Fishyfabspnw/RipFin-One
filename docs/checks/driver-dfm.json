@@ -1,0 +1,390 @@
+{
+  "board_sha256_normalized_lf": "b48473b91e9318dda1a7a58e2bb0466d1ecff2f3f68981e5bdb7f8349347c753",
+  "geometry_and_dfm_source_board_sha256_normalized_lf": "1121a473b940303c505e63ad5100d4f34d436d322420527bc58626cd5744fcd5",
+  "physical_objects_unchanged_by_documentation_update": true,
+  "verified_archive_sha256": "c353c8845296e300d086c63e9685d684891c9d71ba56084d83dbf7e1beabe9fd",
+  "archive_sha256": {
+    "RipFin-One-PCB.zip": "57e9295a0261c6b63ded8eac1914e799d509dc4166eff5fa5f4f9767784816b6",
+    "RipFin-One-Manufacturing.zip": "c353c8845296e300d086c63e9685d684891c9d71ba56084d83dbf7e1beabe9fd"
+  },
+  "board_dimensions_mm": [
+    106,
+    45.75
+  ],
+  "via_count": 439,
+  "via_drill_mm": 0.3,
+  "via_copper_diameter_mm": 0.504,
+  "plated_holes": 484,
+  "unplated_holes": 7,
+  "full_assembly_placements": 91,
+  "counts": {
+    "PCB": {
+      "red": 0,
+      "yellow": 14
+    },
+    "SMT": {
+      "red": 0,
+      "yellow": 19
+    }
+  },
+  "native_check": {
+    "violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0
+  },
+  "remaining_findings": [
+    {
+      "check": "PCB",
+      "rule": "PTH without pad",
+      "layer": "JLC Plated drill layers; source file Drill_NPTH_Through.DRL; both outer surfaces",
+      "limits": {
+        "type": "categorical",
+        "criterion": "PTH needs reinforcing pads on both outer copper layers"
+      },
+      "findings": [
+        {
+          "number": 1,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r117.992",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 2,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r117.992",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 3,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r117.992",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 4,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r117.992",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 5,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r118.11",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 6,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r118.11",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 7,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r125",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 8,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r125",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 9,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r125",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 10,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r125",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 11,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r125",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 12,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r125",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 13,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r125",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        },
+        {
+          "number": 14,
+          "severity": "yellow",
+          "value": null,
+          "object1": "r125",
+          "object2": null,
+          "status": "open",
+          "resolution": "The 14 results correspond to both faces of seven deliberately unplated holes. Source drills contain NonPlated FileFunction and TYPE=NON_PLATED metadata. They must not be plated or omitted."
+        }
+      ],
+      "required_process_or_change": "Use the seven NPTH holes as supplied: 2 x 2.9972 mm, 1 x 3.0 mm, 4 x 3.175 mm. JLC must distinguish this drill layer from the PTH file.",
+      "unresolved_JLC_decision": "JLCDFM still labels the NPTH layer as plated. No manual layer-type editor is available in this UI; classification remains unresolved."
+    },
+    {
+      "check": "SMT",
+      "rule": "Component through-hole",
+      "layer": "Top component assembly",
+      "limits": {
+        "displayed_red_boundary": 4,
+        "displayed_green_boundary": 8,
+        "unit": "mil; inferred from 1.02 mm hole minus 0.64 mm square-pin diagonal"
+      },
+      "findings": [
+        {
+          "number": 1,
+          "severity": "yellow",
+          "value": 4.53,
+          "object1": "P19",
+          "object2": "r40.1575",
+          "status": "open",
+          "resolution": "P19 uses the manufacturer-specified 1.02 mm finished hole. Molex specifies 1.02 +/- 0.05 mm. Enlarging to about 1.11 mm to meet the generic 8 mil target exceeds the specified range."
+        },
+        {
+          "number": 2,
+          "severity": "yellow",
+          "value": 4.53,
+          "object1": "P19",
+          "object2": "r40.1575",
+          "status": "open",
+          "resolution": "P19 uses the manufacturer-specified 1.02 mm finished hole. Molex specifies 1.02 +/- 0.05 mm. Enlarging to about 1.11 mm to meet the generic 8 mil target exceeds the specified range."
+        },
+        {
+          "number": 3,
+          "severity": "yellow",
+          "value": 4.53,
+          "object1": "P19",
+          "object2": "r40.1575",
+          "status": "open",
+          "resolution": "P19 uses the manufacturer-specified 1.02 mm finished hole. Molex specifies 1.02 +/- 0.05 mm. Enlarging to about 1.11 mm to meet the generic 8 mil target exceeds the specified range."
+        },
+        {
+          "number": 4,
+          "severity": "yellow",
+          "value": 4.53,
+          "object1": "P19",
+          "object2": "r40.1575",
+          "status": "open",
+          "resolution": "P19 uses the manufacturer-specified 1.02 mm finished hole. Molex specifies 1.02 +/- 0.05 mm. Enlarging to about 1.11 mm to meet the generic 8 mil target exceeds the specified range."
+        }
+      ],
+      "required_process_or_change": "Finished P19 holes 1.02 +/- 0.05 mm for the specified Molex connector; assembler confirms fit using that drawing.",
+      "unresolved_JLC_decision": "Manufacturer-specific hole fit needs acceptance against the generic DFM target; no engineering acceptance has been obtained."
+    },
+    {
+      "check": "SMT",
+      "rule": "Component clipped by board outline",
+      "layer": "Top component assembly",
+      "limits": {
+        "type": "categorical",
+        "criterion": "Component intersects board outline"
+      },
+      "findings": [
+        {
+          "number": 1,
+          "severity": "yellow",
+          "value": "12.7 mm",
+          "object1": "P10",
+          "object2": "r1.9685",
+          "status": "open",
+          "resolution": "The indicated values are outline-intersection lengths. These cable-entry connectors intentionally overhang the same board edge; they are not offset CPL errors."
+        },
+        {
+          "number": 2,
+          "severity": "yellow",
+          "value": "12.7 mm",
+          "object1": "P3A",
+          "object2": "r1.9685",
+          "status": "open",
+          "resolution": "The indicated values are outline-intersection lengths. These cable-entry connectors intentionally overhang the same board edge; they are not offset CPL errors."
+        },
+        {
+          "number": 3,
+          "severity": "yellow",
+          "value": "12.7 mm",
+          "object1": "P3B",
+          "object2": "r1.9685",
+          "status": "open",
+          "resolution": "The indicated values are outline-intersection lengths. These cable-entry connectors intentionally overhang the same board edge; they are not offset CPL errors."
+        },
+        {
+          "number": 4,
+          "severity": "yellow",
+          "value": "16.15 mm",
+          "object1": "P16",
+          "object2": "r1.9685",
+          "status": "open",
+          "resolution": "The indicated values are outline-intersection lengths. These cable-entry connectors intentionally overhang the same board edge; they are not offset CPL errors."
+        },
+        {
+          "number": 5,
+          "severity": "yellow",
+          "value": "9.75 mm",
+          "object1": "P19",
+          "object2": "r1.9685",
+          "status": "open",
+          "resolution": "The indicated values are outline-intersection lengths. These cable-entry connectors intentionally overhang the same board edge; they are not offset CPL errors."
+        }
+      ],
+      "required_process_or_change": "Keep cable-entry access and use an assembly/carrier arrangement that clears the overhang. The proposed sequence installs through-hole connectors after reflow and carrier removal.",
+      "unresolved_JLC_decision": "JLC has not accepted the overhang/carrier and through-hole assembly sequence."
+    },
+    {
+      "check": "SMT",
+      "rule": "Lead area overlapping pad",
+      "layer": "Top thermal paste apertures",
+      "limits": {
+        "red_below": 0.75,
+        "green_at_or_above": 0.9,
+        "unit": "contact ratio"
+      },
+      "findings": [
+        {
+          "number": 1,
+          "severity": "yellow",
+          "value": 0.79,
+          "object1": "U6",
+          "object2": "i274x.Retained_ReflowThermalU6.d93",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        },
+        {
+          "number": 2,
+          "severity": "yellow",
+          "value": 0.79,
+          "object1": "Q1",
+          "object2": "i274x.Retained_ReflowThermalQ1.d95",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        },
+        {
+          "number": 3,
+          "severity": "yellow",
+          "value": 0.79,
+          "object1": "Q2",
+          "object2": "i274x.Retained_ReflowThermalQ2.d96",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        },
+        {
+          "number": 4,
+          "severity": "yellow",
+          "value": 0.79,
+          "object1": "Q4",
+          "object2": "i274x.Retained_ReflowThermalQ4.d98",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        },
+        {
+          "number": 5,
+          "severity": "yellow",
+          "value": 0.79,
+          "object1": "Q5",
+          "object2": "i274x.Retained_ReflowThermalQ5.d99",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        },
+        {
+          "number": 6,
+          "severity": "yellow",
+          "value": 0.79,
+          "object1": "Q6",
+          "object2": "i274x.Retained_ReflowThermalQ6.d100",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        },
+        {
+          "number": 7,
+          "severity": "yellow",
+          "value": 0.79,
+          "object1": "Q8",
+          "object2": "i274x.Retained_ReflowThermalQ8.d102",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        },
+        {
+          "number": 8,
+          "severity": "yellow",
+          "value": 0.79,
+          "object1": "Q3",
+          "object2": "i274x.Retained_ReflowThermalQ3.d97",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        },
+        {
+          "number": 9,
+          "severity": "yellow",
+          "value": 0.79,
+          "object1": "Q7",
+          "object2": "i274x.Retained_ReflowThermalQ7.d101",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        },
+        {
+          "number": 10,
+          "severity": "yellow",
+          "value": 0.82,
+          "object1": "U2",
+          "object2": "i274x.Retained_ReflowThermalU2.d94",
+          "status": "open",
+          "resolution": "The objects are the retained thermal stencil apertures. Verified stencil coverage is U6 78.45%, Q1-Q8 79.20%, U2 79.50% of copper. Increasing to 90% merely to satisfy the generic contact check is not justified by the thermal-pad assembly guidance."
+        }
+      ],
+      "required_process_or_change": "Use the retained vented thermal stencil pattern; assembler reviews aperture pattern, stencil thickness, solder volume and reflow for the actual packages.",
+      "unresolved_JLC_decision": "JLC has not accepted the stencil-specific interpretation or revised its generic contact ratio test."
+    }
+  ],
+  "manufacturing_review": "The remaining yellow flags are pending JLCPCB process review.",
+  "analysis_url": "https://jlcdfm.com/viewer?pcbUploadFileId=653753793690734593"
+}

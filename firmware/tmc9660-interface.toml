@@ -1,4 +1,4 @@
-# Rev 1 interface settings to merge with the released ADRD3161 bootstrap profile.
+# RipFin One Rev 1 UART interface settings to merge with the released ADRD3161 bootstrap profile.
 # Leave the existing supply and power-stage settings in that profile.
 io_config_version = "v1.0"
 
