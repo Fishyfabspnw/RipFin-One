@@ -2,6 +2,8 @@
 
 ## Rev 1 driver connectors
 
+These connector markings apply to the **74.60 × 64.60 mm** fabrication board. [Current driver layout](#current-driver-layout)
+
 | Ref | Purpose | Pins |
 | --- | --- | --- |
 | P10 | DC input | 1 GND · 2 +VIN |
@@ -11,7 +13,11 @@
 | P16 | HT-06A encoder | 1 +5 V · 2 GND · 3 A · 4 B · 5 Z/index · 6–8 unused |
 | U4 | USB-to-UART bridge | Socket for the Waveshare RP2350-Zero |
 
-The underside numbers the two motor terminals together from 1 to 4. Land one complete winding pair on each terminal. Use the printed labels to orient the driver and the connector drawing to identify cavity numbers. [Rev 1 underside](renders/driver-bottom.png) · [Micro-Fit header drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450400_sd.pdf)
+The underside numbers the two motor terminals together from 1 to 4. Land one complete winding pair on each terminal. Use the printed labels to orient the driver and the connector drawing to identify cavity numbers. [Rev 1 fabrication board underside](renders/rev1-fabrication-underside.png) · [Micro-Fit header drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450400_sd.pdf)
+
+## Current driver layout
+
+On the **106.00 × 45.75 mm** board, face the connector edge with USB-C at the left. The row runs **U4, P19, P16, P3A (winding B), P3B (winding A), P10**. Each winding terminal has its own pins 1 and 2. P3A is **1 B−, 2 B+** and P3B is **1 A−, 2 A+**. P10, P16 and P19 use the pin assignments in the table above. [Labeled component side](renders/driver-connector-locator.svg) · [Underside pin markings](renders/driver-back-pinout.webp)
 
 ## HT-06A harness
 
@@ -25,6 +31,8 @@ Connect the same cavity numbers on both ends. The two female plug mating-face vi
 | 4 | 4 | B |
 | 5 | 5 | Z/index |
 | 6–8 | 6–8 | Leave open |
+
+![Encoder J1 motor-face pinout with pin 1 at the lower left](renders/encoder-j1-pinout.svg)
 
 The released harness uses two 43025-0810 housings, ten 43030-0009 gold-plated contacts and stranded 22 AWG, 200 °C PTFE wire. The crimp terminal drawing specifies 20–24 AWG for this part. [Harness map](../hardware/encoder/harness-map.csv) · [Housing specification](https://www.molex.com/en-us/products/part-detail/430250810) · [Crimp terminal drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43030/430300001_sd.pdf)
 

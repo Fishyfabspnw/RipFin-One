@@ -6,15 +6,17 @@ A compact TMC9660 drive for a two-phase NEMA 17 stepper and a motor-mounted HT-0
 
 [Hardware](#hardware) · [Wiring](#wiring) · [Mechanical](#mechanical) · [Firmware](#firmware) · [Mainsail](#mainsail) · [Fabrication](#fabrication) · [Verification](#verification) · [Datasheets](#datasheets)
 
-![Rev 1 driver with the RP2350-Zero module installed](docs/renders/driver-isometric.png)
+![Current Ripfin One layout with the RP2350-Zero module installed](docs/renders/driver-isometric.png)
 
-[Wired assembly](docs/renders/README.md#wired-assembly) · [Board views](docs/renders/README.md#rev-1-driver) · [Crimp housings](docs/renders/README.md#crimp-housings) · [Magnet bonding](docs/renders/README.md#magnet-bonding)
+The render shows the **106.00 × 45.75 mm** driver layout. The published Rev 1 KiCad and fabrication files cover the **74.60 × 64.60 mm** board. [Driver fabrication package](manufacturing/driver/README.md)
+
+[Wired assembly](docs/renders/README.md#wired-assembly) · [Board views](docs/renders/README.md#rev-1-driver) · [Connector locator](docs/renders/README.md#connector-locations) · [Motor and encoder](docs/renders/README.md#ht-06a-encoder) · [Crimp housings](docs/renders/README.md#crimp-housings) · [Magnet bonding](docs/renders/README.md#magnet-bonding)
 
 ## Hardware
 
 | Board | Description | Files |
 | --- | --- | --- |
-| **Rev 1 driver** | 74.60 × 64.60 mm, four layers on 1.60 mm FR-4. Four MOSFET half-bridges drive two windings. A TPS7A2433 supplies 3.3 V VCCIO. | [KiCad project](hardware/driver/TMC9660-Rev1.kicad_pro) · [PCB](hardware/driver/TMC9660-Rev1.kicad_pcb) · [Regulator datasheet](https://www.ti.com/lit/ds/symlink/tps7a24.pdf) |
+| **Rev 1 driver fabrication board** | 74.60 × 64.60 mm, four layers on 1.60 mm FR-4. Four MOSFET half-bridges drive two windings. A TPS7A2433 supplies 3.3 V VCCIO. | [KiCad project](hardware/driver/TMC9660-Rev1.kicad_pro) · [PCB](hardware/driver/TMC9660-Rev1.kicad_pcb) · [Regulator datasheet](https://www.ti.com/lit/ds/symlink/tps7a24.pdf) |
 | **HT-06A encoder** | Rear-mount encoder with a 5 V AS5047U-HTSM sensor circuit, buffered A/B/Z outputs and a Micro-Fit J1 harness connection. | [KiCad project](hardware/encoder/NEMA17-HT-Encoder-HT-06A.kicad_pro) · [Schematic PDF](docs/encoder-schematic.pdf) · [Sensor and buffer datasheets](docs/datasheets.md#encoder-and-harness) |
 
 Open either project in KiCad 10 with standard libraries installed. The Rev 1 driver is a PCB-only project based on the ADRD3161 layout. [Hardware source guide](hardware/README.md) · [ADI reference design](https://developer.analog.com/docs/system-level/solutions/reference-designs/adrd3161-01z/index.html)
@@ -50,7 +52,7 @@ The Rev 1 driver package includes ENIG PCB artwork, separate plated and non-plat
 
 | Check | Result |
 | --- | --- |
-| [Rev 1 driver DRC](docs/checks/driver-drc.json) | 0 violations, 0 unconnected items |
+| [Rev 1 fabrication board DRC](docs/checks/driver-drc.json) | 0 violations, 0 unconnected items |
 | [HT-06A DRC and schematic parity](docs/checks/encoder-drc.json) | 0 violations, 0 unconnected items, 0 schematic-to-PCB mismatches |
 | [HT-06A ERC](docs/checks/encoder-erc.json) | 0 violations |
 

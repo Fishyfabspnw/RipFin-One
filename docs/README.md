@@ -2,7 +2,7 @@
 
 | Category | Open |
 | --- | --- |
-| Board images | [Rev 1 driver and HT-06A render gallery](renders/README.md) |
+| Board and assembly images | [Ripfin One driver, motor and HT-06A render gallery](renders/README.md) · [Driver connector locator](renders/README.md#connector-locations) |
 | Wiring and setup | [Connector pinouts, encoder harness and bench bring-up](wiring.md) |
 | Klipper and Mainsail | [TMC9660 add-on installation, backups and uninstall](../firmware/mainsail/README.md) |
 | Encoder schematic | [HT-06A PDF](encoder-schematic.pdf) |
