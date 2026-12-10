@@ -2,7 +2,7 @@
 
 The driver outline is **106.00 × 45.75 mm**. The current fabrication drawing gives the mounting hole centers from the upper-left corner of the outline. [RipFin One fabrication drawing](../manufacturing/driver/RipFin-One-Fabrication-Drawing.pdf)
 
-The HT-06A mounts to a compatible rear-shaft NEMA 17 motor on four 4 mm spacers. Face the sensor toward the magnet. Dry-fit the Ø6 × 4 mm diametric SmCo magnet in the jig, verify the shaft clearance and let the adhesive cure before mounting the PCB. The reference magnet-to-sensor gap is about 0.9 mm. Check that the assembled shaft turns freely. [Manual p. 5 · Magnet](../docs/manual/page-05-shaft-magnet.pdf) · [Manual p. 6 · Encoder and cover](../docs/manual/page-06-encoder-mounting.pdf)
+The HT-06A mounts to a compatible rear-shaft NEMA 17 motor on four 4 mm spacers. Face the sensor toward the magnet. Dry-fit the Ø6 × 4 mm diametric SmCo magnet in the jig, verify the shaft clearance and let the adhesive cure before mounting the PCB. The reference magnet-to-sensor gap is about 0.9 mm. Check that the assembled shaft turns freely. [Manual · Magnet](../docs/manual/pages/shaft-magnet.pdf) · [Manual · Encoder and cover](../docs/manual/pages/encoder-mounting.pdf)
 
 | File | Use |
 | --- | --- |
