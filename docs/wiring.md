@@ -13,7 +13,7 @@ These connector markings apply to the **74.60 × 64.60 mm** fabrication board. [
 | P16 | HT-06A encoder | 1 +5 V · 2 GND · 3 A · 4 B · 5 Z/index · 6–8 unused |
 | U4 | USB-to-UART bridge | Socket for the Waveshare RP2350-Zero |
 
-The underside numbers the two motor terminals together from 1 to 4. Land one complete winding pair on each terminal. Use the printed labels to orient the driver and the connector drawing to identify cavity numbers. [Rev 1 fabrication board underside](renders/rev1-fabrication-underside.png) · [Micro-Fit header drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450400_sd.pdf)
+The underside numbers the two motor terminals together from 1 to 4. Land one complete winding pair on each terminal. Use the printed labels to orient the driver and the connector drawing to identify cavity numbers. [Rev 1 PCB layout](../hardware/driver/TMC9660-Rev1.kicad_pcb) · [Micro-Fit header drawing](https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/430/43045/430450400_sd.pdf)
 
 ## Current driver layout
 

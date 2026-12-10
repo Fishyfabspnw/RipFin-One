@@ -10,7 +10,7 @@ The RP2350-Zero module, motor, encoder and harness are separate from the JLC dri
 
 ## Rev 1 driver
 
-These views show the current **106.00 × 45.75 mm** layout. The **74.60 × 64.60 mm** fabrication board has its own reference image and manufacturing files. [Fabrication board underside](rev1-fabrication-underside.png) · [Fabrication package](../../manufacturing/driver/README.md)
+These views show the current **106.00 × 45.75 mm** layout. The published fabrication package covers the **74.60 × 64.60 mm** board. [Fabrication package](../../manufacturing/driver/README.md)
 
 | Angled component side | Angled underside |
 | --- | --- |

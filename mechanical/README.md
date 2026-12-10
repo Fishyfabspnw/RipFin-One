@@ -11,8 +11,8 @@ The HT-06A assembly fits the motor end of the Rev 1 system. Mount the sensor fac
 
 ## Cover fit reference
 
-H5 and H6 are the two M3 cover standoff holes. These images illustrate the fit of the HT-05B reference cover and the down-facing Micro-Fit connection.
+H5 and H6 are the two M3 cover standoff holes. The motor views show the cover and the down-facing Micro-Fit connection.
 
-[Cover installed](../docs/renders/encoder-cover-installed.png) · [Cover lifted](../docs/renders/encoder-cover-lifted.png) · [Reference cover STL](encoder/HT-05B-Encoder-Cover.stl) · [Reference cover STEP](encoder/HT-05B-Encoder-Cover.step)
+[Cover installed](../docs/renders/ht06a-cover-installed.png) · [Cover lifted](../docs/renders/ht06a-cover-lifted.png) · [Reference cover STL](encoder/HT-05B-Encoder-Cover.stl) · [Reference cover STEP](encoder/HT-05B-Encoder-Cover.step)
 
 The assembled encoder targets 125 °C. Validate PCB materials, enclosure material and signal quality at the intended temperature.
